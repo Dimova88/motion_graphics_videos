@@ -26,13 +26,14 @@ LINE_WRAP = 40
 
 CHALK, YELLOW = "D3E6ED", "4DD8FF"      # ASS is &HBBGGRR&
 BOARD = "2F3816"                         # #16382F card tone, lifts off the #0B241F backdrop
-BORDER = "6E4A28"                        # warm outline, #284A6E-ish chalk at low alpha
+BORDER = "6A4E3A"                        # #3A4E6A chalk, low-key hairline
 FONT_PX, FONT_ASS = 44, 44               # px on a 1920x1080 canvas
-BOLD_PX, PAD, RAD = None, 34, 22         # plate padding / corner radius
-PADY = 17                                # vertical padding inside the card
+BOLD_PX, PAD, RAD = None, 46, 22         # plate padding / corner radius
+PADY = 21                                # vertical padding inside the card
+TRACKING = 0.7                            # ASS Spacing, per glyph (% of font size)
 BASELINE_DROP, ASCENT = 0.30, 0.20       # fraction of font size
 LINE_GAP = 1.22
-MARGIN_V = 46
+MARGIN_V = 44
 
 NUM_RE = re.compile(r"(\d+[.,]?\d*\s*(?:%|por ciento|€|euros?|dólares?|barriles?)?)")
 
@@ -50,7 +51,7 @@ class Metrics:
 
     def width(self, s, px=FONT_PX):
         w = sum(self.hmtx[self.cmap[ord(c)]][0] for c in s if ord(c) in self.cmap)
-        return w / self.upm * px
+        return w / self.upm * px + TRACKING / 100 * px * len(s)
 
 
 def load_metrics():
@@ -203,7 +204,7 @@ YCbCr Matrix: TV.709
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Archivo,{FONT_ASS},&H00{CHALK},&H00{CHALK},&H00{BOARD},&H99{BOARD},-1,0,0,0,100,100,0.7,0,1,0,0,2,200,200,{MARGIN_V},1
-Style: Plate,Archivo,{FONT_ASS},&H00{BOARD},&H00{BOARD},&H00{BOARD},&H00{BOARD},0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Plate,Archivo,{FONT_ASS},&H00{BOARD},&H00{BOARD},&H00{BORDER},&H00{BOARD},0,0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

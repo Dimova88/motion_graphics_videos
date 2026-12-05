@@ -1,5 +1,5 @@
 # EP01 v3 — Guion VO (ES) — «¿Por qué todo está más caro?»
-_Registro cercano y rápido; segunda persona; ejemplos cotidianos reales (los ilustrativos van etiquetados); UNA idea por diapositiva; cero aire muerto. Voz: voice-03 (ES, entretenimiento)._
+_Registro cercano y rápido; segunda persona; ejemplos cotidianos reales (los ilustrativos van etiquetados); UNA idea por diapositiva; cero aire muerto. Voz: **voice-05 (es-ES, entretenimiento)** — narradora de la casa._
 
 ## 01
 Tu café cuesta más. Tu gasolina cuesta más. Tu alquiler… ya sabes. Hoy te explico por qué — y no, no es culpa del repartidor del súper.
@@ -77,7 +77,7 @@ El tráfico por Ormuz: de veinte millones de barriles diarios… a 2,7 en primav
 ¿Y por qué manda la energía? Porque si sube el gas, sube el transporte. Si sube el transporte, sube la comida. Si sube la comida, sube todo. La energía es el precio de los demás precios.
 
 ## 26
-Y en casa, en Países Bajos: 3,7 según el CBS — el dato más alto del año. Con el gas 52,5 por ciento más caro que hace un año. Si tu factura te pesa… no es tu imaginación.
+Y en casa, en España: el IPC subió un 4,9 por ciento en octubre, según el INE. Y la vivienda, un 7,6 por ciento, empujada por el gas. Si tu factura te pesa… no es tu imaginación.
 
 ## 27
 ¿Qué miramos a partir de ahora? Dos números. El primero: la prima de energía. Mientras Ormuz siga así, cada litro, cada factura de la luz y cada bolsa lleva peaje de guerra.
