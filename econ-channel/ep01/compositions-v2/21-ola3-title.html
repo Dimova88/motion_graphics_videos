@@ -15,8 +15,18 @@
     .date { font-family: "Anton"; font-size: 54px; color: var(--yellow); letter-spacing: 0.05em; }
     .vs { font-size: 21px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mut); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s21" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s21-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M64 178 L118 96"/></g><g stroke="#FFD84D" stroke-width="7" fill="rgba(255,216,77,.18)" stroke-linecap="round" stroke-linejoin="round"><path d="M118 96 c -14 -16 -6 -34 4 -40 c 10 8 16 26 -4 40 z"/></g><g stroke="#FF6B57" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M126 52 c 8 -12 2 -22 -4 -28"/><path d="M104 44 c -8 -10 -4 -20 2 -26"/></g></svg></div><!--/ill-->
       <div class="ola" id="s21-k">Ola 3</div>
       <div class="name" id="s21-name">La segunda<br/>cerilla</div>
       <div class="date" id="s21-date">28 · FEB · 2026</div>
@@ -31,6 +41,9 @@
     tl.fromTo("#s21-name", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 0.3);
     tl.fromTo("#s21-date", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.6);
     tl.fromTo("#s21-vs", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.4);
+    <!--ill-gsap-->
+    tl.fromTo("#s21-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s21"] = tl;
   </script>
 </template>

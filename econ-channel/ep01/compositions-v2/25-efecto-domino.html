@@ -17,8 +17,18 @@
     .node.final { border-color: var(--yellow); color: var(--yellow); box-shadow: 0 0 60px rgba(255,216,77,0.2); }
     .arrow { font-family: "Anton"; font-size: 64px; color: var(--yellow); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s25" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s25-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="34" width="46" height="96" rx="7"/><rect x="94" y="52" width="46" height="96" rx="7" transform="rotate(14 117 100)"/></g><g stroke="#EDE6D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M57 54 v56"/><path d="M117 76 v66"/></g><g stroke="#FFD84D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="50" r="4" fill="#FFD84D"/><circle cx="68" cy="50" r="4" fill="#FFD84D"/><circle cx="46" cy="72" r="4" fill="#FFD84D"/><circle cx="68" cy="72" r="4" fill="#FFD84D"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s25-k">El efecto dominó</div>
       <div class="chain">
         <div class="node hot" id="s25-gas">Gas</div>
@@ -42,6 +52,9 @@
     tl.fromTo("#s25-comida", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.4)" }, 4.7);
     tl.fromTo("#s25-a3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.6);
     tl.fromTo("#s25-todo", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 6.9);
+    <!--ill-gsap-->
+    tl.fromTo("#s25-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s25"] = tl;
   </script>
 </template>

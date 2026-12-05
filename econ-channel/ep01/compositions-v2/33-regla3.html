@@ -18,8 +18,18 @@
     .s b { color: var(--chalk); }
     .tiny { font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mut); font-weight: 700; }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s33" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s33-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46 30 h74 l34 34 v106 h-108 z"/><path d="M120 30 v34 h34"/></g><g stroke="#EDE6D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M66 92 h68"/><path d="M66 112 h68"/><path d="M66 132 h44"/></g><g stroke="#FFD84D" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="132" cy="132" r="34" fill="none"/></g><g stroke="#FFD84D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M118 148 l28 -32"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s33-k">Regla 3</div>
       <div class="rule">
         <svg id="s33-hand" width="160" height="180" viewBox="0 0 160 180"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M52 108 V54 a10 10 0 0 1 20 0 V88 M72 88 V34 a10 10 0 0 1 20 0 V88 M92 88 V44 a10 10 0 0 1 20 0 V96 M112 96 V66 a10 10 0 0 1 20 0 V120"/><path d="M52 108 C 52 150, 74 168, 100 168 C 128 168, 132 140, 132 120"/></g></svg>
@@ -39,6 +49,9 @@
     tl.fromTo("#s33-t", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power4.out" }, 0.7);
     tl.fromTo("#s33-s", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.4);
     tl.fromTo("#s33-tiny", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.0);
+    <!--ill-gsap-->
+    tl.fromTo("#s33-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s33"] = tl;
   </script>
 </template>

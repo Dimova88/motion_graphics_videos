@@ -21,8 +21,18 @@
     .sub { font-size: 22px; color: rgba(237,230,211,0.85); }
     .sub b { color: var(--chalk); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s29" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s29-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 172 V108"/><path d="M100 108 L58 44"/><path d="M100 108 L142 44"/></g><g stroke="#FFD84D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40 h34 M180 40 h-34"/></g><g stroke="#EDE6D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 148 v14"/><path d="M100 128 v10"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s29-k">Tres futuros posibles · escenarios</div>
       <div class="row">
         <div class="card ok" id="s29-a"><div class="n">≈2,5%</div><div class="t">Aterrizaje suave</div></div>
@@ -40,6 +50,9 @@
     tl.fromTo("#s29-b", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.6);
     tl.fromTo("#s29-c", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 5.0);
     tl.fromTo("#s29-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.6);
+    <!--ill-gsap-->
+    tl.fromTo("#s29-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s29"] = tl;
   </script>
 </template>

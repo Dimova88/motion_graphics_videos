@@ -22,8 +22,18 @@
     .sub { font-size: 22px; color: rgba(237,230,211,0.85); }
     .sub b { color: var(--yellow); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s35" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s35-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="72" width="44" height="58" rx="6"/><rect x="78" y="72" width="44" height="58" rx="6"/><rect x="134" y="72" width="44" height="58" rx="6"/></g><g stroke="#FFD84D" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"><text x="44" y="115" text-anchor="middle" font-family="Anton" font-size="40" fill="#FFD84D" stroke="none">1</text><text x="100" y="115" text-anchor="middle" font-family="Anton" font-size="40" fill="#FFD84D" stroke="none">2</text><text x="156" y="115" text-anchor="middle" font-family="Anton" font-size="40" fill="#FFD84D" stroke="none">3</text></g><g stroke="#EDE6D3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 150 h140"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s35-k">Repaso en 3 líneas</div>
       <div class="row">
         <div class="card c1" id="s35-a"><div class="n">1</div><div class="y">2021–22</div><div class="t">Tres cerillas</div></div>
@@ -41,6 +51,9 @@
     tl.fromTo("#s35-b", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.6);
     tl.fromTo("#s35-c", { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.6);
     tl.fromTo("#s35-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.2);
+    <!--ill-gsap-->
+    tl.fromTo("#s35-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s35"] = tl;
   </script>
 </template>

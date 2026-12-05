@@ -17,8 +17,18 @@
     .chip { display: inline-flex; border: 1px solid rgba(237,230,211,0.28); background: rgba(237,230,211,0.07); border-radius: 999px;
       padding: 6px 20px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--chalk); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s15" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s15-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 76 L100 34 L172 76 Z"/><path d="M24 76 h152"/><path d="M48 90 v58 M84 90 v58 M120 90 v58 M156 90 v58"/><path d="M32 156 h136"/></g><g stroke="#FFD84D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 104 v30"/><path d="M88 118 h24"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s15-k">Fed · la manguera más rápida en 40 años</div>
       <div class="big" id="s15-big">0,00%</div>
       <div class="sub" id="s15-sub">del <b>0%</b> al <b>5,25–5,50%</b> · jul-2023</div>
@@ -35,6 +45,9 @@
     tl.set("#s15-big", { textContent: "5,25–5,50%" }, 2.6);
     tl.fromTo("#s15-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.8);
     tl.fromTo("#s15-chip", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.5);
+    <!--ill-gsap-->
+    tl.fromTo("#s15-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s15"] = tl;
   </script>
 </template>

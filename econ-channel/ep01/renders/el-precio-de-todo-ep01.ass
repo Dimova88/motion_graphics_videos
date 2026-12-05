@@ -3,173 +3,336 @@ Title: El Precio de Todo — EP01
 ScriptType: v4.00+
 PlayResX: 1920
 PlayResY: 1080
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Archivo,46,&H00D3E6ED,&H00D3E6ED,&H00000000,&H80000000,-1,0,0,0,100,100,0.5,0,1,3.2,0,2,80,80,64,1
+Style: Cap,Archivo,44,&H00D3E6ED,&H00D3E6ED,&H002F3816,&H992F3816,-1,0,0,0,100,100,0.7,0,1,0,0,2,200,200,46,1
+Style: Plate,Archivo,44,&H002F3816,&H002F3816,&H002F3816,&H002F3816,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.15,0:00:01.80,Default,,0,0,0,,Tu café cuesta más.
-Dialogue: 0,0:00:01.80,0:00:03.80,Default,,0,0,0,,Tu gasolina cuesta más.
-Dialogue: 0,0:00:03.80,0:00:04.84,Default,,0,0,0,,Tu alquiler…
-Dialogue: 0,0:00:04.84,0:00:05.73,Default,,0,0,0,,ya sabes.
-Dialogue: 0,0:00:05.73,0:00:11.63,Default,,0,0,0,,Hoy te explico por qué — y no, no es\Nculpa del repartidor del súper.
-Dialogue: 0,0:00:12.08,0:00:14.94,Default,,0,0,0,,¿Por qué narices está todo más caro?
-Dialogue: 0,0:00:14.94,0:00:16.13,Default,,0,0,0,,Buena pregunta.
-Dialogue: 0,0:00:16.13,0:00:21.76,Default,,0,0,0,,Porque tocó lo que nadie quiere mirar de\Nfrente: el impuesto invisible.
-Dialogue: 0,0:00:22.21,0:00:27.25,Default,,0,0,0,,Respuesta corta: tu dinero compra cada\Ndía menos cosas.
-Dialogue: 0,0:00:27.25,0:00:31.46,Default,,0,0,0,,Respuesta larga: esta es la historia\Ncompleta.
-Dialogue: 0,0:00:31.46,0:00:33.65,Default,,0,0,0,,Tres olas, cero relleno.
-Dialogue: 0,0:00:33.65,0:00:34.53,Default,,0,0,0,,Vamos.
-Dialogue: 0,0:00:34.98,0:00:39.72,Default,,0,0,0,,Mira tu café: hace cinco años costaba\Ndos con cincuenta.
-Dialogue: 0,0:00:39.72,0:00:41.50,Default,,0,0,0,,Hoy, cuatro con diez.
-Dialogue: 0,0:00:41.50,0:00:42.44,Default,,0,0,0,,Mismo café.
-Dialogue: 0,0:00:42.44,0:00:43.37,Default,,0,0,0,,Misma mesa.
-Dialogue: 0,0:00:43.37,0:00:45.06,Default,,0,0,0,,Ejemplo ilustrativo…
-Dialogue: 0,0:00:45.06,0:00:47.18,Default,,0,0,0,,pero lo conoces de sobra.
-Dialogue: 0,0:00:47.63,0:00:52.65,Default,,0,0,0,,Inflación: la transferencia silenciosa\Nde poder adquisitivo.
-Dialogue: 0,0:00:52.65,0:00:55.91,Default,,0,0,0,,Traducido: a nadie le roban la cartera.
-Dialogue: 0,0:00:55.91,0:00:58.67,Default,,0,0,0,,Simplemente, la vida se encarece.
-Dialogue: 0,0:00:59.12,0:01:03.44,Default,,0,0,0,,Y tu carro del súper: el mismo carro, la\Nmisma lista.
-Dialogue: 0,0:01:03.44,0:01:04.90,Default,,0,0,0,,En Estados Unidos,
-Dialogue: 0,0:01:04.90,0:01:10.52,Default,,0,0,0,,la cesta media cuesta casi un 30 por\Nciento más que en enero de 2020.
-Dialogue: 0,0:01:10.97,0:01:16.40,Default,,0,0,0,,Esta línea lo cuenta todo: los precios\Nsubiendo sin permiso durante una
-Dialogue: 0,0:01:16.40,0:01:17.28,Default,,0,0,0,,década.
-Dialogue: 0,0:01:17.28,0:01:18.89,Default,,0,0,0,,Mira el pico de 2022…
-Dialogue: 0,0:01:18.89,0:01:22.10,Default,,0,0,0,,y mira lo que acaba de pasar a la\Nderecha.
-Dialogue: 0,0:01:22.10,0:01:24.09,Default,,0,0,0,,Ese rebote no es un error.
-Dialogue: 0,0:01:24.54,0:01:27.66,Default,,0,0,0,,Todo esto pasó en tres olas.
-Dialogue: 0,0:01:27.66,0:01:30.33,Default,,0,0,0,,La primera: 2021 y 2022.
-Dialogue: 0,0:01:30.33,0:01:33.34,Default,,0,0,0,,La segunda: de 2022 a 2025.
-Dialogue: 0,0:01:33.34,0:01:37.46,Default,,0,0,0,,La tercera: está pasando ahora mismo.
-Dialogue: 0,0:01:37.46,0:01:39.58,Default,,0,0,0,,Entiende esas tres…
-Dialogue: 0,0:01:39.58,0:01:42.14,Default,,0,0,0,,y entiendes tu cartera.
-Dialogue: 0,0:01:42.59,0:01:44.72,Default,,0,0,0,,Ola uno: 2021, 2022.
-Dialogue: 0,0:01:44.72,0:01:47.28,Default,,0,0,0,,Le decimos «la cerilla».
-Dialogue: 0,0:01:47.28,0:01:49.52,Default,,0,0,0,,Y no hubo un villano…
-Dialogue: 0,0:01:49.52,0:01:51.55,Default,,0,0,0,,hubo tres cerillas.
-Dialogue: 0,0:01:52.00,0:01:53.89,Default,,0,0,0,,Cerilla uno: los cheques.
-Dialogue: 0,0:01:53.89,0:01:58.65,Default,,0,0,0,,Los gobiernos repartieron dinero para\Nsobrevivir a la pandemia.
-Dialogue: 0,0:01:58.65,0:01:59.54,Default,,0,0,0,,Funcionó.
-Dialogue: 0,0:01:59.54,0:02:01.50,Default,,0,0,0,,Tanto, que sobraba dinero…
-Dialogue: 0,0:02:01.50,0:02:06.64,Default,,0,0,0,,persiguiendo las mismas pizzas, los\Nmismos coches, los mismos pisos.
-Dialogue: 0,0:02:07.09,0:02:09.04,Default,,0,0,0,,Cerilla dos: el atasco.
-Dialogue: 0,0:02:09.04,0:02:14.28,Default,,0,0,0,,Puertos parados, fábricas sin chips,\Nbarcos esperando semanas.
-Dialogue: 0,0:02:14.28,0:02:18.26,Default,,0,0,0,,La oferta se encogía mientras la demanda\Nrugía.
-Dialogue: 0,0:02:18.26,0:02:19.35,Default,,0,0,0,,¿Los precios?
-Dialogue: 0,0:02:19.35,0:02:20.37,Default,,0,0,0,,Para arriba.
-Dialogue: 0,0:02:20.82,0:02:22.99,Default,,0,0,0,,Cerilla tres: el misil.
-Dialogue: 0,0:02:22.99,0:02:26.57,Default,,0,0,0,,Febrero de 2022: Rusia invade Ucrania.
-Dialogue: 0,0:02:26.57,0:02:31.66,Default,,0,0,0,,El gas europeo se multiplica y el\Npetróleo se dispara.
-Dialogue: 0,0:02:31.66,0:02:34.30,Default,,0,0,0,,Cerilla directa al polvorín.
-Dialogue: 0,0:02:34.75,0:02:37.08,Default,,0,0,0,,Resultado: junio de 2022.
-Dialogue: 0,0:02:37.08,0:02:43.59,Default,,0,0,0,,Estados Unidos toca el 9,1 por ciento —\Nel peor dato en cuarenta años.
-Dialogue: 0,0:02:43.59,0:02:47.50,Default,,0,0,0,,Y en octubre, la zona euro cierra en\N10,6.
-Dialogue: 0,0:02:47.50,0:02:48.99,Default,,0,0,0,,Diez por ciento.
-Dialogue: 0,0:02:48.99,0:02:52.43,Default,,0,0,0,,La calculadora de la vida, en llamas.
-Dialogue: 0,0:02:52.88,0:02:55.58,Default,,0,0,0,,Ola dos: de 2022 a 2025.
-Dialogue: 0,0:02:55.58,0:02:57.15,Default,,0,0,0,,«La manguera».
-Dialogue: 0,0:02:57.15,0:03:01.09,Default,,0,0,0,,Porque el fuego había que apagarlo…
-Dialogue: 0,0:03:01.09,0:03:03.00,Default,,0,0,0,,y apagarlo dolió.
-Dialogue: 0,0:03:03.45,0:03:09.81,Default,,0,0,0,,Estados Unidos: la Reserva Federal soltó\Nla manguera más rápido que en
-Dialogue: 0,0:03:09.81,0:03:11.08,Default,,0,0,0,,cuarenta años.
-Dialogue: 0,0:03:11.08,0:03:15.80,Default,,0,0,0,,Del cero al 5,25 y 5,50 por ciento en\Njulio de 2023.
-Dialogue: 0,0:03:15.80,0:03:17.16,Default,,0,0,0,,Suena a locura.
-Dialogue: 0,0:03:17.16,0:03:18.89,Default,,0,0,0,,Pero era necesario.
-Dialogue: 0,0:03:19.34,0:03:24.94,Default,,0,0,0,,Europa no se quedó atrás: el BCE llegó\Nal 4 por ciento en septiembre de
-Dialogue: 0,0:03:24.94,0:03:25.81,Default,,0,0,0,,2023.
-Dialogue: 0,0:03:25.81,0:03:27.54,Default,,0,0,0,,Diez subidas seguidas.
-Dialogue: 0,0:03:27.54,0:03:30.70,Default,,0,0,0,,El Euríbor hizo el resto, lo sabes bien.
-Dialogue: 0,0:03:31.15,0:03:32.29,Default,,0,0,0,,Y se enfrió,
-Dialogue: 0,0:03:32.29,0:03:38.78,Default,,0,0,0,,sí: Estados Unidos cerró 2025 en torno\Nal 2,7 y Europa rozando el 2.
-Dialogue: 0,0:03:38.78,0:03:39.92,Default,,0,0,0,,Hubo fiesta.
-Dialogue: 0,0:03:39.92,0:03:43.07,Default,,0,0,0,,Pero la fiesta olvidó un detalle…
-Dialogue: 0,0:03:43.52,0:03:45.82,Default,,0,0,0,,Y si arrastras hipoteca…
-Dialogue: 0,0:03:45.82,0:03:49.94,Default,,0,0,0,,la variable pasó del uno y pico al 4 o\Nmás.
-Dialogue: 0,0:03:49.94,0:03:53.39,Default,,0,0,0,,La cuota pasó de 900 a 1.300 al mes.
-Dialogue: 0,0:03:53.39,0:03:54.44,Default,,0,0,0,,Misma casa.
-Dialogue: 0,0:03:54.44,0:03:55.79,Default,,0,0,0,,Mismos metros.
-Dialogue: 0,0:03:55.79,0:03:57.03,Default,,0,0,0,,Otra factura.
-Dialogue: 0,0:03:57.03,0:04:01.92,Default,,0,0,0,,Ejemplo ilustrativo — pero real como la\Nvida misma.
-Dialogue: 0,0:04:02.37,0:04:06.14,Default,,0,0,0,,La desinflación no es que los precios\Nbajen.
-Dialogue: 0,0:04:06.14,0:04:08.37,Default,,0,0,0,,Es que SUBEN MÁS DESPACIO.
-Dialogue: 0,0:04:08.82,0:04:11.11,Default,,0,0,0,,Y nadie te devolvió el dinero.
-Dialogue: 0,0:04:11.11,0:04:13.64,Default,,0,0,0,,Nadie te va a devolver el dinero.
-Dialogue: 0,0:04:13.64,0:04:17.54,Default,,0,0,0,,Los precios no volvieron atrás — y no\Nvan a volver.
-Dialogue: 0,0:04:17.99,0:04:20.10,Default,,0,0,0,,Y entonces llegó 2026.
-Dialogue: 0,0:04:20.10,0:04:23.09,Default,,0,0,0,,Ola tres: «la segunda cerilla».
-Dialogue: 0,0:04:23.09,0:04:29.43,Default,,0,0,0,,El 28 de febrero de 2026, Estados Unidos\Ne Israel atacaron a Irán.
-Dialogue: 0,0:04:29.88,0:04:33.77,Default,,0,0,0,,En ocho días, el petróleo pasó de 78 a\N131 dólares.
-Dialogue: 0,0:04:33.77,0:04:39.04,Default,,0,0,0,,Y el estrecho de Ormuz — por donde pasa\Nuna quinta parte del petróleo
-Dialogue: 0,0:04:39.04,0:04:44.08,Default,,0,0,0,,del mundo y una quinta parte del gas\Nlicuado — quedó semi-cerrado.
-Dialogue: 0,0:04:44.53,0:04:49.57,Default,,0,0,0,,El tráfico por Ormuz: de veinte millones\Nde barriles diarios…
-Dialogue: 0,0:04:49.57,0:04:51.14,Default,,0,0,0,,a 2,7 en primavera.
-Dialogue: 0,0:04:51.14,0:04:54.12,Default,,0,0,0,,Y sigue muy por debajo de lo normal.
-Dialogue: 0,0:04:54.12,0:04:56.85,Default,,0,0,0,,Esto no es un susto: es un peaje.
-Dialogue: 0,0:04:57.30,0:04:59.77,Default,,0,0,0,,¿Qué pasó con los precios?
-Dialogue: 0,0:04:59.77,0:05:04.51,Default,,0,0,0,,La zona euro cerró octubre en 4,0, según\NEurostat.
-Dialogue: 0,0:05:04.51,0:05:07.73,Default,,0,0,0,,Estados Unidos: 3,7 en septiembre…
-Dialogue: 0,0:05:07.73,0:05:09.82,Default,,0,0,0,,y subyacente solo 2,6.
-Dialogue: 0,0:05:09.82,0:05:12.38,Default,,0,0,0,,Es decir: la energía manda.
-Dialogue: 0,0:05:12.83,0:05:14.99,Default,,0,0,0,,¿Y por qué manda la energía?
-Dialogue: 0,0:05:14.99,0:05:18.23,Default,,0,0,0,,Porque si sube el gas, sube el\Ntransporte.
-Dialogue: 0,0:05:18.23,0:05:21.16,Default,,0,0,0,,Si sube el transporte, sube la comida.
-Dialogue: 0,0:05:21.16,0:05:23.40,Default,,0,0,0,,Si sube la comida, sube todo.
-Dialogue: 0,0:05:23.40,0:05:26.87,Default,,0,0,0,,La energía es el precio de los demás\Nprecios.
-Dialogue: 0,0:05:27.32,0:05:33.74,Default,,0,0,0,,Y en casa, en Países Bajos: 3,7 según el\NCBS — el dato más alto del año.
-Dialogue: 0,0:05:33.74,0:05:38.37,Default,,0,0,0,,Con el gas 52,5 por ciento más caro que\Nhace un año.
-Dialogue: 0,0:05:38.37,0:05:40.33,Default,,0,0,0,,Si tu factura te pesa…
-Dialogue: 0,0:05:40.33,0:05:42.20,Default,,0,0,0,,no es tu imaginación.
-Dialogue: 0,0:05:42.65,0:05:45.10,Default,,0,0,0,,¿Qué miramos a partir de ahora?
-Dialogue: 0,0:05:45.10,0:05:46.05,Default,,0,0,0,,Dos números.
-Dialogue: 0,0:05:46.05,0:05:48.58,Default,,0,0,0,,El primero: la prima de energía.
-Dialogue: 0,0:05:48.58,0:05:51.42,Default,,0,0,0,,Mientras Ormuz siga así, cada litro,
-Dialogue: 0,0:05:51.42,0:05:56.01,Default,,0,0,0,,cada factura de la luz y cada bolsa\Nlleva peaje de guerra.
-Dialogue: 0,0:05:56.46,0:05:58.70,Default,,0,0,0,,El segundo: las expectativas.
-Dialogue: 0,0:05:58.70,0:06:03.50,Default,,0,0,0,,Los consumidores ya esperan un 3,9 por\Nciento — antes era 3,6.
-Dialogue: 0,0:06:03.50,0:06:07.14,Default,,0,0,0,,Si tu jefe espera inflación, te sube el\Nsueldo.
-Dialogue: 0,0:06:07.14,0:06:10.62,Default,,0,0,0,,Si tu proveedor la espera, te sube la\Ntarifa.
-Dialogue: 0,0:06:11.07,0:06:13.35,Default,,0,0,0,,Tres futuros posibles.
-Dialogue: 0,0:06:13.35,0:06:16.87,Default,,0,0,0,,Aterrizaje suave: en torno al 2,5.
-Dialogue: 0,0:06:16.87,0:06:21.12,Default,,0,0,0,,Inflación alta y duradera: en torno al\N4.
-Dialogue: 0,0:06:21.12,0:06:25.47,Default,,0,0,0,,O la segunda descarga: camino del 5 o\Nmás.
-Dialogue: 0,0:06:25.47,0:06:26.92,Default,,0,0,0,,¿Quién decide?
-Dialogue: 0,0:06:26.92,0:06:29.30,Default,,0,0,0,,Cuánto dure la energía.
-Dialogue: 0,0:06:29.30,0:06:30.23,Default,,0,0,0,,Solo eso.
-Dialogue: 0,0:06:30.68,0:06:34.22,Default,,0,0,0,,Y cuidado con el círculo: sueldos que\Nsuben un 4,
-Dialogue: 0,0:06:34.22,0:06:37.62,Default,,0,0,0,,tarifas que suben un 4, precios que\Nsuben un 4.
-Dialogue: 0,0:06:37.62,0:06:39.86,Default,,0,0,0,,La serpiente se muerde la cola.
-Dialogue: 0,0:06:39.86,0:06:43.76,Default,,0,0,0,,Soltar ese nudo es el trabajo de los\Nbancos centrales.
-Dialogue: 0,0:06:44.21,0:06:48.45,Default,,0,0,0,,Regla uno: tu efectivo es un cubito de\Nhielo al sol.
-Dialogue: 0,0:06:48.45,0:06:50.73,Default,,0,0,0,,Quieto, cada mes vale menos.
-Dialogue: 0,0:06:50.73,0:06:55.94,Default,,0,0,0,,El depósito y la renta fija vuelven a\Nrendir — no te hacen rico,
-Dialogue: 0,0:06:55.94,0:06:57.33,Default,,0,0,0,,pero te protegen.
-Dialogue: 0,0:06:57.78,0:07:03.33,Default,,0,0,0,,Regla dos: la deuda a tipo fijo se\Ndevuelve con dinero barato.
-Dialogue: 0,0:07:03.33,0:07:08.17,Default,,0,0,0,,Lo que debes desde 2020 son euros de\N2020, no de 2026.
-Dialogue: 0,0:07:08.17,0:07:11.49,Default,,0,0,0,,El banco no celebra tu hipoteca fija.
-Dialogue: 0,0:07:11.49,0:07:13.10,Default,,0,0,0,,Tú, quizá un poco.
-Dialogue: 0,0:07:13.55,0:07:17.61,Default,,0,0,0,,Regla tres: pide tu subida con el IPC en\Nla mano.
-Dialogue: 0,0:07:17.61,0:07:22.74,Default,,0,0,0,,Un +4 con la inflación al 4 no es una\Nsubida: es estar quieto.
-Dialogue: 0,0:07:22.74,0:07:23.63,Default,,0,0,0,,Cada año.
-Dialogue: 0,0:07:23.63,0:07:24.79,Default,,0,0,0,,Sin vergüenza.
-Dialogue: 0,0:07:24.79,0:07:28.35,Default,,0,0,0,,Y esto es educación, no consejo\Nfinanciero.
-Dialogue: 0,0:07:28.80,0:07:32.80,Default,,0,0,0,,Tu tarea para esta semana: abre tu\Nextracto del banco.
-Dialogue: 0,0:07:32.80,0:07:36.59,Default,,0,0,0,,Marca tres gastos que han subido sin\Npedir permiso.
-Dialogue: 0,0:07:36.59,0:07:40.00,Default,,0,0,0,,Ese es tu termómetro personal de la\Ninflación.
-Dialogue: 0,0:07:40.00,0:07:41.48,Default,,0,0,0,,Y lo miras cada mes.
-Dialogue: 0,0:07:41.93,0:07:44.26,Default,,0,0,0,,Repaso en tres líneas.
-Dialogue: 0,0:07:44.26,0:07:47.22,Default,,0,0,0,,Uno: 2021-22, tres cerillas.
-Dialogue: 0,0:07:47.22,0:07:49.98,Default,,0,0,0,,Dos: 2022-25, la manguera.
-Dialogue: 0,0:07:49.98,0:07:53.26,Default,,0,0,0,,Tres: 2026, la segunda cerilla.
-Dialogue: 0,0:07:53.26,0:07:57.07,Default,,0,0,0,,El impuesto invisible ya lo conoces.
-Dialogue: 0,0:07:57.07,0:08:01.73,Default,,0,0,0,,Vígilalo como miras la previsión del\Ntiempo.
-Dialogue: 0,0:08:02.18,0:08:06.54,Default,,0,0,0,,El próximo episodio: ¿quién paga de\Nverdad los aranceles?
-Dialogue: 0,0:08:06.54,0:08:08.84,Default,,0,0,0,,¿El importador, el exportador…
-Dialogue: 0,0:08:08.84,0:08:09.71,Default,,0,0,0,,o tú?
-Dialogue: 0,0:08:09.71,0:08:12.09,Default,,0,0,0,,Suscríbete a El Precio de Todo.
-Dialogue: 0,0:08:12.09,0:08:13.69,Default,,0,0,0,,Todo tiene un precio…
-Dialogue: 0,0:08:13.69,0:08:14.77,Default,,0,0,0,,y su historia.
-Dialogue: 0,0:08:14.77,0:08:17.14,Default,,0,0,0,,Nos vemos en el próximo precio.
+Dialogue: 0,0:00:00.15,0:00:01.80,Plate,,0,0,0,,{\an5\pos(1202,1051)\p1}m -220 -44 l 220 -44 b 232 -44 242 -34 242 -22 l 242 22 b 242 34 232 44 220 44 l -220 44 b -232 44 -242 34 -242 22 l -242 -22 b -242 -34 -232 -44 -220 -44{\p0}
+Dialogue: 1,0:00:00.15,0:00:01.80,Cap,,0,0,0,,Tu café cuesta más.
+Dialogue: 0,0:00:01.80,0:00:03.80,Plate,,0,0,0,,{\an5\pos(1246,1051)\p1}m -264 -44 l 264 -44 b 277 -44 286 -34 286 -22 l 286 22 b 286 34 277 44 264 44 l -264 44 b -277 44 -286 34 -286 22 l -286 -22 b -286 -34 -277 -44 -264 -44{\p0}
+Dialogue: 1,0:00:01.80,0:00:03.80,Cap,,0,0,0,,Tu gasolina cuesta más.
+Dialogue: 0,0:00:03.80,0:00:04.84,Plate,,0,0,0,,{\an5\pos(1125,1051)\p1}m -143 -44 l 143 -44 b 155 -44 165 -34 165 -22 l 165 22 b 165 34 155 44 143 44 l -143 44 b -155 44 -165 34 -165 22 l -165 -22 b -165 -34 -155 -44 -143 -44{\p0}
+Dialogue: 1,0:00:03.80,0:00:04.84,Cap,,0,0,0,,Tu alquiler…
+Dialogue: 0,0:00:04.84,0:00:05.73,Plate,,0,0,0,,{\an5\pos(1093,1051)\p1}m -111 -44 l 111 -44 b 123 -44 133 -34 133 -22 l 133 22 b 133 34 123 44 111 44 l -111 44 b -123 44 -133 34 -133 22 l -133 -22 b -133 -34 -123 -44 -111 -44{\p0}
+Dialogue: 1,0:00:04.84,0:00:05.73,Cap,,0,0,0,,ya sabes.
+Dialogue: 0,0:00:05.73,0:00:11.63,Plate,,0,0,0,,{\an5\pos(1464,1051)\p1}m -482 -71 l 482 -71 b 495 -71 504 -61 504 -49 l 504 49 b 504 61 495 71 482 71 l -482 71 b -495 71 -504 61 -504 49 l -504 -49 b -504 -61 -495 -71 -482 -71{\p0}
+Dialogue: 1,0:00:05.73,0:00:11.63,Cap,,0,0,0,,Hoy te explico por qué — y no, no es culpa del\Nrepartidor del súper.
+Dialogue: 0,0:00:12.08,0:00:14.94,Plate,,0,0,0,,{\an5\pos(1386,1051)\p1}m -404 -44 l 404 -44 b 416 -44 426 -34 426 -22 l 426 22 b 426 34 416 44 404 44 l -404 44 b -416 44 -426 34 -426 22 l -426 -22 b -426 -34 -416 -44 -404 -44{\p0}
+Dialogue: 1,0:00:12.08,0:00:14.94,Cap,,0,0,0,,¿Por qué narices está todo más caro?
+Dialogue: 0,0:00:14.94,0:00:16.13,Plate,,0,0,0,,{\an5\pos(1168,1051)\p1}m -186 -44 l 186 -44 b 198 -44 208 -34 208 -22 l 208 22 b 208 34 198 44 186 44 l -186 44 b -198 44 -208 34 -208 22 l -208 -22 b -208 -34 -198 -44 -186 -44{\p0}
+Dialogue: 1,0:00:14.94,0:00:16.13,Cap,,0,0,0,,Buena pregunta.
+Dialogue: 0,0:00:16.13,0:00:21.76,Plate,,0,0,0,,{\an5\pos(1486,1051)\p1}m -504 -71 l 504 -71 b 516 -71 526 -61 526 -49 l 526 49 b 526 61 516 71 504 71 l -504 71 b -516 71 -526 61 -526 49 l -526 -49 b -526 -61 -516 -71 -504 -71{\p0}
+Dialogue: 1,0:00:16.13,0:00:21.76,Cap,,0,0,0,,Porque tocó lo que nadie quiere mirar de frente:\Nel impuesto invisible.
+Dialogue: 0,0:00:22.21,0:00:27.25,Plate,,0,0,0,,{\an5\pos(1447,1051)\p1}m -465 -71 l 465 -71 b 477 -71 487 -61 487 -49 l 487 49 b 487 61 477 71 465 71 l -465 71 b -477 71 -487 61 -487 49 l -487 -49 b -487 -61 -477 -71 -465 -71{\p0}
+Dialogue: 1,0:00:22.21,0:00:27.25,Cap,,0,0,0,,Respuesta corta: tu dinero compra cada día\Nmenos cosas.
+Dialogue: 0,0:00:27.25,0:00:31.46,Plate,,0,0,0,,{\an5\pos(1467,1051)\p1}m -485 -44 l 485 -44 b 497 -44 507 -34 507 -22 l 507 22 b 507 34 497 44 485 44 l -485 44 b -497 44 -507 34 -507 22 l -507 -22 b -507 -34 -497 -44 -485 -44{\p0}
+Dialogue: 1,0:00:27.25,0:00:31.46,Cap,,0,0,0,,Respuesta larga: esta es la historia completa.
+Dialogue: 0,0:00:31.46,0:00:33.65,Plate,,0,0,0,,{\an5\pos(1232,1051)\p1}m -250 -44 l 250 -44 b 262 -44 272 -34 272 -22 l 272 22 b 272 34 262 44 250 44 l -250 44 b -262 44 -272 34 -272 22 l -272 -22 b -272 -34 -262 -44 -250 -44{\p0}
+Dialogue: 1,0:00:31.46,0:00:33.65,Cap,,0,0,0,,Tres olas, cero relleno.
+Dialogue: 0,0:00:33.65,0:00:34.53,Plate,,0,0,0,,{\an5\pos(1074,1051)\p1}m -92 -44 l 92 -44 b 104 -44 114 -34 114 -22 l 114 22 b 114 34 104 44 92 44 l -92 44 b -104 44 -114 34 -114 22 l -114 -22 b -114 -34 -104 -44 -92 -44{\p0}
+Dialogue: 1,0:00:33.65,0:00:34.53,Cap,,0,0,0,,Vamos.
+Dialogue: 0,0:00:34.98,0:00:39.72,Plate,,0,0,0,,{\an5\pos(1472,1051)\p1}m -490 -71 l 490 -71 b 502 -71 512 -61 512 -49 l 512 49 b 512 61 502 71 490 71 l -490 71 b -502 71 -512 61 -512 49 l -512 -49 b -512 -61 -502 -71 -490 -71{\p0}
+Dialogue: 1,0:00:34.98,0:00:39.72,Cap,,0,0,0,,Mira tu café: hace cinco años costaba dos con\Ncincuenta.
+Dialogue: 0,0:00:39.72,0:00:41.50,Plate,,0,0,0,,{\an5\pos(1213,1051)\p1}m -231 -44 l 231 -44 b 244 -44 253 -34 253 -22 l 253 22 b 253 34 244 44 231 44 l -231 44 b -244 44 -253 34 -253 22 l -253 -22 b -253 -34 -244 -44 -231 -44{\p0}
+Dialogue: 1,0:00:39.72,0:00:41.50,Cap,,0,0,0,,Hoy, cuatro con diez.
+Dialogue: 0,0:00:41.50,0:00:42.44,Plate,,0,0,0,,{\an5\pos(1121,1051)\p1}m -139 -44 l 139 -44 b 151 -44 161 -34 161 -22 l 161 22 b 161 34 151 44 139 44 l -139 44 b -151 44 -161 34 -161 22 l -161 -22 b -161 -34 -151 -44 -139 -44{\p0}
+Dialogue: 1,0:00:41.50,0:00:42.44,Cap,,0,0,0,,Mismo café.
+Dialogue: 0,0:00:42.44,0:00:43.37,Plate,,0,0,0,,{\an5\pos(1132,1051)\p1}m -150 -44 l 150 -44 b 162 -44 172 -34 172 -22 l 172 22 b 172 34 162 44 150 44 l -150 44 b -162 44 -172 34 -172 22 l -172 -22 b -172 -34 -162 -44 -150 -44{\p0}
+Dialogue: 1,0:00:42.44,0:00:43.37,Cap,,0,0,0,,Misma mesa.
+Dialogue: 0,0:00:43.37,0:00:45.06,Plate,,0,0,0,,{\an5\pos(1211,1051)\p1}m -229 -44 l 229 -44 b 241 -44 251 -34 251 -22 l 251 22 b 251 34 241 44 229 44 l -229 44 b -241 44 -251 34 -251 22 l -251 -22 b -251 -34 -241 -44 -229 -44{\p0}
+Dialogue: 1,0:00:43.37,0:00:45.06,Cap,,0,0,0,,Ejemplo ilustrativo…
+Dialogue: 0,0:00:45.06,0:00:47.18,Plate,,0,0,0,,{\an5\pos(1262,1051)\p1}m -280 -44 l 280 -44 b 293 -44 302 -34 302 -22 l 302 22 b 302 34 293 44 280 44 l -280 44 b -293 44 -302 34 -302 22 l -302 -22 b -302 -34 -293 -44 -280 -44{\p0}
+Dialogue: 1,0:00:45.06,0:00:47.18,Cap,,0,0,0,,pero lo conoces de sobra.
+Dialogue: 0,0:00:47.63,0:00:52.65,Plate,,0,0,0,,{\an5\pos(1467,1051)\p1}m -485 -71 l 485 -71 b 497 -71 507 -61 507 -49 l 507 49 b 507 61 497 71 485 71 l -485 71 b -497 71 -507 61 -507 49 l -507 -49 b -507 -61 -497 -71 -485 -71{\p0}
+Dialogue: 1,0:00:47.63,0:00:52.65,Cap,,0,0,0,,Inflación: la transferencia silenciosa de poder\Nadquisitivo.
+Dialogue: 0,0:00:52.65,0:00:55.91,Plate,,0,0,0,,{\an5\pos(1386,1051)\p1}m -404 -44 l 404 -44 b 416 -44 426 -34 426 -22 l 426 22 b 426 34 416 44 404 44 l -404 44 b -416 44 -426 34 -426 22 l -426 -22 b -426 -34 -416 -44 -404 -44{\p0}
+Dialogue: 1,0:00:52.65,0:00:55.91,Cap,,0,0,0,,Traducido: a nadie le roban la cartera.
+Dialogue: 0,0:00:55.91,0:00:58.67,Plate,,0,0,0,,{\an5\pos(1349,1051)\p1}m -367 -44 l 367 -44 b 379 -44 389 -34 389 -22 l 389 22 b 389 34 379 44 367 44 l -367 44 b -379 44 -389 34 -389 22 l -389 -22 b -389 -34 -379 -44 -367 -44{\p0}
+Dialogue: 1,0:00:55.91,0:00:58.67,Cap,,0,0,0,,Simplemente, la vida se encarece.
+Dialogue: 0,0:00:59.12,0:01:03.44,Plate,,0,0,0,,{\an5\pos(1465,1051)\p1}m -483 -71 l 483 -71 b 495 -71 505 -61 505 -49 l 505 49 b 505 61 495 71 483 71 l -483 71 b -495 71 -505 61 -505 49 l -505 -49 b -505 -61 -495 -71 -483 -71{\p0}
+Dialogue: 1,0:00:59.12,0:01:03.44,Cap,,0,0,0,,Y tu carro del súper: el mismo carro, la misma\Nlista.
+Dialogue: 0,0:01:03.44,0:01:04.90,Plate,,0,0,0,,{\an5\pos(1199,1051)\p1}m -217 -44 l 217 -44 b 229 -44 239 -34 239 -22 l 239 22 b 239 34 229 44 217 44 l -217 44 b -229 44 -239 34 -239 22 l -239 -22 b -239 -34 -229 -44 -217 -44{\p0}
+Dialogue: 1,0:01:03.44,0:01:04.90,Cap,,0,0,0,,En Estados Unidos,
+Dialogue: 0,0:01:04.90,0:01:10.52,Plate,,0,0,0,,{\an5\pos(1487,1051)\p1}m -505 -71 l 505 -71 b 517 -71 527 -61 527 -49 l 527 49 b 527 61 517 71 505 71 l -505 71 b -517 71 -527 61 -527 49 l -527 -49 b -527 -61 -517 -71 -505 -71{\p0}
+Dialogue: 1,0:01:04.90,0:01:10.52,Cap,,0,0,0,,la cesta media cuesta casi un {\1c&H4DD8FF&}30 por ciento{\1c&HD3E6ED&} más\Nque en enero de {\1c&H4DD8FF&}2020.{\1c&HD3E6ED&}
+Dialogue: 0,0:01:10.97,0:01:16.40,Plate,,0,0,0,,{\an5\pos(1477,1051)\p1}m -495 -71 l 495 -71 b 507 -71 517 -61 517 -49 l 517 49 b 517 61 507 71 495 71 l -495 71 b -507 71 -517 61 -517 49 l -517 -49 b -517 -61 -507 -71 -495 -71{\p0}
+Dialogue: 1,0:01:10.97,0:01:16.40,Cap,,0,0,0,,Esta línea lo cuenta todo: los precios subiendo\Nsin permiso durante una
+Dialogue: 0,0:01:16.40,0:01:17.28,Plate,,0,0,0,,{\an5\pos(1078,1051)\p1}m -96 -44 l 96 -44 b 109 -44 118 -34 118 -22 l 118 22 b 118 34 109 44 96 44 l -96 44 b -109 44 -118 34 -118 22 l -118 -22 b -118 -34 -109 -44 -96 -44{\p0}
+Dialogue: 1,0:01:16.40,0:01:17.28,Cap,,0,0,0,,década.
+Dialogue: 0,0:01:17.28,0:01:18.89,Plate,,0,0,0,,{\an5\pos(1222,1051)\p1}m -240 -44 l 240 -44 b 252 -44 262 -34 262 -22 l 262 22 b 262 34 252 44 240 44 l -240 44 b -252 44 -262 34 -262 22 l -262 -22 b -262 -34 -252 -44 -240 -44{\p0}
+Dialogue: 1,0:01:17.28,0:01:18.89,Cap,,0,0,0,,Mira el pico de {\1c&H4DD8FF&}2022{\1c&HD3E6ED&}…
+Dialogue: 0,0:01:18.89,0:01:22.10,Plate,,0,0,0,,{\an5\pos(1424,1051)\p1}m -442 -44 l 442 -44 b 455 -44 464 -34 464 -22 l 464 22 b 464 34 455 44 442 44 l -442 44 b -455 44 -464 34 -464 22 l -464 -22 b -464 -34 -455 -44 -442 -44{\p0}
+Dialogue: 1,0:01:18.89,0:01:22.10,Cap,,0,0,0,,y mira lo que acaba de pasar a la derecha.
+Dialogue: 0,0:01:22.10,0:01:24.09,Plate,,0,0,0,,{\an5\pos(1261,1051)\p1}m -279 -44 l 279 -44 b 291 -44 301 -34 301 -22 l 301 22 b 301 34 291 44 279 44 l -279 44 b -291 44 -301 34 -301 22 l -301 -22 b -301 -34 -291 -44 -279 -44{\p0}
+Dialogue: 1,0:01:22.10,0:01:24.09,Cap,,0,0,0,,Ese rebote no es un error.
+Dialogue: 0,0:01:24.54,0:01:27.66,Plate,,0,0,0,,{\an5\pos(1286,1051)\p1}m -304 -44 l 304 -44 b 316 -44 326 -34 326 -22 l 326 22 b 326 34 316 44 304 44 l -304 44 b -316 44 -326 34 -326 22 l -326 -22 b -326 -34 -316 -44 -304 -44{\p0}
+Dialogue: 1,0:01:24.54,0:01:27.66,Cap,,0,0,0,,Todo esto pasó en tres olas.
+Dialogue: 0,0:01:27.66,0:01:30.33,Plate,,0,0,0,,{\an5\pos(1249,1051)\p1}m -267 -44 l 267 -44 b 279 -44 289 -34 289 -22 l 289 22 b 289 34 279 44 267 44 l -267 44 b -279 44 -289 34 -289 22 l -289 -22 b -289 -34 -279 -44 -267 -44{\p0}
+Dialogue: 1,0:01:27.66,0:01:30.33,Cap,,0,0,0,,La primera: {\1c&H4DD8FF&}2021 {\1c&HD3E6ED&}y {\1c&H4DD8FF&}2022.{\1c&HD3E6ED&}
+Dialogue: 0,0:01:30.33,0:01:33.34,Plate,,0,0,0,,{\an5\pos(1290,1051)\p1}m -308 -44 l 308 -44 b 320 -44 330 -34 330 -22 l 330 22 b 330 34 320 44 308 44 l -308 44 b -320 44 -330 34 -330 22 l -330 -22 b -330 -34 -320 -44 -308 -44{\p0}
+Dialogue: 1,0:01:30.33,0:01:33.34,Cap,,0,0,0,,La segunda: de {\1c&H4DD8FF&}2022 {\1c&HD3E6ED&}a {\1c&H4DD8FF&}2025.{\1c&HD3E6ED&}
+Dialogue: 0,0:01:33.34,0:01:37.46,Plate,,0,0,0,,{\an5\pos(1399,1051)\p1}m -417 -44 l 417 -44 b 429 -44 439 -34 439 -22 l 439 22 b 439 34 429 44 417 44 l -417 44 b -429 44 -439 34 -439 22 l -439 -22 b -439 -34 -429 -44 -417 -44{\p0}
+Dialogue: 1,0:01:33.34,0:01:37.46,Cap,,0,0,0,,La tercera: está pasando ahora mismo.
+Dialogue: 0,0:01:37.46,0:01:39.58,Plate,,0,0,0,,{\an5\pos(1209,1051)\p1}m -227 -44 l 227 -44 b 239 -44 249 -34 249 -22 l 249 22 b 249 34 239 44 227 44 l -227 44 b -239 44 -249 34 -249 22 l -249 -22 b -249 -34 -239 -44 -227 -44{\p0}
+Dialogue: 1,0:01:37.46,0:01:39.58,Cap,,0,0,0,,Entiende esas tres…
+Dialogue: 0,0:01:39.58,0:01:42.14,Plate,,0,0,0,,{\an5\pos(1226,1051)\p1}m -244 -44 l 244 -44 b 256 -44 266 -34 266 -22 l 266 22 b 266 34 256 44 244 44 l -244 44 b -256 44 -266 34 -266 22 l -266 -22 b -266 -34 -256 -44 -244 -44{\p0}
+Dialogue: 1,0:01:39.58,0:01:42.14,Cap,,0,0,0,,y entiendes tu cartera.
+Dialogue: 0,0:01:42.59,0:01:44.72,Plate,,0,0,0,,{\an5\pos(1209,1051)\p1}m -227 -44 l 227 -44 b 239 -44 249 -34 249 -22 l 249 22 b 249 34 239 44 227 44 l -227 44 b -239 44 -249 34 -249 22 l -249 -22 b -249 -34 -239 -44 -227 -44{\p0}
+Dialogue: 1,0:01:42.59,0:01:44.72,Cap,,0,0,0,,Ola uno: {\1c&H4DD8FF&}2021, {\1c&HD3E6ED&}{\1c&H4DD8FF&}2022.{\1c&HD3E6ED&}
+Dialogue: 0,0:01:44.72,0:01:47.28,Plate,,0,0,0,,{\an5\pos(1238,1051)\p1}m -256 -44 l 256 -44 b 268 -44 278 -34 278 -22 l 278 22 b 278 34 268 44 256 44 l -256 44 b -268 44 -278 34 -278 22 l -278 -22 b -278 -34 -268 -44 -256 -44{\p0}
+Dialogue: 1,0:01:44.72,0:01:47.28,Cap,,0,0,0,,Le decimos «la cerilla».
+Dialogue: 0,0:01:47.28,0:01:49.52,Plate,,0,0,0,,{\an5\pos(1224,1051)\p1}m -242 -44 l 242 -44 b 254 -44 264 -34 264 -22 l 264 22 b 264 34 254 44 242 44 l -242 44 b -254 44 -264 34 -264 22 l -264 -22 b -264 -34 -254 -44 -242 -44{\p0}
+Dialogue: 1,0:01:47.28,0:01:49.52,Cap,,0,0,0,,Y no hubo un villano…
+Dialogue: 0,0:01:49.52,0:01:51.55,Plate,,0,0,0,,{\an5\pos(1180,1051)\p1}m -198 -44 l 198 -44 b 210 -44 220 -34 220 -22 l 220 22 b 220 34 210 44 198 44 l -198 44 b -210 44 -220 34 -220 22 l -220 -22 b -220 -34 -210 -44 -198 -44{\p0}
+Dialogue: 1,0:01:49.52,0:01:51.55,Cap,,0,0,0,,hubo tres cerillas.
+Dialogue: 0,0:01:52.00,0:01:53.89,Plate,,0,0,0,,{\an5\pos(1251,1051)\p1}m -269 -44 l 269 -44 b 281 -44 291 -34 291 -22 l 291 22 b 291 34 281 44 269 44 l -269 44 b -281 44 -291 34 -291 22 l -291 -22 b -291 -34 -281 -44 -269 -44{\p0}
+Dialogue: 1,0:01:52.00,0:01:53.89,Cap,,0,0,0,,Cerilla uno: los cheques.
+Dialogue: 0,0:01:53.89,0:01:58.65,Plate,,0,0,0,,{\an5\pos(1388,1051)\p1}m -406 -71 l 406 -71 b 418 -71 428 -61 428 -49 l 428 49 b 428 61 418 71 406 71 l -406 71 b -418 71 -428 61 -428 49 l -428 -49 b -428 -61 -418 -71 -406 -71{\p0}
+Dialogue: 1,0:01:53.89,0:01:58.65,Cap,,0,0,0,,Los gobiernos repartieron dinero para\Nsobrevivir a la pandemia.
+Dialogue: 0,0:01:58.65,0:01:59.54,Plate,,0,0,0,,{\an5\pos(1100,1051)\p1}m -118 -44 l 118 -44 b 130 -44 140 -34 140 -22 l 140 22 b 140 34 130 44 118 44 l -118 44 b -130 44 -140 34 -140 22 l -140 -22 b -140 -34 -130 -44 -118 -44{\p0}
+Dialogue: 1,0:01:58.65,0:01:59.54,Cap,,0,0,0,,Funcionó.
+Dialogue: 0,0:01:59.54,0:02:01.50,Plate,,0,0,0,,{\an5\pos(1289,1051)\p1}m -307 -44 l 307 -44 b 319 -44 329 -34 329 -22 l 329 22 b 329 34 319 44 307 44 l -307 44 b -319 44 -329 34 -329 22 l -329 -22 b -329 -34 -319 -44 -307 -44{\p0}
+Dialogue: 1,0:01:59.54,0:02:01.50,Cap,,0,0,0,,Tanto, que sobraba dinero…
+Dialogue: 0,0:02:01.50,0:02:06.64,Plate,,0,0,0,,{\an5\pos(1455,1051)\p1}m -473 -71 l 473 -71 b 485 -71 495 -61 495 -49 l 495 49 b 495 61 485 71 473 71 l -473 71 b -485 71 -495 61 -495 49 l -495 -49 b -495 -61 -485 -71 -473 -71{\p0}
+Dialogue: 1,0:02:01.50,0:02:06.64,Cap,,0,0,0,,persiguiendo las mismas pizzas, los mismos\Ncoches, los mismos pisos.
+Dialogue: 0,0:02:07.09,0:02:09.04,Plate,,0,0,0,,{\an5\pos(1218,1051)\p1}m -236 -44 l 236 -44 b 248 -44 258 -34 258 -22 l 258 22 b 258 34 248 44 236 44 l -236 44 b -248 44 -258 34 -258 22 l -258 -22 b -258 -34 -248 -44 -236 -44{\p0}
+Dialogue: 1,0:02:07.09,0:02:09.04,Cap,,0,0,0,,Cerilla dos: el atasco.
+Dialogue: 0,0:02:09.04,0:02:14.28,Plate,,0,0,0,,{\an5\pos(1445,1051)\p1}m -463 -71 l 463 -71 b 475 -71 485 -61 485 -49 l 485 49 b 485 61 475 71 463 71 l -463 71 b -475 71 -485 61 -485 49 l -485 -49 b -485 -61 -475 -71 -463 -71{\p0}
+Dialogue: 1,0:02:09.04,0:02:14.28,Cap,,0,0,0,,Puertos parados, fábricas sin chips, barcos\Nesperando semanas.
+Dialogue: 0,0:02:14.28,0:02:18.26,Plate,,0,0,0,,{\an5\pos(1491,1051)\p1}m -509 -44 l 509 -44 b 521 -44 531 -34 531 -22 l 531 22 b 531 34 521 44 509 44 l -509 44 b -521 44 -531 34 -531 22 l -531 -22 b -531 -34 -521 -44 -509 -44{\p0}
+Dialogue: 1,0:02:14.28,0:02:18.26,Cap,,0,0,0,,La oferta se encogía mientras la demanda rugía.
+Dialogue: 0,0:02:18.26,0:02:19.35,Plate,,0,0,0,,{\an5\pos(1143,1051)\p1}m -161 -44 l 161 -44 b 173 -44 183 -34 183 -22 l 183 22 b 183 34 173 44 161 44 l -161 44 b -173 44 -183 34 -183 22 l -183 -22 b -183 -34 -173 -44 -161 -44{\p0}
+Dialogue: 1,0:02:18.26,0:02:19.35,Cap,,0,0,0,,¿Los precios?
+Dialogue: 0,0:02:19.35,0:02:20.37,Plate,,0,0,0,,{\an5\pos(1115,1051)\p1}m -133 -44 l 133 -44 b 146 -44 155 -34 155 -22 l 155 22 b 155 34 146 44 133 44 l -133 44 b -146 44 -155 34 -155 22 l -155 -22 b -155 -34 -146 -44 -133 -44{\p0}
+Dialogue: 1,0:02:19.35,0:02:20.37,Cap,,0,0,0,,Para arriba.
+Dialogue: 0,0:02:20.82,0:02:22.99,Plate,,0,0,0,,{\an5\pos(1198,1051)\p1}m -216 -44 l 216 -44 b 228 -44 238 -34 238 -22 l 238 22 b 238 34 228 44 216 44 l -216 44 b -228 44 -238 34 -238 22 l -238 -22 b -238 -34 -228 -44 -216 -44{\p0}
+Dialogue: 1,0:02:20.82,0:02:22.99,Cap,,0,0,0,,Cerilla tres: el misil.
+Dialogue: 0,0:02:22.99,0:02:26.57,Plate,,0,0,0,,{\an5\pos(1404,1051)\p1}m -422 -44 l 422 -44 b 434 -44 444 -34 444 -22 l 444 22 b 444 34 434 44 422 44 l -422 44 b -434 44 -444 34 -444 22 l -444 -22 b -444 -34 -434 -44 -422 -44{\p0}
+Dialogue: 1,0:02:22.99,0:02:26.57,Cap,,0,0,0,,Febrero de {\1c&H4DD8FF&}2022{\1c&HD3E6ED&}: Rusia invade Ucrania.
+Dialogue: 0,0:02:26.57,0:02:31.66,Plate,,0,0,0,,{\an5\pos(1447,1051)\p1}m -465 -71 l 465 -71 b 477 -71 487 -61 487 -49 l 487 49 b 487 61 477 71 465 71 l -465 71 b -477 71 -487 61 -487 49 l -487 -49 b -487 -61 -477 -71 -465 -71{\p0}
+Dialogue: 1,0:02:26.57,0:02:31.66,Cap,,0,0,0,,El gas europeo se multiplica y el petróleo se\Ndispara.
+Dialogue: 0,0:02:31.66,0:02:34.30,Plate,,0,0,0,,{\an5\pos(1259,1051)\p1}m -277 -44 l 277 -44 b 289 -44 299 -34 299 -22 l 299 22 b 299 34 289 44 277 44 l -277 44 b -289 44 -299 34 -299 22 l -299 -22 b -299 -34 -289 -44 -277 -44{\p0}
+Dialogue: 1,0:02:31.66,0:02:34.30,Cap,,0,0,0,,Cerilla directa al polvorín.
+Dialogue: 0,0:02:34.75,0:02:37.08,Plate,,0,0,0,,{\an5\pos(1259,1051)\p1}m -277 -44 l 277 -44 b 289 -44 299 -34 299 -22 l 299 22 b 299 34 289 44 277 44 l -277 44 b -289 44 -299 34 -299 22 l -299 -22 b -299 -34 -289 -44 -277 -44{\p0}
+Dialogue: 1,0:02:34.75,0:02:37.08,Cap,,0,0,0,,Resultado: junio de {\1c&H4DD8FF&}2022.{\1c&HD3E6ED&}
+Dialogue: 0,0:02:37.08,0:02:43.59,Plate,,0,0,0,,{\an5\pos(1482,1051)\p1}m -500 -71 l 500 -71 b 512 -71 522 -61 522 -49 l 522 49 b 522 61 512 71 500 71 l -500 71 b -512 71 -522 61 -522 49 l -522 -49 b -522 -61 -512 -71 -500 -71{\p0}
+Dialogue: 1,0:02:37.08,0:02:43.59,Cap,,0,0,0,,Estados Unidos toca el {\1c&H4DD8FF&}9,1 por ciento{\1c&HD3E6ED&} — el peor\Ndato en cuarenta años.
+Dialogue: 0,0:02:43.59,0:02:47.50,Plate,,0,0,0,,{\an5\pos(1415,1051)\p1}m -433 -44 l 433 -44 b 445 -44 455 -34 455 -22 l 455 22 b 455 34 445 44 433 44 l -433 44 b -445 44 -455 34 -455 22 l -455 -22 b -455 -34 -445 -44 -433 -44{\p0}
+Dialogue: 1,0:02:43.59,0:02:47.50,Cap,,0,0,0,,Y en octubre, la zona euro cierra en {\1c&H4DD8FF&}10,6{\1c&HD3E6ED&}.
+Dialogue: 0,0:02:47.50,0:02:48.99,Plate,,0,0,0,,{\an5\pos(1157,1051)\p1}m -175 -44 l 175 -44 b 187 -44 197 -34 197 -22 l 197 22 b 197 34 187 44 175 44 l -175 44 b -187 44 -197 34 -197 22 l -197 -22 b -197 -34 -187 -44 -175 -44{\p0}
+Dialogue: 1,0:02:47.50,0:02:48.99,Cap,,0,0,0,,Diez por ciento.
+Dialogue: 0,0:02:48.99,0:02:52.43,Plate,,0,0,0,,{\an5\pos(1367,1051)\p1}m -385 -44 l 385 -44 b 397 -44 407 -34 407 -22 l 407 22 b 407 34 397 44 385 44 l -385 44 b -397 44 -407 34 -407 22 l -407 -22 b -407 -34 -397 -44 -385 -44{\p0}
+Dialogue: 1,0:02:48.99,0:02:52.43,Cap,,0,0,0,,La calculadora de la vida, en llamas.
+Dialogue: 0,0:02:52.88,0:02:55.58,Plate,,0,0,0,,{\an5\pos(1249,1051)\p1}m -267 -44 l 267 -44 b 279 -44 289 -34 289 -22 l 289 22 b 289 34 279 44 267 44 l -267 44 b -279 44 -289 34 -289 22 l -289 -22 b -289 -34 -279 -44 -267 -44{\p0}
+Dialogue: 1,0:02:52.88,0:02:55.58,Cap,,0,0,0,,Ola dos: de {\1c&H4DD8FF&}2022 {\1c&HD3E6ED&}a {\1c&H4DD8FF&}2025.{\1c&HD3E6ED&}
+Dialogue: 0,0:02:55.58,0:02:57.15,Plate,,0,0,0,,{\an5\pos(1162,1051)\p1}m -180 -44 l 180 -44 b 192 -44 202 -34 202 -22 l 202 22 b 202 34 192 44 180 44 l -180 44 b -192 44 -202 34 -202 22 l -202 -22 b -202 -34 -192 -44 -180 -44{\p0}
+Dialogue: 1,0:02:55.58,0:02:57.15,Cap,,0,0,0,,«La manguera».
+Dialogue: 0,0:02:57.15,0:03:01.09,Plate,,0,0,0,,{\an5\pos(1382,1051)\p1}m -400 -44 l 400 -44 b 412 -44 422 -34 422 -22 l 422 22 b 422 34 412 44 400 44 l -400 44 b -412 44 -422 34 -422 22 l -422 -22 b -422 -34 -412 -44 -400 -44{\p0}
+Dialogue: 1,0:02:57.15,0:03:01.09,Cap,,0,0,0,,Porque el fuego había que apagarlo…
+Dialogue: 0,0:03:01.09,0:03:03.00,Plate,,0,0,0,,{\an5\pos(1166,1051)\p1}m -184 -44 l 184 -44 b 196 -44 206 -34 206 -22 l 206 22 b 206 34 196 44 184 44 l -184 44 b -196 44 -206 34 -206 22 l -206 -22 b -206 -34 -196 -44 -184 -44{\p0}
+Dialogue: 1,0:03:01.09,0:03:03.00,Cap,,0,0,0,,y apagarlo dolió.
+Dialogue: 0,0:03:03.45,0:03:09.81,Plate,,0,0,0,,{\an5\pos(1445,1051)\p1}m -463 -71 l 463 -71 b 475 -71 485 -61 485 -49 l 485 49 b 485 61 475 71 463 71 l -463 71 b -475 71 -485 61 -485 49 l -485 -49 b -485 -61 -475 -71 -463 -71{\p0}
+Dialogue: 1,0:03:03.45,0:03:09.81,Cap,,0,0,0,,Estados Unidos: la Reserva Federal soltó la\Nmanguera más rápido que en
+Dialogue: 0,0:03:09.81,0:03:11.08,Plate,,0,0,0,,{\an5\pos(1150,1051)\p1}m -168 -44 l 168 -44 b 180 -44 190 -34 190 -22 l 190 22 b 190 34 180 44 168 44 l -168 44 b -180 44 -190 34 -190 22 l -190 -22 b -190 -34 -180 -44 -168 -44{\p0}
+Dialogue: 1,0:03:09.81,0:03:11.08,Cap,,0,0,0,,cuarenta años.
+Dialogue: 0,0:03:11.08,0:03:15.80,Plate,,0,0,0,,{\an5\pos(1440,1051)\p1}m -458 -71 l 458 -71 b 470 -71 480 -61 480 -49 l 480 49 b 480 61 470 71 458 71 l -458 71 b -470 71 -480 61 -480 49 l -480 -49 b -480 -61 -470 -71 -458 -71{\p0}
+Dialogue: 1,0:03:11.08,0:03:15.80,Cap,,0,0,0,,Del cero al {\1c&H4DD8FF&}5,25 {\1c&HD3E6ED&}y {\1c&H4DD8FF&}5,50 por ciento{\1c&HD3E6ED&} en julio de\N{\1c&H4DD8FF&}2023.{\1c&HD3E6ED&}
+Dialogue: 0,0:03:15.80,0:03:17.16,Plate,,0,0,0,,{\an5\pos(1155,1051)\p1}m -173 -44 l 173 -44 b 186 -44 195 -34 195 -22 l 195 22 b 195 34 186 44 173 44 l -173 44 b -186 44 -195 34 -195 22 l -195 -22 b -195 -34 -186 -44 -173 -44{\p0}
+Dialogue: 1,0:03:15.80,0:03:17.16,Cap,,0,0,0,,Suena a locura.
+Dialogue: 0,0:03:17.16,0:03:18.89,Plate,,0,0,0,,{\an5\pos(1197,1051)\p1}m -215 -44 l 215 -44 b 227 -44 237 -34 237 -22 l 237 22 b 237 34 227 44 215 44 l -215 44 b -227 44 -237 34 -237 22 l -237 -22 b -237 -34 -227 -44 -215 -44{\p0}
+Dialogue: 1,0:03:17.16,0:03:18.89,Cap,,0,0,0,,Pero era necesario.
+Dialogue: 0,0:03:19.34,0:03:24.94,Plate,,0,0,0,,{\an5\pos(1477,1051)\p1}m -495 -71 l 495 -71 b 507 -71 517 -61 517 -49 l 517 49 b 517 61 507 71 495 71 l -495 71 b -507 71 -517 61 -517 49 l -517 -49 b -517 -61 -507 -71 -495 -71{\p0}
+Dialogue: 1,0:03:19.34,0:03:24.94,Cap,,0,0,0,,Europa no se quedó atrás: el BCE llegó al {\1c&H4DD8FF&}4 {\1c&HD3E6ED&}por\Nciento en septiembre de
+Dialogue: 0,0:03:24.94,0:03:25.81,Plate,,0,0,0,,{\an5\pos(1053,1051)\p1}m -71 -44 l 71 -44 b 83 -44 93 -34 93 -22 l 93 22 b 93 34 83 44 71 44 l -71 44 b -83 44 -93 34 -93 22 l -93 -22 b -93 -34 -83 -44 -71 -44{\p0}
+Dialogue: 1,0:03:24.94,0:03:25.81,Cap,,0,0,0,,{\1c&H4DD8FF&}2023.{\1c&HD3E6ED&}
+Dialogue: 0,0:03:25.81,0:03:27.54,Plate,,0,0,0,,{\an5\pos(1235,1051)\p1}m -253 -44 l 253 -44 b 265 -44 275 -34 275 -22 l 275 22 b 275 34 265 44 253 44 l -253 44 b -265 44 -275 34 -275 22 l -275 -22 b -275 -34 -265 -44 -253 -44{\p0}
+Dialogue: 1,0:03:25.81,0:03:27.54,Cap,,0,0,0,,Diez subidas seguidas.
+Dialogue: 0,0:03:27.54,0:03:30.70,Plate,,0,0,0,,{\an5\pos(1382,1051)\p1}m -400 -44 l 400 -44 b 412 -44 422 -34 422 -22 l 422 22 b 422 34 412 44 400 44 l -400 44 b -412 44 -422 34 -422 22 l -422 -22 b -422 -34 -412 -44 -400 -44{\p0}
+Dialogue: 1,0:03:27.54,0:03:30.70,Cap,,0,0,0,,El Euríbor hizo el resto, lo sabes bien.
+Dialogue: 0,0:03:31.15,0:03:32.29,Plate,,0,0,0,,{\an5\pos(1111,1051)\p1}m -129 -44 l 129 -44 b 141 -44 151 -34 151 -22 l 151 22 b 151 34 141 44 129 44 l -129 44 b -141 44 -151 34 -151 22 l -151 -22 b -151 -34 -141 -44 -129 -44{\p0}
+Dialogue: 1,0:03:31.15,0:03:32.29,Cap,,0,0,0,,Y se enfrió,
+Dialogue: 0,0:03:32.29,0:03:38.78,Plate,,0,0,0,,{\an5\pos(1473,1051)\p1}m -491 -71 l 491 -71 b 504 -71 513 -61 513 -49 l 513 49 b 513 61 504 71 491 71 l -491 71 b -504 71 -513 61 -513 49 l -513 -49 b -513 -61 -504 -71 -491 -71{\p0}
+Dialogue: 1,0:03:32.29,0:03:38.78,Cap,,0,0,0,,sí: Estados Unidos cerró {\1c&H4DD8FF&}2025 {\1c&HD3E6ED&}en torno al {\1c&H4DD8FF&}2,7 {\1c&HD3E6ED&}y\NEuropa rozando el {\1c&H4DD8FF&}2.{\1c&HD3E6ED&}
+Dialogue: 0,0:03:38.78,0:03:39.92,Plate,,0,0,0,,{\an5\pos(1120,1051)\p1}m -138 -44 l 138 -44 b 150 -44 160 -34 160 -22 l 160 22 b 160 34 150 44 138 44 l -138 44 b -150 44 -160 34 -160 22 l -160 -22 b -160 -34 -150 -44 -138 -44{\p0}
+Dialogue: 1,0:03:38.78,0:03:39.92,Cap,,0,0,0,,Hubo fiesta.
+Dialogue: 0,0:03:39.92,0:03:43.07,Plate,,0,0,0,,{\an5\pos(1325,1051)\p1}m -343 -44 l 343 -44 b 356 -44 365 -34 365 -22 l 365 22 b 365 34 356 44 343 44 l -343 44 b -356 44 -365 34 -365 22 l -365 -22 b -365 -34 -356 -44 -343 -44{\p0}
+Dialogue: 1,0:03:39.92,0:03:43.07,Cap,,0,0,0,,Pero la fiesta olvidó un detalle…
+Dialogue: 0,0:03:43.52,0:03:45.82,Plate,,0,0,0,,{\an5\pos(1249,1051)\p1}m -267 -44 l 267 -44 b 279 -44 289 -34 289 -22 l 289 22 b 289 34 279 44 267 44 l -267 44 b -279 44 -289 34 -289 22 l -289 -22 b -289 -34 -279 -44 -267 -44{\p0}
+Dialogue: 1,0:03:43.52,0:03:45.82,Cap,,0,0,0,,Y si arrastras hipoteca…
+Dialogue: 0,0:03:45.82,0:03:49.94,Plate,,0,0,0,,{\an5\pos(1418,1051)\p1}m -436 -44 l 436 -44 b 448 -44 458 -34 458 -22 l 458 22 b 458 34 448 44 436 44 l -436 44 b -448 44 -458 34 -458 22 l -458 -22 b -458 -34 -448 -44 -436 -44{\p0}
+Dialogue: 1,0:03:45.82,0:03:49.94,Cap,,0,0,0,,la variable pasó del uno y pico al {\1c&H4DD8FF&}4 {\1c&HD3E6ED&}o más.
+Dialogue: 0,0:03:49.94,0:03:53.39,Plate,,0,0,0,,{\an5\pos(1373,1051)\p1}m -391 -44 l 391 -44 b 403 -44 413 -34 413 -22 l 413 22 b 413 34 403 44 391 44 l -391 44 b -403 44 -413 34 -413 22 l -413 -22 b -413 -34 -403 -44 -391 -44{\p0}
+Dialogue: 1,0:03:49.94,0:03:53.39,Cap,,0,0,0,,La cuota pasó de {\1c&H4DD8FF&}900 {\1c&HD3E6ED&}a {\1c&H4DD8FF&}1.300 {\1c&HD3E6ED&}al mes.
+Dialogue: 0,0:03:53.39,0:03:54.44,Plate,,0,0,0,,{\an5\pos(1125,1051)\p1}m -143 -44 l 143 -44 b 155 -44 165 -34 165 -22 l 165 22 b 165 34 155 44 143 44 l -143 44 b -155 44 -165 34 -165 22 l -165 -22 b -165 -34 -155 -44 -143 -44{\p0}
+Dialogue: 1,0:03:53.39,0:03:54.44,Cap,,0,0,0,,Misma casa.
+Dialogue: 0,0:03:54.44,0:03:55.79,Plate,,0,0,0,,{\an5\pos(1162,1051)\p1}m -180 -44 l 180 -44 b 192 -44 202 -34 202 -22 l 202 22 b 202 34 192 44 180 44 l -180 44 b -192 44 -202 34 -202 22 l -202 -22 b -202 -34 -192 -44 -180 -44{\p0}
+Dialogue: 1,0:03:54.44,0:03:55.79,Cap,,0,0,0,,Mismos metros.
+Dialogue: 0,0:03:55.79,0:03:57.03,Plate,,0,0,0,,{\an5\pos(1126,1051)\p1}m -144 -44 l 144 -44 b 156 -44 166 -34 166 -22 l 166 22 b 166 34 156 44 144 44 l -144 44 b -156 44 -166 34 -166 22 l -166 -22 b -166 -34 -156 -44 -144 -44{\p0}
+Dialogue: 1,0:03:55.79,0:03:57.03,Cap,,0,0,0,,Otra factura.
+Dialogue: 0,0:03:57.03,0:04:01.92,Plate,,0,0,0,,{\an5\pos(1447,1051)\p1}m -465 -71 l 465 -71 b 477 -71 487 -61 487 -49 l 487 49 b 487 61 477 71 465 71 l -465 71 b -477 71 -487 61 -487 49 l -487 -49 b -487 -61 -477 -71 -465 -71{\p0}
+Dialogue: 1,0:03:57.03,0:04:01.92,Cap,,0,0,0,,Ejemplo ilustrativo — pero real como la vida\Nmisma.
+Dialogue: 0,0:04:02.37,0:04:06.14,Plate,,0,0,0,,{\an5\pos(1445,1051)\p1}m -463 -44 l 463 -44 b 475 -44 485 -34 485 -22 l 485 22 b 485 34 475 44 463 44 l -463 44 b -475 44 -485 34 -485 22 l -485 -22 b -485 -34 -475 -44 -463 -44{\p0}
+Dialogue: 1,0:04:02.37,0:04:06.14,Cap,,0,0,0,,La desinflación no es que los precios bajen.
+Dialogue: 0,0:04:06.14,0:04:08.37,Plate,,0,0,0,,{\an5\pos(1331,1051)\p1}m -349 -44 l 349 -44 b 361 -44 371 -34 371 -22 l 371 22 b 371 34 361 44 349 44 l -349 44 b -361 44 -371 34 -371 22 l -371 -22 b -371 -34 -361 -44 -349 -44{\p0}
+Dialogue: 1,0:04:06.14,0:04:08.37,Cap,,0,0,0,,Es que SUBEN MÁS DESPACIO.
+Dialogue: 0,0:04:08.82,0:04:11.11,Plate,,0,0,0,,{\an5\pos(1291,1051)\p1}m -309 -44 l 309 -44 b 321 -44 331 -34 331 -22 l 331 22 b 331 34 321 44 309 44 l -309 44 b -321 44 -331 34 -331 22 l -331 -22 b -331 -34 -321 -44 -309 -44{\p0}
+Dialogue: 1,0:04:08.82,0:04:11.11,Cap,,0,0,0,,Y nadie te devolvió el dinero.
+Dialogue: 0,0:04:11.11,0:04:13.64,Plate,,0,0,0,,{\an5\pos(1323,1051)\p1}m -341 -44 l 341 -44 b 353 -44 363 -34 363 -22 l 363 22 b 363 34 353 44 341 44 l -341 44 b -353 44 -363 34 -363 22 l -363 -22 b -363 -34 -353 -44 -341 -44{\p0}
+Dialogue: 1,0:04:11.11,0:04:13.64,Cap,,0,0,0,,Nadie te va a devolver el dinero.
+Dialogue: 0,0:04:13.64,0:04:17.54,Plate,,0,0,0,,{\an5\pos(1439,1051)\p1}m -457 -71 l 457 -71 b 470 -71 479 -61 479 -49 l 479 49 b 479 61 470 71 457 71 l -457 71 b -470 71 -479 61 -479 49 l -479 -49 b -479 -61 -470 -71 -457 -71{\p0}
+Dialogue: 1,0:04:13.64,0:04:17.54,Cap,,0,0,0,,Los precios no volvieron atrás — y no van a\Nvolver.
+Dialogue: 0,0:04:17.99,0:04:20.10,Plate,,0,0,0,,{\an5\pos(1231,1051)\p1}m -249 -44 l 249 -44 b 261 -44 271 -34 271 -22 l 271 22 b 271 34 261 44 249 44 l -249 44 b -261 44 -271 34 -271 22 l -271 -22 b -271 -34 -261 -44 -249 -44{\p0}
+Dialogue: 1,0:04:17.99,0:04:20.10,Cap,,0,0,0,,Y entonces llegó {\1c&H4DD8FF&}2026.{\1c&HD3E6ED&}
+Dialogue: 0,0:04:20.10,0:04:23.09,Plate,,0,0,0,,{\an5\pos(1302,1051)\p1}m -320 -44 l 320 -44 b 332 -44 342 -34 342 -22 l 342 22 b 342 34 332 44 320 44 l -320 44 b -332 44 -342 34 -342 22 l -342 -22 b -342 -34 -332 -44 -320 -44{\p0}
+Dialogue: 1,0:04:20.10,0:04:23.09,Cap,,0,0,0,,Ola tres: «la segunda cerilla».
+Dialogue: 0,0:04:23.09,0:04:29.43,Plate,,0,0,0,,{\an5\pos(1438,1051)\p1}m -456 -71 l 456 -71 b 468 -71 478 -61 478 -49 l 478 49 b 478 61 468 71 456 71 l -456 71 b -468 71 -478 61 -478 49 l -478 -49 b -478 -61 -468 -71 -456 -71{\p0}
+Dialogue: 1,0:04:23.09,0:04:29.43,Cap,,0,0,0,,El {\1c&H4DD8FF&}28 {\1c&HD3E6ED&}de febrero de {\1c&H4DD8FF&}2026, {\1c&HD3E6ED&}Estados Unidos e\NIsrael atacaron a Irán.
+Dialogue: 0,0:04:29.88,0:04:33.77,Plate,,0,0,0,,{\an5\pos(1428,1051)\p1}m -446 -71 l 446 -71 b 458 -71 468 -61 468 -49 l 468 49 b 468 61 458 71 446 71 l -446 71 b -458 71 -468 61 -468 49 l -468 -49 b -468 -61 -458 -71 -446 -71{\p0}
+Dialogue: 1,0:04:29.88,0:04:33.77,Cap,,0,0,0,,En ocho días, el petróleo pasó de {\1c&H4DD8FF&}78 {\1c&HD3E6ED&}a {\1c&H4DD8FF&}131{\1c&HD3E6ED&}\Ndólares.
+Dialogue: 0,0:04:33.77,0:04:39.04,Plate,,0,0,0,,{\an5\pos(1470,1051)\p1}m -488 -71 l 488 -71 b 500 -71 510 -61 510 -49 l 510 49 b 510 61 500 71 488 71 l -488 71 b -500 71 -510 61 -510 49 l -510 -49 b -510 -61 -500 -71 -488 -71{\p0}
+Dialogue: 1,0:04:33.77,0:04:39.04,Cap,,0,0,0,,Y el estrecho de Ormuz — por donde pasa una\Nquinta parte del petróleo
+Dialogue: 0,0:04:39.04,0:04:44.08,Plate,,0,0,0,,{\an5\pos(1480,1051)\p1}m -498 -71 l 498 -71 b 510 -71 520 -61 520 -49 l 520 49 b 520 61 510 71 498 71 l -498 71 b -510 71 -520 61 -520 49 l -520 -49 b -520 -61 -510 -71 -498 -71{\p0}
+Dialogue: 1,0:04:39.04,0:04:44.08,Cap,,0,0,0,,del mundo y una quinta parte del gas licuado —\Nquedó semi-cerrado.
+Dialogue: 0,0:04:44.53,0:04:49.57,Plate,,0,0,0,,{\an5\pos(1431,1051)\p1}m -449 -71 l 449 -71 b 461 -71 471 -61 471 -49 l 471 49 b 471 61 461 71 449 71 l -449 71 b -461 71 -471 61 -471 49 l -471 -49 b -471 -61 -461 -71 -449 -71{\p0}
+Dialogue: 1,0:04:44.53,0:04:49.57,Cap,,0,0,0,,El tráfico por Ormuz: de veinte millones de\Nbarriles diarios…
+Dialogue: 0,0:04:49.57,0:04:51.14,Plate,,0,0,0,,{\an5\pos(1191,1051)\p1}m -209 -44 l 209 -44 b 222 -44 231 -34 231 -22 l 231 22 b 231 34 222 44 209 44 l -209 44 b -222 44 -231 34 -231 22 l -231 -22 b -231 -34 -222 -44 -209 -44{\p0}
+Dialogue: 1,0:04:49.57,0:04:51.14,Cap,,0,0,0,,a {\1c&H4DD8FF&}2,7 {\1c&HD3E6ED&}en primavera.
+Dialogue: 0,0:04:51.14,0:04:54.12,Plate,,0,0,0,,{\an5\pos(1374,1051)\p1}m -392 -44 l 392 -44 b 405 -44 414 -34 414 -22 l 414 22 b 414 34 405 44 392 44 l -392 44 b -405 44 -414 34 -414 22 l -414 -22 b -414 -34 -405 -44 -392 -44{\p0}
+Dialogue: 1,0:04:51.14,0:04:54.12,Cap,,0,0,0,,Y sigue muy por debajo de lo normal.
+Dialogue: 0,0:04:54.12,0:04:56.85,Plate,,0,0,0,,{\an5\pos(1333,1051)\p1}m -351 -44 l 351 -44 b 363 -44 373 -34 373 -22 l 373 22 b 373 34 363 44 351 44 l -351 44 b -363 44 -373 34 -373 22 l -373 -22 b -373 -34 -363 -44 -351 -44{\p0}
+Dialogue: 1,0:04:54.12,0:04:56.85,Cap,,0,0,0,,Esto no es un susto: es un peaje.
+Dialogue: 0,0:04:57.30,0:04:59.77,Plate,,0,0,0,,{\an5\pos(1283,1051)\p1}m -301 -44 l 301 -44 b 313 -44 323 -34 323 -22 l 323 22 b 323 34 313 44 301 44 l -301 44 b -313 44 -323 34 -323 22 l -323 -22 b -323 -34 -313 -44 -301 -44{\p0}
+Dialogue: 1,0:04:57.30,0:04:59.77,Cap,,0,0,0,,¿Qué pasó con los precios?
+Dialogue: 0,0:04:59.77,0:05:04.51,Plate,,0,0,0,,{\an5\pos(1417,1051)\p1}m -435 -71 l 435 -71 b 447 -71 457 -61 457 -49 l 457 49 b 457 61 447 71 435 71 l -435 71 b -447 71 -457 61 -457 49 l -457 -49 b -457 -61 -447 -71 -435 -71{\p0}
+Dialogue: 1,0:04:59.77,0:05:04.51,Cap,,0,0,0,,La zona euro cerró octubre en {\1c&H4DD8FF&}4,0{\1c&HD3E6ED&}, según\NEurostat.
+Dialogue: 0,0:05:04.51,0:05:07.73,Plate,,0,0,0,,{\an5\pos(1379,1051)\p1}m -397 -44 l 397 -44 b 409 -44 419 -34 419 -22 l 419 22 b 419 34 409 44 397 44 l -397 44 b -409 44 -419 34 -419 22 l -419 -22 b -419 -34 -409 -44 -397 -44{\p0}
+Dialogue: 1,0:05:04.51,0:05:07.73,Cap,,0,0,0,,Estados Unidos: {\1c&H4DD8FF&}3,7 {\1c&HD3E6ED&}en septiembre…
+Dialogue: 0,0:05:07.73,0:05:09.82,Plate,,0,0,0,,{\an5\pos(1226,1051)\p1}m -244 -44 l 244 -44 b 257 -44 266 -34 266 -22 l 266 22 b 266 34 257 44 244 44 l -244 44 b -257 44 -266 34 -266 22 l -266 -22 b -266 -34 -257 -44 -244 -44{\p0}
+Dialogue: 1,0:05:07.73,0:05:09.82,Cap,,0,0,0,,y subyacente solo {\1c&H4DD8FF&}2,6{\1c&HD3E6ED&}.
+Dialogue: 0,0:05:09.82,0:05:12.38,Plate,,0,0,0,,{\an5\pos(1275,1051)\p1}m -293 -44 l 293 -44 b 306 -44 315 -34 315 -22 l 315 22 b 315 34 306 44 293 44 l -293 44 b -306 44 -315 34 -315 22 l -315 -22 b -315 -34 -306 -44 -293 -44{\p0}
+Dialogue: 1,0:05:09.82,0:05:12.38,Cap,,0,0,0,,Es decir: la energía manda.
+Dialogue: 0,0:05:12.83,0:05:14.99,Plate,,0,0,0,,{\an5\pos(1302,1051)\p1}m -320 -44 l 320 -44 b 332 -44 342 -34 342 -22 l 342 22 b 342 34 332 44 320 44 l -320 44 b -332 44 -342 34 -342 22 l -342 -22 b -342 -34 -332 -44 -320 -44{\p0}
+Dialogue: 1,0:05:12.83,0:05:14.99,Cap,,0,0,0,,¿Y por qué manda la energía?
+Dialogue: 0,0:05:14.99,0:05:18.23,Plate,,0,0,0,,{\an5\pos(1421,1051)\p1}m -439 -44 l 439 -44 b 451 -44 461 -34 461 -22 l 461 22 b 461 34 451 44 439 44 l -439 44 b -451 44 -461 34 -461 22 l -461 -22 b -461 -34 -451 -44 -439 -44{\p0}
+Dialogue: 1,0:05:14.99,0:05:18.23,Cap,,0,0,0,,Porque si sube el gas, sube el transporte.
+Dialogue: 0,0:05:18.23,0:05:21.16,Plate,,0,0,0,,{\an5\pos(1382,1051)\p1}m -400 -44 l 400 -44 b 412 -44 422 -34 422 -22 l 422 22 b 422 34 412 44 400 44 l -400 44 b -412 44 -422 34 -422 22 l -422 -22 b -422 -34 -412 -44 -400 -44{\p0}
+Dialogue: 1,0:05:18.23,0:05:21.16,Cap,,0,0,0,,Si sube el transporte, sube la comida.
+Dialogue: 0,0:05:21.16,0:05:23.40,Plate,,0,0,0,,{\an5\pos(1297,1051)\p1}m -315 -44 l 315 -44 b 328 -44 337 -34 337 -22 l 337 22 b 337 34 328 44 315 44 l -315 44 b -328 44 -337 34 -337 22 l -337 -22 b -337 -34 -328 -44 -315 -44{\p0}
+Dialogue: 1,0:05:21.16,0:05:23.40,Cap,,0,0,0,,Si sube la comida, sube todo.
+Dialogue: 0,0:05:23.40,0:05:26.87,Plate,,0,0,0,,{\an5\pos(1458,1051)\p1}m -476 -44 l 476 -44 b 488 -44 498 -34 498 -22 l 498 22 b 498 34 488 44 476 44 l -476 44 b -488 44 -498 34 -498 22 l -498 -22 b -498 -34 -488 -44 -476 -44{\p0}
+Dialogue: 1,0:05:23.40,0:05:26.87,Cap,,0,0,0,,La energía es el precio de los demás precios.
+Dialogue: 0,0:05:27.32,0:05:33.74,Plate,,0,0,0,,{\an5\pos(1486,1051)\p1}m -504 -71 l 504 -71 b 516 -71 526 -61 526 -49 l 526 49 b 526 61 516 71 504 71 l -504 71 b -516 71 -526 61 -526 49 l -526 -49 b -526 -61 -516 -71 -504 -71{\p0}
+Dialogue: 1,0:05:27.32,0:05:33.74,Cap,,0,0,0,,Y en casa, en Países Bajos: {\1c&H4DD8FF&}3,7 {\1c&HD3E6ED&}según el CBS —\Nel dato más alto del año.
+Dialogue: 0,0:05:33.74,0:05:38.37,Plate,,0,0,0,,{\an5\pos(1493,1051)\p1}m -511 -71 l 511 -71 b 523 -71 533 -61 533 -49 l 533 49 b 533 61 523 71 511 71 l -511 71 b -523 71 -533 61 -533 49 l -533 -49 b -533 -61 -523 -71 -511 -71{\p0}
+Dialogue: 1,0:05:33.74,0:05:38.37,Cap,,0,0,0,,Con el gas {\1c&H4DD8FF&}52,5 por ciento{\1c&HD3E6ED&} más caro que hace un\Naño.
+Dialogue: 0,0:05:38.37,0:05:40.33,Plate,,0,0,0,,{\an5\pos(1220,1051)\p1}m -238 -44 l 238 -44 b 250 -44 260 -34 260 -22 l 260 22 b 260 34 250 44 238 44 l -238 44 b -250 44 -260 34 -260 22 l -260 -22 b -260 -34 -250 -44 -238 -44{\p0}
+Dialogue: 1,0:05:38.37,0:05:40.33,Cap,,0,0,0,,Si tu factura te pesa…
+Dialogue: 0,0:05:40.33,0:05:42.20,Plate,,0,0,0,,{\an5\pos(1215,1051)\p1}m -233 -44 l 233 -44 b 245 -44 255 -34 255 -22 l 255 22 b 255 34 245 44 233 44 l -233 44 b -245 44 -255 34 -255 22 l -255 -22 b -255 -34 -245 -44 -233 -44{\p0}
+Dialogue: 1,0:05:40.33,0:05:42.20,Cap,,0,0,0,,no es tu imaginación.
+Dialogue: 0,0:05:42.65,0:05:45.10,Plate,,0,0,0,,{\an5\pos(1334,1051)\p1}m -352 -44 l 352 -44 b 364 -44 374 -34 374 -22 l 374 22 b 374 34 364 44 352 44 l -352 44 b -364 44 -374 34 -374 22 l -374 -22 b -374 -34 -364 -44 -352 -44{\p0}
+Dialogue: 1,0:05:42.65,0:05:45.10,Cap,,0,0,0,,¿Qué miramos a partir de ahora?
+Dialogue: 0,0:05:45.10,0:05:46.05,Plate,,0,0,0,,{\an5\pos(1140,1051)\p1}m -158 -44 l 158 -44 b 170 -44 180 -34 180 -22 l 180 22 b 180 34 170 44 158 44 l -158 44 b -170 44 -180 34 -180 22 l -180 -22 b -180 -34 -170 -44 -158 -44{\p0}
+Dialogue: 1,0:05:45.10,0:05:46.05,Cap,,0,0,0,,Dos números.
+Dialogue: 0,0:05:46.05,0:05:48.58,Plate,,0,0,0,,{\an5\pos(1317,1051)\p1}m -335 -44 l 335 -44 b 347 -44 357 -34 357 -22 l 357 22 b 357 34 347 44 335 44 l -335 44 b -347 44 -357 34 -357 22 l -357 -22 b -357 -34 -347 -44 -335 -44{\p0}
+Dialogue: 1,0:05:46.05,0:05:48.58,Cap,,0,0,0,,El primero: la prima de energía.
+Dialogue: 0,0:05:48.58,0:05:51.42,Plate,,0,0,0,,{\an5\pos(1359,1051)\p1}m -377 -44 l 377 -44 b 389 -44 399 -34 399 -22 l 399 22 b 399 34 389 44 377 44 l -377 44 b -389 44 -399 34 -399 22 l -399 -22 b -399 -34 -389 -44 -377 -44{\p0}
+Dialogue: 1,0:05:48.58,0:05:51.42,Cap,,0,0,0,,Mientras Ormuz siga así, cada litro,
+Dialogue: 0,0:05:51.42,0:05:56.01,Plate,,0,0,0,,{\an5\pos(1493,1051)\p1}m -511 -71 l 511 -71 b 523 -71 533 -61 533 -49 l 533 49 b 533 61 523 71 511 71 l -511 71 b -523 71 -533 61 -533 49 l -533 -49 b -533 -61 -523 -71 -511 -71{\p0}
+Dialogue: 1,0:05:51.42,0:05:56.01,Cap,,0,0,0,,cada factura de la luz y cada bolsa lleva peaje de\Nguerra.
+Dialogue: 0,0:05:56.46,0:05:58.70,Plate,,0,0,0,,{\an5\pos(1300,1051)\p1}m -318 -44 l 318 -44 b 330 -44 340 -34 340 -22 l 340 22 b 340 34 330 44 318 44 l -318 44 b -330 44 -340 34 -340 22 l -340 -22 b -340 -34 -330 -44 -318 -44{\p0}
+Dialogue: 1,0:05:56.46,0:05:58.70,Cap,,0,0,0,,El segundo: las expectativas.
+Dialogue: 0,0:05:58.70,0:06:03.50,Plate,,0,0,0,,{\an5\pos(1484,1051)\p1}m -502 -71 l 502 -71 b 514 -71 524 -61 524 -49 l 524 49 b 524 61 514 71 502 71 l -502 71 b -514 71 -524 61 -524 49 l -524 -49 b -524 -61 -514 -71 -502 -71{\p0}
+Dialogue: 1,0:05:58.70,0:06:03.50,Cap,,0,0,0,,Los consumidores ya esperan un {\1c&H4DD8FF&}3,9 por ciento{\1c&HD3E6ED&}\N— antes era {\1c&H4DD8FF&}3,6{\1c&HD3E6ED&}.
+Dialogue: 0,0:06:03.50,0:06:07.14,Plate,,0,0,0,,{\an5\pos(1447,1051)\p1}m -465 -44 l 465 -44 b 477 -44 487 -34 487 -22 l 487 22 b 487 34 477 44 465 44 l -465 44 b -477 44 -487 34 -487 22 l -487 -22 b -487 -34 -477 -44 -465 -44{\p0}
+Dialogue: 1,0:06:03.50,0:06:07.14,Cap,,0,0,0,,Si tu jefe espera inflación, te sube el sueldo.
+Dialogue: 0,0:06:07.14,0:06:10.62,Plate,,0,0,0,,{\an5\pos(1428,1051)\p1}m -446 -44 l 446 -44 b 458 -44 468 -34 468 -22 l 468 22 b 468 34 458 44 446 44 l -446 44 b -458 44 -468 34 -468 22 l -468 -22 b -468 -34 -458 -44 -446 -44{\p0}
+Dialogue: 1,0:06:07.14,0:06:10.62,Cap,,0,0,0,,Si tu proveedor la espera, te sube la tarifa.
+Dialogue: 0,0:06:11.07,0:06:13.35,Plate,,0,0,0,,{\an5\pos(1221,1051)\p1}m -239 -44 l 239 -44 b 252 -44 261 -34 261 -22 l 261 22 b 261 34 252 44 239 44 l -239 44 b -252 44 -261 34 -261 22 l -261 -22 b -261 -34 -252 -44 -239 -44{\p0}
+Dialogue: 1,0:06:11.07,0:06:13.35,Cap,,0,0,0,,Tres futuros posibles.
+Dialogue: 0,0:06:13.35,0:06:16.87,Plate,,0,0,0,,{\an5\pos(1328,1051)\p1}m -346 -44 l 346 -44 b 358 -44 368 -34 368 -22 l 368 22 b 368 34 358 44 346 44 l -346 44 b -358 44 -368 34 -368 22 l -368 -22 b -368 -34 -358 -44 -346 -44{\p0}
+Dialogue: 1,0:06:13.35,0:06:16.87,Cap,,0,0,0,,Aterrizaje suave: en torno al {\1c&H4DD8FF&}2,5{\1c&HD3E6ED&}.
+Dialogue: 0,0:06:16.87,0:06:21.12,Plate,,0,0,0,,{\an5\pos(1389,1051)\p1}m -407 -44 l 407 -44 b 419 -44 429 -34 429 -22 l 429 22 b 429 34 419 44 407 44 l -407 44 b -419 44 -429 34 -429 22 l -429 -22 b -429 -34 -419 -44 -407 -44{\p0}
+Dialogue: 1,0:06:16.87,0:06:21.12,Cap,,0,0,0,,Inflación alta y duradera: en torno al {\1c&H4DD8FF&}4.{\1c&HD3E6ED&}
+Dialogue: 0,0:06:21.12,0:06:25.47,Plate,,0,0,0,,{\an5\pos(1449,1051)\p1}m -467 -44 l 467 -44 b 479 -44 489 -34 489 -22 l 489 22 b 489 34 479 44 467 44 l -467 44 b -479 44 -489 34 -489 22 l -489 -22 b -489 -34 -479 -44 -467 -44{\p0}
+Dialogue: 1,0:06:21.12,0:06:25.47,Cap,,0,0,0,,O la segunda descarga: camino del {\1c&H4DD8FF&}5 {\1c&HD3E6ED&}o más.
+Dialogue: 0,0:06:25.47,0:06:26.92,Plate,,0,0,0,,{\an5\pos(1159,1051)\p1}m -177 -44 l 177 -44 b 189 -44 199 -34 199 -22 l 199 22 b 199 34 189 44 177 44 l -177 44 b -189 44 -199 34 -199 22 l -199 -22 b -199 -34 -189 -44 -177 -44{\p0}
+Dialogue: 1,0:06:25.47,0:06:26.92,Cap,,0,0,0,,¿Quién decide?
+Dialogue: 0,0:06:26.92,0:06:29.30,Plate,,0,0,0,,{\an5\pos(1236,1051)\p1}m -254 -44 l 254 -44 b 266 -44 276 -34 276 -22 l 276 22 b 276 34 266 44 254 44 l -254 44 b -266 44 -276 34 -276 22 l -276 -22 b -276 -34 -266 -44 -254 -44{\p0}
+Dialogue: 1,0:06:26.92,0:06:29.30,Cap,,0,0,0,,Cuánto dure la energía.
+Dialogue: 0,0:06:29.30,0:06:30.23,Plate,,0,0,0,,{\an5\pos(1091,1051)\p1}m -109 -44 l 109 -44 b 122 -44 131 -34 131 -22 l 131 22 b 131 34 122 44 109 44 l -109 44 b -122 44 -131 34 -131 22 l -131 -22 b -131 -34 -122 -44 -109 -44{\p0}
+Dialogue: 1,0:06:29.30,0:06:30.23,Cap,,0,0,0,,Solo eso.
+Dialogue: 0,0:06:30.68,0:06:34.22,Plate,,0,0,0,,{\an5\pos(1480,1051)\p1}m -498 -71 l 498 -71 b 510 -71 520 -61 520 -49 l 520 49 b 520 61 510 71 498 71 l -498 71 b -510 71 -520 61 -520 49 l -520 -49 b -520 -61 -510 -71 -498 -71{\p0}
+Dialogue: 1,0:06:30.68,0:06:34.22,Cap,,0,0,0,,Y cuidado con el círculo: sueldos que suben un\N{\1c&H4DD8FF&}4,{\1c&HD3E6ED&}
+Dialogue: 0,0:06:34.22,0:06:37.62,Plate,,0,0,0,,{\an5\pos(1480,1051)\p1}m -498 -44 l 498 -44 b 510 -44 520 -34 520 -22 l 520 22 b 520 34 510 44 498 44 l -498 44 b -510 44 -520 34 -520 22 l -520 -22 b -520 -34 -510 -44 -498 -44{\p0}
+Dialogue: 1,0:06:34.22,0:06:37.62,Cap,,0,0,0,,tarifas que suben un {\1c&H4DD8FF&}4, {\1c&HD3E6ED&}precios que suben un {\1c&H4DD8FF&}4.{\1c&HD3E6ED&}
+Dialogue: 0,0:06:37.62,0:06:39.86,Plate,,0,0,0,,{\an5\pos(1316,1051)\p1}m -334 -44 l 334 -44 b 346 -44 356 -34 356 -22 l 356 22 b 356 34 346 44 334 44 l -334 44 b -346 44 -356 34 -356 22 l -356 -22 b -356 -34 -346 -44 -334 -44{\p0}
+Dialogue: 1,0:06:37.62,0:06:39.86,Cap,,0,0,0,,La serpiente se muerde la cola.
+Dialogue: 0,0:06:39.86,0:06:43.76,Plate,,0,0,0,,{\an5\pos(1436,1051)\p1}m -454 -71 l 454 -71 b 466 -71 476 -61 476 -49 l 476 49 b 476 61 466 71 454 71 l -454 71 b -466 71 -476 61 -476 49 l -476 -49 b -476 -61 -466 -71 -454 -71{\p0}
+Dialogue: 1,0:06:39.86,0:06:43.76,Cap,,0,0,0,,Soltar ese nudo es el trabajo de los bancos\Ncentrales.
+Dialogue: 0,0:06:44.21,0:06:48.45,Plate,,0,0,0,,{\an5\pos(1460,1051)\p1}m -478 -71 l 478 -71 b 490 -71 500 -61 500 -49 l 500 49 b 500 61 490 71 478 71 l -478 71 b -490 71 -500 61 -500 49 l -500 -49 b -500 -61 -490 -71 -478 -71{\p0}
+Dialogue: 1,0:06:44.21,0:06:48.45,Cap,,0,0,0,,Regla uno: tu efectivo es un cubito de hielo al\Nsol.
+Dialogue: 0,0:06:48.45,0:06:50.73,Plate,,0,0,0,,{\an5\pos(1306,1051)\p1}m -324 -44 l 324 -44 b 336 -44 346 -34 346 -22 l 346 22 b 346 34 336 44 324 44 l -324 44 b -336 44 -346 34 -346 22 l -346 -22 b -346 -34 -336 -44 -324 -44{\p0}
+Dialogue: 1,0:06:48.45,0:06:50.73,Cap,,0,0,0,,Quieto, cada mes vale menos.
+Dialogue: 0,0:06:50.73,0:06:55.94,Plate,,0,0,0,,{\an5\pos(1473,1051)\p1}m -491 -71 l 491 -71 b 503 -71 513 -61 513 -49 l 513 49 b 513 61 503 71 491 71 l -491 71 b -503 71 -513 61 -513 49 l -513 -49 b -513 -61 -503 -71 -491 -71{\p0}
+Dialogue: 1,0:06:50.73,0:06:55.94,Cap,,0,0,0,,El depósito y la renta fija vuelven a rendir — no\Nte hacen rico,
+Dialogue: 0,0:06:55.94,0:06:57.33,Plate,,0,0,0,,{\an5\pos(1173,1051)\p1}m -191 -44 l 191 -44 b 203 -44 213 -34 213 -22 l 213 22 b 213 34 203 44 191 44 l -191 44 b -203 44 -213 34 -213 22 l -213 -22 b -213 -34 -203 -44 -191 -44{\p0}
+Dialogue: 1,0:06:55.94,0:06:57.33,Cap,,0,0,0,,pero te protegen.
+Dialogue: 0,0:06:57.78,0:07:03.33,Plate,,0,0,0,,{\an5\pos(1469,1051)\p1}m -487 -71 l 487 -71 b 499 -71 509 -61 509 -49 l 509 49 b 509 61 499 71 487 71 l -487 71 b -499 71 -509 61 -509 49 l -509 -49 b -509 -61 -499 -71 -487 -71{\p0}
+Dialogue: 1,0:06:57.78,0:07:03.33,Cap,,0,0,0,,Regla dos: la deuda a tipo fijo se devuelve con\Ndinero barato.
+Dialogue: 0,0:07:03.33,0:07:08.17,Plate,,0,0,0,,{\an5\pos(1492,1051)\p1}m -510 -71 l 510 -71 b 522 -71 532 -61 532 -49 l 532 49 b 532 61 522 71 510 71 l -510 71 b -522 71 -532 61 -532 49 l -532 -49 b -532 -61 -522 -71 -510 -71{\p0}
+Dialogue: 1,0:07:03.33,0:07:08.17,Cap,,0,0,0,,Lo que debes desde {\1c&H4DD8FF&}2020 {\1c&HD3E6ED&}son euros de {\1c&H4DD8FF&}2020, {\1c&HD3E6ED&}no\Nde {\1c&H4DD8FF&}2026.{\1c&HD3E6ED&}
+Dialogue: 0,0:07:08.17,0:07:11.49,Plate,,0,0,0,,{\an5\pos(1362,1051)\p1}m -380 -44 l 380 -44 b 393 -44 402 -34 402 -22 l 402 22 b 402 34 393 44 380 44 l -380 44 b -393 44 -402 34 -402 22 l -402 -22 b -402 -34 -393 -44 -380 -44{\p0}
+Dialogue: 1,0:07:08.17,0:07:11.49,Cap,,0,0,0,,El banco no celebra tu hipoteca fija.
+Dialogue: 0,0:07:11.49,0:07:13.10,Plate,,0,0,0,,{\an5\pos(1184,1051)\p1}m -202 -44 l 202 -44 b 214 -44 224 -34 224 -22 l 224 22 b 224 34 214 44 202 44 l -202 44 b -214 44 -224 34 -224 22 l -224 -22 b -224 -34 -214 -44 -202 -44{\p0}
+Dialogue: 1,0:07:11.49,0:07:13.10,Cap,,0,0,0,,Tú, quizá un poco.
+Dialogue: 0,0:07:13.55,0:07:17.61,Plate,,0,0,0,,{\an5\pos(1490,1051)\p1}m -508 -44 l 508 -44 b 520 -44 530 -34 530 -22 l 530 22 b 530 34 520 44 508 44 l -508 44 b -520 44 -530 34 -530 22 l -530 -22 b -530 -34 -520 -44 -508 -44{\p0}
+Dialogue: 1,0:07:13.55,0:07:17.61,Cap,,0,0,0,,Regla tres: pide tu subida con el IPC en la mano.
+Dialogue: 0,0:07:17.61,0:07:22.74,Plate,,0,0,0,,{\an5\pos(1473,1051)\p1}m -491 -71 l 491 -71 b 503 -71 513 -61 513 -49 l 513 49 b 513 61 503 71 491 71 l -491 71 b -503 71 -513 61 -513 49 l -513 -49 b -513 -61 -503 -71 -491 -71{\p0}
+Dialogue: 1,0:07:17.61,0:07:22.74,Cap,,0,0,0,,Un +{\1c&H4DD8FF&}4 {\1c&HD3E6ED&}con la inflación al {\1c&H4DD8FF&}4 {\1c&HD3E6ED&}no es una subida: es\Nestar quieto.
+Dialogue: 0,0:07:22.74,0:07:23.63,Plate,,0,0,0,,{\an5\pos(1100,1051)\p1}m -118 -44 l 118 -44 b 130 -44 140 -34 140 -22 l 140 22 b 140 34 130 44 118 44 l -118 44 b -130 44 -140 34 -140 22 l -140 -22 b -140 -34 -130 -44 -118 -44{\p0}
+Dialogue: 1,0:07:22.74,0:07:23.63,Cap,,0,0,0,,Cada año.
+Dialogue: 0,0:07:23.63,0:07:24.79,Plate,,0,0,0,,{\an5\pos(1149,1051)\p1}m -167 -44 l 167 -44 b 179 -44 189 -34 189 -22 l 189 22 b 189 34 179 44 167 44 l -167 44 b -179 44 -189 34 -189 22 l -189 -22 b -189 -34 -179 -44 -167 -44{\p0}
+Dialogue: 1,0:07:23.63,0:07:24.79,Cap,,0,0,0,,Sin vergüenza.
+Dialogue: 0,0:07:24.79,0:07:28.35,Plate,,0,0,0,,{\an5\pos(1446,1051)\p1}m -464 -44 l 464 -44 b 476 -44 486 -34 486 -22 l 486 22 b 486 34 476 44 464 44 l -464 44 b -476 44 -486 34 -486 22 l -486 -22 b -486 -34 -476 -44 -464 -44{\p0}
+Dialogue: 1,0:07:24.79,0:07:28.35,Cap,,0,0,0,,Y esto es educación, no consejo financiero.
+Dialogue: 0,0:07:28.80,0:07:32.80,Plate,,0,0,0,,{\an5\pos(1481,1051)\p1}m -499 -71 l 499 -71 b 512 -71 521 -61 521 -49 l 521 49 b 521 61 512 71 499 71 l -499 71 b -512 71 -521 61 -521 49 l -521 -49 b -521 -61 -512 -71 -499 -71{\p0}
+Dialogue: 1,0:07:28.80,0:07:32.80,Cap,,0,0,0,,Tu tarea para esta semana: abre tu extracto del\Nbanco.
+Dialogue: 0,0:07:32.80,0:07:36.59,Plate,,0,0,0,,{\an5\pos(1438,1051)\p1}m -456 -71 l 456 -71 b 468 -71 478 -61 478 -49 l 478 49 b 478 61 468 71 456 71 l -456 71 b -468 71 -478 61 -478 49 l -478 -49 b -478 -61 -468 -71 -456 -71{\p0}
+Dialogue: 1,0:07:32.80,0:07:36.59,Cap,,0,0,0,,Marca tres gastos que han subido sin pedir\Npermiso.
+Dialogue: 0,0:07:36.59,0:07:40.00,Plate,,0,0,0,,{\an5\pos(1468,1051)\p1}m -486 -44 l 486 -44 b 498 -44 508 -34 508 -22 l 508 22 b 508 34 498 44 486 44 l -486 44 b -498 44 -508 34 -508 22 l -508 -22 b -508 -34 -498 -44 -486 -44{\p0}
+Dialogue: 1,0:07:36.59,0:07:40.00,Cap,,0,0,0,,Ese es tu termómetro personal de la inflación.
+Dialogue: 0,0:07:40.00,0:07:41.48,Plate,,0,0,0,,{\an5\pos(1208,1051)\p1}m -226 -44 l 226 -44 b 238 -44 248 -34 248 -22 l 248 22 b 248 34 238 44 226 44 l -226 44 b -238 44 -248 34 -248 22 l -248 -22 b -248 -34 -238 -44 -226 -44{\p0}
+Dialogue: 1,0:07:40.00,0:07:41.48,Cap,,0,0,0,,Y lo miras cada mes.
+Dialogue: 0,0:07:41.93,0:07:44.26,Plate,,0,0,0,,{\an5\pos(1224,1051)\p1}m -242 -44 l 242 -44 b 254 -44 264 -34 264 -22 l 264 22 b 264 34 254 44 242 44 l -242 44 b -254 44 -264 34 -264 22 l -264 -22 b -264 -34 -254 -44 -242 -44{\p0}
+Dialogue: 1,0:07:41.93,0:07:44.26,Cap,,0,0,0,,Repaso en tres líneas.
+Dialogue: 0,0:07:44.26,0:07:47.22,Plate,,0,0,0,,{\an5\pos(1274,1051)\p1}m -292 -44 l 292 -44 b 305 -44 314 -34 314 -22 l 314 22 b 314 34 305 44 292 44 l -292 44 b -305 44 -314 34 -314 22 l -314 -22 b -314 -34 -305 -44 -292 -44{\p0}
+Dialogue: 1,0:07:44.26,0:07:47.22,Cap,,0,0,0,,Uno: {\1c&H4DD8FF&}2021{\1c&HD3E6ED&}-{\1c&H4DD8FF&}22, {\1c&HD3E6ED&}tres cerillas.
+Dialogue: 0,0:07:47.22,0:07:49.98,Plate,,0,0,0,,{\an5\pos(1281,1051)\p1}m -299 -44 l 299 -44 b 311 -44 321 -34 321 -22 l 321 22 b 321 34 311 44 299 44 l -299 44 b -311 44 -321 34 -321 22 l -321 -22 b -321 -34 -311 -44 -299 -44{\p0}
+Dialogue: 1,0:07:47.22,0:07:49.98,Cap,,0,0,0,,Dos: {\1c&H4DD8FF&}2022{\1c&HD3E6ED&}-{\1c&H4DD8FF&}25, {\1c&HD3E6ED&}la manguera.
+Dialogue: 0,0:07:49.98,0:07:53.26,Plate,,0,0,0,,{\an5\pos(1306,1051)\p1}m -324 -44 l 324 -44 b 336 -44 346 -34 346 -22 l 346 22 b 346 34 336 44 324 44 l -324 44 b -336 44 -346 34 -346 22 l -346 -22 b -346 -34 -336 -44 -324 -44{\p0}
+Dialogue: 1,0:07:49.98,0:07:53.26,Cap,,0,0,0,,Tres: {\1c&H4DD8FF&}2026, {\1c&HD3E6ED&}la segunda cerilla.
+Dialogue: 0,0:07:53.26,0:07:57.07,Plate,,0,0,0,,{\an5\pos(1363,1051)\p1}m -381 -44 l 381 -44 b 393 -44 403 -34 403 -22 l 403 22 b 403 34 393 44 381 44 l -381 44 b -393 44 -403 34 -403 22 l -403 -22 b -403 -34 -393 -44 -381 -44{\p0}
+Dialogue: 1,0:07:53.26,0:07:57.07,Cap,,0,0,0,,El impuesto invisible ya lo conoces.
+Dialogue: 0,0:07:57.07,0:08:01.73,Plate,,0,0,0,,{\an5\pos(1444,1051)\p1}m -462 -44 l 462 -44 b 474 -44 484 -34 484 -22 l 484 22 b 484 34 474 44 462 44 l -462 44 b -474 44 -484 34 -484 22 l -484 -22 b -484 -34 -474 -44 -462 -44{\p0}
+Dialogue: 1,0:07:57.07,0:08:01.73,Cap,,0,0,0,,Vígilalo como miras la previsión del tiempo.
+Dialogue: 0,0:08:02.18,0:08:06.54,Plate,,0,0,0,,{\an5\pos(1485,1051)\p1}m -503 -71 l 503 -71 b 515 -71 525 -61 525 -49 l 525 49 b 525 61 515 71 503 71 l -503 71 b -515 71 -525 61 -525 49 l -525 -49 b -525 -61 -515 -71 -503 -71{\p0}
+Dialogue: 1,0:08:02.18,0:08:06.54,Cap,,0,0,0,,El próximo episodio: ¿quién paga de verdad los\Naranceles?
+Dialogue: 0,0:08:06.54,0:08:08.84,Plate,,0,0,0,,{\an5\pos(1321,1051)\p1}m -339 -44 l 339 -44 b 351 -44 361 -34 361 -22 l 361 22 b 361 34 351 44 339 44 l -339 44 b -351 44 -361 34 -361 22 l -361 -22 b -361 -34 -351 -44 -339 -44{\p0}
+Dialogue: 1,0:08:06.54,0:08:08.84,Cap,,0,0,0,,¿El importador, el exportador…
+Dialogue: 0,0:08:08.84,0:08:09.71,Plate,,0,0,0,,{\an5\pos(1046,1051)\p1}m -64 -44 l 64 -44 b 76 -44 86 -34 86 -22 l 86 22 b 86 34 76 44 64 44 l -64 44 b -76 44 -86 34 -86 22 l -86 -22 b -86 -34 -76 -44 -64 -44{\p0}
+Dialogue: 1,0:08:08.84,0:08:09.71,Cap,,0,0,0,,o tú?
+Dialogue: 0,0:08:09.71,0:08:12.09,Plate,,0,0,0,,{\an5\pos(1319,1051)\p1}m -337 -44 l 337 -44 b 349 -44 359 -34 359 -22 l 359 22 b 359 34 349 44 337 44 l -337 44 b -349 44 -359 34 -359 22 l -359 -22 b -359 -34 -349 -44 -337 -44{\p0}
+Dialogue: 1,0:08:09.71,0:08:12.09,Cap,,0,0,0,,Suscríbete a El Precio de Todo.
+Dialogue: 0,0:08:12.09,0:08:13.69,Plate,,0,0,0,,{\an5\pos(1228,1051)\p1}m -246 -44 l 246 -44 b 258 -44 268 -34 268 -22 l 268 22 b 268 34 258 44 246 44 l -246 44 b -258 44 -268 34 -268 22 l -268 -22 b -268 -34 -258 -44 -246 -44{\p0}
+Dialogue: 1,0:08:12.09,0:08:13.69,Cap,,0,0,0,,Todo tiene un precio…
+Dialogue: 0,0:08:13.69,0:08:14.77,Plate,,0,0,0,,{\an5\pos(1126,1051)\p1}m -144 -44 l 144 -44 b 156 -44 166 -34 166 -22 l 166 22 b 166 34 156 44 144 44 l -144 44 b -156 44 -166 34 -166 22 l -166 -22 b -166 -34 -156 -44 -144 -44{\p0}
+Dialogue: 1,0:08:13.69,0:08:14.77,Cap,,0,0,0,,y su historia.
+Dialogue: 0,0:08:14.77,0:08:17.14,Plate,,0,0,0,,{\an5\pos(1333,1051)\p1}m -351 -44 l 351 -44 b 363 -44 373 -34 373 -22 l 373 22 b 373 34 363 44 351 44 l -351 44 b -363 44 -373 34 -373 22 l -373 -22 b -373 -34 -363 -44 -351 -44{\p0}
+Dialogue: 1,0:08:14.77,0:08:17.14,Cap,,0,0,0,,Nos vemos en el próximo precio.

@@ -20,8 +20,18 @@
     .chip { display: inline-flex; border: 1px solid rgba(237,230,211,0.28); background: rgba(237,230,211,0.07); border-radius: 999px;
       padding: 6px 20px; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--chalk); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s24" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tl" id="s24-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 142 a64 64 0 1 1 128 0"/><path d="M100 142 L146 90"/><circle cx="100" cy="142" r="9" fill="#FFD84D"/></g><g stroke="#FFD84D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M56 96 a56 56 0 0 1 34 -30"/><path d="M150 118 a56 56 0 0 0 -6 -38"/></g><g stroke="#EDE6D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 164 h140"/></g></svg></div><!--/ill-->
       <div class="kicker" id="s24-k">¿Y los precios? · oct / sep 2026</div>
       <div class="row">
         <div class="col" id="s24-ea"><div class="n ea">4,0%</div><div class="lbl">Zona euro · oct (flash)</div></div>
@@ -41,6 +51,9 @@
     tl.fromTo("#s24-core", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.0);
     tl.fromTo("#s24-sub", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 8.6);
     tl.fromTo("#s24-chip", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.4);
+    <!--ill-gsap-->
+    tl.fromTo("#s24-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s24"] = tl;
   </script>
 </template>

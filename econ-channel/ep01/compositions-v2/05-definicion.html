@@ -17,8 +17,18 @@
     .line { font-size: 30px; color: rgba(237,230,211,0.85); }
     .line b { color: var(--yellow); }
   </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
   <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
     <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s05-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="66" width="132" height="92" rx="14"/><path d="M34 92 h132"/></g><g stroke="#FFD84D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M120 112 h56 v34 h-56 a17 17 0 0 1 0 -34 z"/></g><g stroke="#FF6B57" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="52" r="7"/></g></svg></div><!--/ill-->
       <div class="word" id="s05-word">INFLA<span class="u">CIÓN<svg viewBox="0 0 200 24" preserveAspectRatio="none"><path id="s05-underline" d="M4 12 C 44 5, 70 18, 108 9 S 172 14, 196 10"/></svg></span></div>
       <div class="line" id="s05-line">La <b>transferencia silenciosa</b> de poder adquisitivo</div>
     </div>
@@ -31,6 +41,9 @@
     const len = und.getTotalLength(); und.style.strokeDasharray = len; und.style.strokeDashoffset = len;
     tl.to(und, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.9);
     tl.fromTo("#s05-line", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.8);
+    <!--ill-gsap-->
+    tl.fromTo("#s05-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
     window.__timelines["s05"] = tl;
   </script>
 </template>
