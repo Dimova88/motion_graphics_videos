@@ -117,3 +117,15 @@ Owner pidió otra narradora («se la entienda en todo lo que dice») y después 
 - Chapters de EP01-DESCRIPCION.md actualizados (v5, 8:18)
 - Voces anteriores: voice-03 (posts Battle "03", rechazada por owner), voice-04 (Battle "04", reemplazada antes de render), voice-05 = narradora de la casa
 - Lección (sandbox): resets borran pip/ /tmp y rebobinan HEAD — fetch + diff de árboles + `reset --hard origin/…`; commit por lote de VO
+
+## v12 — EP01: ilustraciones + subtítulos integrados + entrega dual (2026-11-09)
+
+Owner: «los subtítulos deben incorporarse mejor con la paleta de colores y tipografía», «2 versiones, una con subtítulos y otra sin», «me han faltado ilustraciones (coche, mapa, dinero, casa, comida)… usarlas siempre cuando se hable de ellas». Voz voice-05 confirmada como **voz de la casa para todos los vídeos**.
+
+**Subtítulos** (`build_subs.py` reescrito): placa única redondeada color tarjeta `#16382F` sobre fondo `#0B241F`, texto Archivo Bold 44 px en crema `#EDE6D3`, cifras/porcentajes en amarillo `#FFD84D`, radio 22 px, margen inferior 46 px. Geometría medida con métricas reales de Archivo-Bold (fontTools) → la placa siempre encaja; una sola tarjeta continua para cues de 2-3 líneas.
+
+**Ilustraciones** (`illustrations.py`, nuevo): 27 iconos SVG vectoriales dibujados en el lenguaje del vídeo (trazo 7, remates redondos, paleta crema/amarillo/coral/celeste). Inyectados en **26 de 36 escenas** — solo donde la VO nombra el objeto (café, gasolinera, casa, carrito, etiqueta, cerilla, barco, calculadora en llamas, banco/Fed-BCE, termómetro, caracol, cartera, mapa de Ormuz, contenedor, píldora de luz, dominó, molino, balanza, carretera, candado, nómina, extracto, losetas 1-2-3, carrito). Las 10 escenas de puro argumento quedan tipográficas. Inyección idempotente con marcadores `<!--ill-->` / `<!--ill-*-->`.
+
+**Entrega dual** (`deliver.sh`): un solo render master → `el-precio-de-todo-ep01.mp4` (subtítulos quemados, 34 MB) y `el-precio-de-todo-ep01-sin-subs.mp4` (master limpio, 32 MB). Ambos −16.8 LUFS / −3.0 dBTP, 8:17.6, 1080p30.
+
+**Gotchas resueltos:** (1) `fonts.conf` apuntaba a `/tmp/fonts` (renombrado) → todo el texto desaparecía del render; ahora incluye `/usr/share/fonts`. (2) Render exige SwiftShader → `VK_ICD_FILENAMES=/tmp/vk_swiftshader_icd.json VK_LAYER_PATH=/tmp`. (3) libass secuencia dos `\p1` en la misma línea y ancla la **esquina inferior derecha** del trazado en `\pos` con `\an5`; con `\an2` ancla el texto, no el dibujo. Documentado en build_subs.py.
