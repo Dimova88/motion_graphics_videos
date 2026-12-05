@@ -59,7 +59,7 @@ INSET = {
     "es": dict(view="-13 34 24 15", poi="madrid"),
     "nl": dict(view="1.5 48.6 9 7", poi="brussels"),
     "il": dict(view="32 28 14 11", poi="jerusalem"),
-    "ir": dict(view="36 16 34 26", poi="hormuz"),
+    "ir": dict(view="34 12 36 28", poi="hormuz"),
 }
 
 

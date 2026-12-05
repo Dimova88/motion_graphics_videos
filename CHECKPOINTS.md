@@ -129,3 +129,18 @@ Owner: «los subtítulos deben incorporarse mejor con la paleta de colores y tip
 **Entrega dual** (`deliver.sh`): un solo render master → `el-precio-de-todo-ep01.mp4` (subtítulos quemados, 34 MB) y `el-precio-de-todo-ep01-sin-subs.mp4` (master limpio, 32 MB). Ambos −16.8 LUFS / −3.0 dBTP, 8:17.6, 1080p30.
 
 **Gotchas resueltos:** (1) `fonts.conf` apuntaba a `/tmp/fonts` (renombrado) → todo el texto desaparecía del render; ahora incluye `/usr/share/fonts`. (2) Render exige SwiftShader → `VK_ICD_FILENAMES=/tmp/vk_swiftshader_icd.json VK_LAYER_PATH=/tmp`. (3) libass secuencia dos `\p1` en la misma línea y ancla la **esquina inferior derecha** del trazado en `\pos` con `\an5`; con `\an2` ancla el texto, no el dibujo. Documentado en build_subs.py.
+
+## v13 — EP01: audiencia en España + capa de mapamundi + placa con margen (2026-11-09)
+
+Owner corrigió la ubicación de la audiencia: **España, no Países Bajos**. Y pidió que cada vez que la VO nombre un país o un lugar aparezca el **mapamundi con la zona iluminada**.
+
+**Geografía** (`geography.py`, nuevo): silueta mundial Natural Earth 110m (@world-atlas) proyectada equirectangular, guardada una vez en `assets/maps/` (`world.svg` + `regions.json`) y cargada como `<img>` — no se duplica la geometría en cada escena. En **13 escenas** con referencia geográfica se ilumina el país en coral + punto pulsante en el lugar exacto:
+  · 06/10 EE. UU. · 11 EE. UU.+NL (puertos) · 12 Rusia+Ucrania (Moscú/Kyiv) · 13 EE. UU.+zona euro · 15 Fed · 16 BCE · 21 EE. UU.+Israel+Irán · 22/23 Ormuz · 24 Ormuz+EE. UU. · 26 **España**
+  · **inset ampliado** (info-inset) para lugares que no se leen en un mapamundi: España, Países Bajos, Israel, Ormuz.
+  · Escenas sin referencia geográfica (19 desinflación, 28 expectativas, 29 escenarios…) **no llevan mapa**, igual que con las ilustraciones.
+
+**España sustituye a Países Bajos**: escena 26 reescrita con dato verificado del **INE (13-nov-2026): IPC oct-2026 4,9% interanual, subyacente 3,1%, vivienda +7,6% (gas), transporte +10,3%**. VO de la toma 26 **regrabada con la misma voice-05** (no se cambió de voz), loudnorm two-pass −19.8 LUFS, 14,52 s (antes 14,88 — el timing se recalculó solo).
+
+**Subtítulos con margen interior**: la placa tenía el texto pegado al borde porque `Spacing=0.7` no entraba en la medición de ancho. Ahora el tracking se cuenta en las métricas reales de Archivo-Bold, relleno 46 px horizontal / 21 px vertical, radio 22, contorno fino cálido. Además 15 escenas se elevaron (`translateY`) para que ningún elemento quede bajo la placa.
+
+**Gotchas:** `<img src>` carga en el render (los assets estáticos sí se sirven); un `<svg>` con `viewBox` geográfico necesita geometría en lon/lat, no en píxeles del mapamundi (los inset salían vacíos). Chips de fuente con animación tardía (9 s) no salen en frames tempranos — no es un bug.
