@@ -15,6 +15,7 @@ import json, pathlib
 ROOT = pathlib.Path("/home/user/motion_graphics_videos/econ-channel/ep01")
 REG = json.loads((ROOT / "assets" / "maps" / "regions.json").read_text())
 POI = REG["poiPx"]
+DUR = {int(k): v for k, v in json.loads((ROOT / "durations.json").read_text()).items()}
 
 # scene -> (caption chip, [region keys], [poi keys])
 PLAN = {
@@ -35,7 +36,10 @@ PLAN = {
 
 CSS = """
     /* --- geography layer (geography.py) --- */
-    .geo { width: 840px; margin: 0 0 -6px; position: relative; }
+    /* the map opens the scene full-frame, then docks into the top-right corner
+       while the copy comes in — so nothing is ever stacked on top of anything */
+    .geo { position: absolute; left: 50%; top: 50%; width: 860px; height: 430px;
+           margin-left: -430px; margin-top: -215px; transform-origin: 50% 50%; }
     .geo .base { width: 100%; display: block; opacity: 0.55; }
     .geo .ov { position: absolute; inset: 0; width: 100%; height: 100%; }
     .geo-fill { fill: #FF6B57; fill-opacity: 0.34; stroke: #FF6B57; stroke-width: 2.4;
@@ -43,7 +47,7 @@ CSS = """
     .geo-fill.euro { fill: #FFD84D; fill-opacity: 0.26; stroke: #FFD84D; }
     .geo-dot { fill: #FFD84D; stroke: #0B241F; stroke-width: 3; }
     .geo-pulse { fill: none; stroke: #FFD84D; stroke-width: 3; }
-    .geo-inset { position: absolute; right: 14px; top: 16px; width: 286px; height: 144px;
+    .geo-inset { position: absolute; right: -26px; top: -92px; width: 250px; height: 126px;
                  border: 2px solid rgba(255,216,77,0.55); border-radius: 10px;
                  background: rgba(11,36,31,0.92); overflow: hidden; }
     .geo-inset svg { display: block; width: 100%; height: 100%; }
@@ -121,12 +125,23 @@ def inject(path: pathlib.Path):
     head = '<!--geo-css--><style id="geo-css">' + CSS + "    </style><!--/geo-css-->"
     src = src.replace("  </style>", "  </style>\n  " + head, 1)
 
-    # the map sits under the existing illustration row, above the copy
-    anchor = "<!--/ill-->" if "<!--/ill-->" in src else '<div class="stack">'
-    src = src.replace(anchor, anchor + "\n      " + block, 1)
+    # the map is a sibling of .stack (never a flex item) and opens the scene
+    # the map goes right after </div> that closes .stack, before <audio>/<script>
+    m = re.search(r"\n    </div>(\s*\n\s*(?:<audio|<script|</template>))", src)
+    assert m, path.name
+    src = src[:m.start(1)] + "\n    " + block + src[m.start(1):]
+    # hide the copy until the map has docked
+    src = src.replace(".stack {", ".stack { opacity: 0;", 1) if ".stack { opacity: 0;" not in src else src
 
-    tweens = [f'    tl.fromTo("#s{n:02d}-geo", {{ opacity: 0, scale: 0.97 }}, '
-              f'{{ opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }}, 0.25);']
+    dur = DUR.get(n, 12.0)
+    dock = round(min(4.4, max(2.6, dur * 0.30)), 2)
+    tweens = [f'    tl.fromTo("#s{n:02d}-geo", {{ opacity: 0, scale: 0.94 }}, '
+              f'{{ opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }}, 0.2);',
+              f'    tl.to("#s{n:02d}-geo", {{ scale: 0.40, x: 700, y: -398, duration: 0.75, '
+              f'ease: "power3.inOut" }}, {dock});',
+              f'    tl.to("#s{n:02d}-inset", {{ opacity: 0, duration: 0.3 }}, {dock});',
+              f'    tl.fromTo("#root > .stack", {{ opacity: 0 }}, '
+              f'{{ opacity: 1, duration: 0.4 }}, {dock + 0.55});']
     for i, _ in enumerate(regions):
         tweens.append(f'    tl.fromTo("#s{n:02d}-f{i}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, '
                       f'{0.75 + i * 0.12:.2f});')
