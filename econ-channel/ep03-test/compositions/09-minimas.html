@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(237, 230, 211, 0.045) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 130px;
+      font-family: "Anton", sans-serif;
+      font-size: 68px;
+      line-height: 1.04;
+      color: #ede6d3;
+      width: 900px;
+    }
+    .title span {
+      color: #ffd84d;
+    }
+    /* tres niveles, todos por encima del 3,5 general */
+    .rows {
+      position: absolute;
+      left: 132px;
+      top: 330px;
+      width: 1650px;
+    }
+    .r {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 26px 0;
+      border-top: 1px solid rgba(237, 230, 211, 0.14);
+      opacity: 0;
+    }
+    .r:last-child {
+      border-bottom: 1px solid rgba(237, 230, 211, 0.14);
+    }
+    .r .name {
+      width: 480px;
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.3;
+      color: #ede6d3;
+    }
+    .r .old {
+      width: 200px;
+      font-family: "Archivo", sans-serif;
+      font-size: 32px;
+      color: #7e968f;
+    }
+    .r .arrow {
+      font-size: 30px;
+      color: rgba(237, 230, 211, 0.4);
+    }
+    .r .new {
+      width: 230px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      color: #ede6d3;
+    }
+    .r .pct {
+      font-family: "Anton", sans-serif;
+      font-size: 66px;
+      color: #ffd84d;
+      margin-left: auto;
+    }
+    .nota {
+      position: absolute;
+      left: 132px;
+      bottom: 120px;
+      width: 1100px;
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.5;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .nota b {
+      color: #ede6d3;
+      font-weight: 700;
+    }
+    .ref {
+      position: absolute;
+      right: 150px;
+      bottom: 120px;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      color: #ff6b57;
+      text-align: right;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="title" id="s09-t">En las mínimas, <span>no es el 3,5</span></div>
+
+    <div class="rows" id="s09-rows">
+      <div class="r">
+        <div class="name">Mínima de jubilación con cónyuge a cargo</div>
+        <div class="old">1.256,60 €</div>
+        <div class="arrow">→</div>
+        <div class="new">1.435,04 €</div>
+        <div class="pct">+14,2 %</div>
+      </div>
+      <div class="r">
+        <div class="name">Mínima de jubilación sin cónyuge</div>
+        <div class="old">936,20 €</div>
+        <div class="arrow">→</div>
+        <div class="new">1.018,59 €</div>
+        <div class="pct">+8,8 %</div>
+      </div>
+      <div class="r">
+        <div class="name">Pensión no contributiva</div>
+        <div class="old">628,80 €</div>
+        <div class="arrow">→</div>
+        <div class="new">717,46 €</div>
+        <div class="pct">+14,1 %</div>
+      </div>
+    </div>
+
+    <div class="nota" id="s09-nota">
+      Las mínimas suben más que la media <b>porque se actualizan contra un umbral de pobreza</b>,
+      no contra el IPC.
+    </div>
+    <div class="ref" id="s09-ref">Mínimas 2027 · pendiente de<br />real decreto</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#s09-t", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+
+    // cada fila entra cuando la voz nombra ese nivel
+    tl.fromTo(".r", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out", stagger: 0.9 }, 1.1);
+
+    tl.fromTo("#s09-nota", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.4);
+    tl.fromTo("#s09-ref", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.6);
+
+    tl.to("#root > *:not(.grid)", { x: -230, duration: 0.55, ease: "power2.in", stagger: 0.02 }, 7.5);
+
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    /* rejilla de boletín: filetes muy finos */
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(237, 230, 211, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(237, 230, 211, 0.055) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .halo {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 1500px;
+      height: 900px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(255, 216, 77, 0.1) 0%, rgba(255, 216, 77, 0) 62%);
+    }
+    .kicker {
+      position: absolute;
+      left: 132px;
+      top: 150px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 27px;
+      letter-spacing: 0.42em;
+      color: #ff6b57;
+      text-transform: uppercase;
+    }
+    .big {
+      position: absolute;
+      left: 120px;
+      top: 232px;
+      font-family: "Anton", sans-serif;
+      font-size: 210px;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #ede6d3;
+    }
+    .big em {
+      font-style: normal;
+      color: #ffd84d;
+    }
+    .rule {
+      position: absolute;
+      left: 132px;
+      top: 672px;
+      width: 620px;
+      height: 3px;
+      background: #ffd84d;
+      transform-origin: left center;
+    }
+    .sub {
+      position: absolute;
+      left: 132px;
+      top: 712px;
+      width: 900px;
+      font-family: "Archivo", sans-serif;
+      font-size: 42px;
+      line-height: 1.35;
+      color: #ede6d3;
+    }
+    .sub b {
+      font-weight: 700;
+      color: #ffd84d;
+    }
+    /* calendario de diciembre, a la derecha */
+    .cal {
+      position: absolute;
+      right: 118px;
+      top: 190px;
+      width: 560px;
+    }
+    .cal-h {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.3em;
+      color: #7e968f;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+    .cal-g {
+      display: grid;
+      grid-template-columns: repeat(7, 68px);
+      gap: 10px 8px;
+    }
+    .d {
+      width: 66px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      color: rgba(237, 230, 211, 0.8);
+      border-bottom: 1px solid rgba(237, 230, 211, 0.16);
+    }
+    .d.hoy {
+      color: #0f2e29;
+      background: #ede6d3;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .d.meta {
+      color: #0f2e29;
+      background: #ff6b57;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .d.gone {
+      color: rgba(237, 230, 211, 0.22);
+    }
+    .pin {
+      position: absolute;
+      right: 118px;
+      top: 700px;
+      width: 560px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      color: #7e968f;
+    }
+    .pin .sw {
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      flex: 0 0 auto;
+    }
+    .pin .sw.hoy {
+      background: #ede6d3;
+    }
+    .pin .sw.meta {
+      background: #ff6b57;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+    <div class="halo"></div>
+
+    <div class="kicker" id="s01-k">Martes, 9 de diciembre</div>
+
+    <div class="big" id="s01-n"><em>18</em><br />días</div>
+
+    <div class="rule" id="s01-rule"></div>
+
+    <div class="sub" id="s01-sub">
+      El <b>15 de diciembre</b> se cierra la subida de las pensiones de 2027.
+    </div>
+
+    <div class="cal" id="s01-cal">
+      <div class="cal-h">Diciembre</div>
+      <div class="cal-g" id="s01-days"></div>
+    </div>
+
+    <div class="pin" id="s01-pin">
+      <span class="sw hoy"></span><span>hoy</span>
+      <span class="sw meta" style="margin-left: 26px"></span><span>dato definitivo</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // calendario: diciembre de 2026 empieza en martes
+    const grid = document.getElementById("s01-days");
+    for (let d = 1; d <= 31; d++) {
+      const el = document.createElement("div");
+      el.className = "d";
+      el.textContent = d;
+      el.setAttribute("data-layout-ignore", "");
+      if (d === 9) el.classList.add("hoy");
+      if (d === 15) el.classList.add("meta");
+      if (d > 9) el.classList.add("gone");
+      grid.appendChild(el);
+    }
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+    tl.fromTo("#s01-k", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.15);
+
+    // el número entra pesado, desde abajo, y se detiene
+    tl.fromTo("#s01-n", { opacity: 0.9 }, { opacity: 1, duration: 0.01 }, 0);
+tl.fromTo("#s01-n", { y: 90 }, { y: 0, duration: 0.7, ease: "power4.out" }, 0.05);
+
+    // la regla se dibuja de izquierda a derecha: es el gesto de subrayar
+    tl.fromTo("#s01-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.5);
+
+    // el calendario aparece con la segunda frase
+    tl.fromTo("#s01-cal", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 1.1);
+    tl.fromTo("#s01-pin", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.0);
+
+    // los días transcurridos se apagan uno a uno, rápido, al nombrar la fecha
+    tl.to(".d.gone", { opacity: 0.45, duration: 0.5, stagger: 0.02 }, 3.0);
+
+    tl.fromTo("#s01-sub", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.7);
+    tl.to("#s01-sub b", { color: "#ffffff", duration: 0.1 }, 5.4);
+
+    // sale empujando a la izquierda
+    tl.to("#root > *", { x: -260, duration: 0.55, ease: "power2.in", stagger: 0.02 }, 6.85);
+
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

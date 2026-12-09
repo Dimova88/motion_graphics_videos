@@ -1,0 +1,195 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(237, 230, 211, 0.05) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 132px;
+      font-family: "Anton", sans-serif;
+      font-size: 76px;
+      line-height: 1;
+      color: #ede6d3;
+      letter-spacing: 0.01em;
+    }
+    .title .c {
+      color: #ff6b57;
+    }
+    /* el gráfico: dos columnas, misma línea base */
+    .chart {
+      position: absolute;
+      left: 200px;
+      bottom: 250px;
+      width: 700px;
+      height: 420px;
+      border-bottom: 3px solid rgba(237, 230, 211, 0.35);
+    }
+    .bar {
+      position: absolute;
+      bottom: 0;
+      width: 150px;
+      border-radius: 4px 4px 0 0;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+    }
+    .bar.a {
+      left: 60px;
+      height: 420px;
+      background: #ff6b57;
+    }
+    .bar.b {
+      left: 330px;
+      height: 358px; /* 3,5 / 4,1 = 0,854 */
+      background: #ffd84d;
+    }
+    .val {
+      position: absolute;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 62px;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .val.a {
+      left: 52px;
+      bottom: 442px;
+      color: #ff6b57;
+    }
+    .val.b {
+      left: 352px;
+      bottom: 380px;
+      color: #ffd84d;
+    }
+    .lab {
+      position: absolute;
+      font-family: "Archivo", sans-serif;
+      font-size: 27px;
+      line-height: 1.35;
+      color: #7e968f;
+      width: 220px;
+      opacity: 0;
+    }
+    .lab.a {
+      left: 60px;
+      bottom: -76px;
+    }
+    .lab.b {
+      left: 330px;
+      bottom: -76px;
+    }
+    /* el hueco entre las dos barras: la pieza coral de la escena */
+    .gap {
+      position: absolute;
+      left: 470px;
+      bottom: 466px;
+      width: 300px;
+      opacity: 0;
+    }
+    .gap .tick {
+      height: 2px;
+      background: #ff6b57;
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+    }
+    .gap .txt {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #ff6b57;
+      text-align: left;
+      padding-top: 10px;
+      letter-spacing: 0.02em;
+    }
+    .note {
+      position: absolute;
+      right: 140px;
+      top: 300px;
+      width: 560px;
+      font-family: "Archivo", sans-serif;
+      font-size: 34px;
+      line-height: 1.45;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .note b {
+      color: #ff6b57;
+      font-weight: 700;
+    }
+    .src {
+      position: absolute;
+      right: 140px;
+      bottom: 160px;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7e968f;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="title" id="s04-t">La <span class="c">cuenta</span> no sale</div>
+
+    <div class="chart" id="s04-chart">
+      <div class="bar a" id="s04-ba"></div>
+      <div class="bar b" id="s04-bb"></div>
+      <div class="val a" id="s04-va">4,1%</div>
+      <div class="val b" id="s04-vb">3,5%</div>
+      <div class="lab a">Inflación<br />noviembre 2026</div>
+      <div class="lab b">Subida de<br />las pensiones</div>
+      <div class="gap" id="s04-gap">
+        <div class="tick"></div>
+        <div class="txt">0,6 puntos de diferencia</div>
+      </div>
+    </div>
+
+    <div class="note" id="s04-note">
+      Los precios de noviembre van un <b>4,1 %</b> por delante.<br />
+      Las pensiones suben un <b>3,5 %</b>.
+    </div>
+    <div class="src" id="s04-src" data-layout-ignore>INE · Ministerio de Inclusión</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+    tl.fromTo("#s04-t", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+
+    // las dos barras crecen desde la base, primero la de inflación
+    tl.fromTo("#s04-ba", { scaleY: 0 }, { scaleY: 1, duration: 0.85, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s04-va", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.55);
+    tl.fromTo(".lab.a", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.7);
+
+    // la segunda barra es más baja: el ojo ya ve el hueco antes de que se nombre
+    tl.fromTo("#s04-bb", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power3.out" }, 2.35);
+    tl.fromTo("#s04-vb", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.95);
+    tl.fromTo(".lab.b", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.1);
+
+    // el hueco se marca: primero el filete, luego el texto
+    tl.fromTo("#s04-gap .tick", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.inOut" }, 4.1);
+    tl.fromTo("#s04-gap .txt", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 4.5);
+    tl.fromTo("#s04-gap", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 4.1);
+
+    tl.fromTo("#s04-note", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 5.0);
+    tl.fromTo("#s04-src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.0);
+
+    // sale: todo se va a la izquierda, las barras se quedan atrás
+    tl.to("#root > *:not(.grid)", { x: -240, duration: 0.6, ease: "power2.in", stagger: 0.02 }, 8.1);
+
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

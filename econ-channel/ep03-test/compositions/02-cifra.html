@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(237, 230, 211, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(237, 230, 211, 0.05) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .kicker {
+      position: absolute;
+      left: 132px;
+      top: 158px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: 0.4em;
+      color: #7e968f;
+      text-transform: uppercase;
+    }
+    /* la cifra: se escribe sola, dígito a dígito, sin rebote */
+    .num {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      font-family: "Anton", sans-serif;
+      font-size: 420px;
+      line-height: 0.86;
+      letter-spacing: -0.03em;
+      color: #ffd84d;
+      display: flex;
+      align-items: flex-start;
+    }
+    .num .c {
+      display: inline-block;
+      opacity: 0;
+    }
+    .num .pct {
+      font-size: 150px;
+      margin-top: 44px;
+      margin-left: 18px;
+      color: #ffd84d;
+      opacity: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 138px;
+      top: 762px;
+      width: 780px;
+      font-family: "Archivo", sans-serif;
+      font-size: 36px;
+      line-height: 1.45;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .cap b {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    /* etiqueta de fuente, abajo a la derecha del elemento, no del frame */
+    .src {
+      position: absolute;
+      left: 138px;
+      top: 880px;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      color: #7e968f;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+    /* filete largo que se dibuja bajo la cifra */
+    .under {
+      position: absolute;
+      left: 132px;
+      top: 700px;
+      width: 700px;
+      height: 2px;
+      background: rgba(255, 216, 77, 0.5);
+      transform-origin: left center;
+      opacity: 0;
+    }
+    .tag {
+      position: absolute;
+      right: 150px;
+      top: 340px;
+      width: 420px;
+      border-left: 4px solid #ffd84d;
+      padding-left: 28px;
+      opacity: 0;
+    }
+    .tag .t1 {
+      font-family: "Anton", sans-serif;
+      font-size: 60px;
+      line-height: 1;
+      color: #ede6d3;
+    }
+    .tag .t2 {
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      line-height: 1.4;
+      color: #7e968f;
+      margin-top: 14px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="kicker" id="s02-k">Revalorización de pensiones · 2027</div>
+
+    <div class="num" id="s02-n">
+      <span class="c">3</span><span class="c">,</span><span class="c">5</span><span class="pct">%</span>
+    </div>
+
+    <div class="under" id="s02-u"></div>
+
+    <div class="cap" id="s02-cap">
+      La cifra ya está cerrada. Solo falta el último dato de inflación
+      para confirmarla.
+    </div>
+    <div class="src" id="s02-src" data-layout-ignore>Ministerio de Inclusión · 27 nov 2026</div>
+
+    <div class="tag" id="s02-tag">
+      <div class="t1">+774 €</div>
+      <div class="t2">al año en la jubilación media, en 14 pagas</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+    tl.fromTo("#s02-k", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+
+    // el número se escribe: 3 · , · 5 · %  — el corazón de la escena
+    tl.to("#s02-n .c", { opacity: 1, duration: 0.12, stagger: 0.26, ease: "none" }, 0.55);
+    tl.to("#s02-n .pct", { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.45);
+
+    // el filete crece bajo la cifra, como quien subraya
+    tl.fromTo("#s02-u", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.55, ease: "power3.inOut" }, 1.7);
+
+    tl.fromTo("#s02-cap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+    tl.fromTo("#s02-src", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 3.6);
+
+    // el equivalente en euros entra cuando la voz lo dice
+    tl.fromTo("#s02-tag", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 4.2);
+
+    // sale: la cifra se va hacia arriba y el resto la sigue
+    tl.to("#s02-n", { y: -70, opacity: 0, duration: 0.6, ease: "power2.in" }, 6.6);
+    tl.to("#root > *:not(.grid)", { x: -180, duration: 0.5, ease: "power2.in" }, 6.75);
+
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

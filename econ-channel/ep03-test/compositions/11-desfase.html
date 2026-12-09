@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to bottom, rgba(237, 230, 211, 0.05) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 140px;
+      font-family: "Anton", sans-serif;
+      font-size: 80px;
+      line-height: 1.02;
+      color: #ede6d3;
+      width: 1000px;
+    }
+    .title span {
+      color: #ff6b57;
+    }
+    /* dos líneas de tiempo desfasadas: los precios van delante */
+    .tl-wrap {
+      position: absolute;
+      left: 132px;
+      top: 420px;
+      width: 1650px;
+    }
+    .track {
+      position: relative;
+      height: 78px;
+      margin-bottom: 40px;
+    }
+    .track .name {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7e968f;
+      width: 300px;
+    }
+    .track .line {
+      position: absolute;
+      left: 320px;
+      top: 34px;
+      height: 3px;
+      width: 1330px;
+      background: rgba(237, 230, 211, 0.2);
+      transform-origin: left center;
+    }
+    .track .pt {
+      position: absolute;
+      top: 22px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+    }
+    .track .tag {
+      position: absolute;
+      top: -10px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+    }
+    .track.precios .pt {
+      background: #ff6b57;
+      left: 1290px;
+    }
+    .track.precios .tag {
+      color: #ff6b57;
+      left: 1250px;
+      top: -46px;
+    }
+    .track.pensiones .pt {
+      background: #ffd84d;
+      left: 880px;
+    }
+    .track.pensiones .tag {
+      color: #ffd84d;
+      left: 806px;
+      top: -52px;
+    }
+    .gap {
+      position: absolute;
+      left: 900px;
+      top: 528px;
+      width: 400px;
+      height: 40px;
+      border-left: 3px solid #ff6b57;
+      border-right: 3px solid #ff6b57;
+      opacity: 0;
+    }
+    .gap .t {
+      position: absolute;
+      left: 0;
+      top: 46px;
+      width: 380px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      color: #ff6b57;
+      letter-spacing: 0.06em;
+    }
+    .cap {
+      position: absolute;
+      left: 132px;
+      bottom: 130px;
+      width: 1200px;
+      font-family: "Archivo", sans-serif;
+      font-size: 34px;
+      line-height: 1.5;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .cap b {
+      color: #ff6b57;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="title" id="s11-t">La subida llega <span>tarde</span></div>
+
+    <div class="tl-wrap" id="s11-tl">
+      <div class="track precios">
+        <div class="name">Precios</div>
+        <div class="line"></div>
+        <div class="pt"></div>
+        <div class="tag">4,1 %</div>
+      </div>
+      <div class="track pensiones">
+        <div class="name">Pensiones</div>
+        <div class="line"></div>
+        <div class="pt"></div>
+        <div class="tag">3,5 %</div>
+      </div>
+    </div>
+
+    <div class="gap" id="s11-gap"><div class="t">doce meses de retraso</div></div>
+
+    <div class="cap" id="s11-cap">
+      La pensión de 2027 paga la inflación de 2026.
+      <b>Cuando llega, los precios ya han vuelto a subir.</b>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#s11-t", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+
+    // las dos líneas se dibujan; los precios van siempre por delante
+    tl.fromTo(".track .line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut", stagger: 0.35 }, 0.6);
+
+    // el hueco entre ambos puntos se mide en pantalla
+    tl.fromTo("#s11-gap", { opacity: 0, scaleY: 0.4 }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "power2.out" }, 2.1);
+
+    tl.fromTo("#s11-cap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.9);
+
+    tl.to("#root > *:not(.grid)", { x: -260, duration: 0.5, ease: "power2.in", stagger: 0.02 }, 5.4);
+
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

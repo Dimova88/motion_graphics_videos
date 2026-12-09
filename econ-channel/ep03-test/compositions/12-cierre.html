@@ -1,0 +1,102 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .halo {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 1700px;
+      height: 900px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(255, 216, 77, 0.09) 0%, rgba(255, 216, 77, 0) 60%);
+    }
+    /* la frase final: dos mitades que se encuentran */
+    .l1, .l2 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "Anton", sans-serif;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+    .l1 {
+      top: 356px;
+      font-size: 104px;
+      color: rgba(237, 230, 211, 0.72);
+    }
+    .l2 {
+      top: 486px;
+      font-size: 172px;
+      color: #ffd84d;
+    }
+    .rule {
+      position: absolute;
+      left: 50%;
+      top: 720px;
+      width: 460px;
+      height: 3px;
+      background: #ff6b57;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+    }
+    .foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 130px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .firm {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 92px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 24px;
+      color: rgba(126, 150, 143, 0.7);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+    <div class="halo"></div>
+
+    <div class="l1" id="s12-l1">No es una promesa.</div>
+    <div class="l2" id="s12-l2">Es una resta.</div>
+    <div class="rule" id="s12-rule"></div>
+    <div class="foot" id="s12-foot">El precio de todo</div>
+    <div class="firm" id="s12-firm">Datos: INE · Seguridad Social · Ministerio de Inclusión</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".halo", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+
+    // la primera mitad entra desde la izquierda, la segunda desde la derecha:
+    // se encuentran en el centro y ahí se quedan
+    tl.fromTo("#s12-l1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s12-l2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 1.15);
+
+    tl.fromTo("#s12-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.1);
+
+    tl.fromTo("#s12-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 2.9);
+    tl.fromTo("#s12-firm", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 3.4);
+
+    // se sostiene hasta el último frame, sin desvanecer a negro
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

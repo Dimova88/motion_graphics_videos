@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to bottom, rgba(237, 230, 211, 0.05) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 132px;
+      font-family: "Anton", sans-serif;
+      font-size: 72px;
+      line-height: 1.02;
+      color: #ede6d3;
+    }
+    .title span {
+      color: #ffd84d;
+    }
+    /* la fórmula, escrita como se escribe una ecuación en la pizarra */
+    .formula {
+      position: absolute;
+      left: 150px;
+      top: 330px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-family: "Anton", sans-serif;
+      font-size: 120px;
+      color: #ede6d3;
+    }
+    .frac {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .frac .top {
+      font-size: 54px;
+      letter-spacing: 0.02em;
+      color: #ffd84d;
+    }
+    .frac .bar {
+      width: 100%;
+      height: 5px;
+      background: #ede6d3;
+      transform-origin: center;
+    }
+    .frac .bot {
+      font-size: 54px;
+      color: #7e968f;
+    }
+    .eq {
+      color: #7e968f;
+    }
+    .res {
+      color: #ffd84d;
+      opacity: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 150px;
+      top: 640px;
+      width: 780px;
+      font-family: "Archivo", sans-serif;
+      font-size: 34px;
+      line-height: 1.45;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .cap b {
+      font-weight: 700;
+      color: #ffd84d;
+    }
+    /* la ley, citada en el margen como se cita en un documental */
+    .law {
+      position: absolute;
+      right: 150px;
+      top: 330px;
+      width: 520px;
+      border-left: 3px solid rgba(237, 230, 211, 0.3);
+      padding-left: 30px;
+      opacity: 0;
+    }
+    .law .n {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #7e968f;
+    }
+    .law .t {
+      margin-top: 18px;
+      font-family: "Archivo", sans-serif;
+      font-size: 32px;
+      line-height: 1.5;
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="title" id="s05-t">No lo decide <span>nadie</span></div>
+
+    <div class="formula" id="s05-f">
+      <div class="frac">
+        <div class="top" id="s05-top">suma de 12 meses</div>
+        <div class="bar" id="s05-bar"></div>
+        <div class="bot" id="s05-bot">12</div>
+      </div>
+      <div class="eq" id="s05-eq">=</div>
+      <div class="res" id="s05-res">3,5%</div>
+    </div>
+
+    <div class="cap" id="s05-cap">
+      Desde 2021 la subida está atada por ley a la media del IPC.
+      No hay margen de decisión: hay una fórmula.
+    </div>
+
+    <div class="law" id="s05-law">
+      <div class="n">Ley 21/2021</div>
+      <div class="t">
+        Las pensiones contributivas se revalorizan con la media anual del IPC
+        de los doce meses previos a diciembre.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+    tl.fromTo("#s05-t", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+
+    // la fracción se construye: primero el numerador, luego el filete, luego el divisor
+    tl.fromTo("#s05-top", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.9);
+    tl.fromTo("#s05-bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power3.inOut" }, 1.35);
+    tl.fromTo("#s05-bot", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.65);
+
+    // el igual y el resultado llegan cuando la voz dice que se calcula
+    tl.fromTo("#s05-eq", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 3.0);
+    tl.fromTo("#s05-res", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 3.35);
+
+    tl.fromTo("#s05-cap", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.2);
+    tl.fromTo("#s05-law", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 5.0);
+
+    tl.to("#root > *:not(.grid)", { x: -200, duration: 0.55, ease: "power2.in", stagger: 0.02 }, 7.5);
+
+    window.__timelines["s05"] = tl;
+  </script>
+</template>
