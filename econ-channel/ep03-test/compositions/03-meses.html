@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(237, 230, 211, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    /* la tira crece hacia abajo: una impresora echando papel */
+    .strip {
+      position: absolute;
+      left: 190px;
+      top: 96px;
+      width: 560px;
+      background: #ede6d3;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    }
+    .strip::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 14px;
+      background: linear-gradient(-45deg, #0f2e29 8px, transparent 0) 0 0 / 16px 16px repeat-x;
+      transform: translateY(13px);
+    }
+    .strip-head {
+      padding: 26px 34px 18px;
+      font-family: "Archivo", sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #8a8271;
+      border-bottom: 2px solid #cfc6b1;
+    }
+    .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px 34px;
+      border-bottom: 1px dashed #d6cdb8;
+      font-family: "Archivo", sans-serif;
+      opacity: 0;
+    }
+    .row .m {
+      font-size: 26px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    .row .v {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      color: #1c3a34;
+    }
+    .row.hot .v {
+      color: #c2402c;
+    }
+    /* la barra de inflación, dibujada dentro de la propia tira */
+    .row .bar {
+      position: absolute;
+      left: 250px;
+      height: 10px;
+      border-radius: 2px;
+      background: rgba(28, 58, 52, 0.22);
+      transform-origin: left center;
+    }
+    .row.hot .bar {
+      background: rgba(194, 64, 44, 0.55);
+    }
+    .side {
+      position: absolute;
+      right: 150px;
+      top: 300px;
+      width: 780px;
+    }
+    .big {
+      font-family: "Anton", sans-serif;
+      font-size: 250px;
+      line-height: 0.9;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .big span {
+      color: #ffd84d;
+    }
+    .cap {
+      font-family: "Archivo", sans-serif;
+      font-size: 34px;
+      line-height: 1.5;
+      color: #7e968f;
+      margin-top: 26px;
+      opacity: 0;
+    }
+    .cap b {
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="strip" id="s03-strip">
+      <div class="strip-head">Inflación mensual · IPC interanual</div>
+      <div id="s03-rows"></div>
+    </div>
+
+    <div class="side">
+      <div class="big" id="s03-big">12<br /><span>meses</span></div>
+      <div class="cap" id="s03-cap">
+        De diciembre a noviembre.<br />
+        <b>Cada mes imprime su número.</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // serie oficial INE; la longitud de la barra es el valor
+    const SERIE = [
+      ["dic", 2.9], ["ene", 2.3], ["feb", 2.3], ["mar", 3.4],
+      ["abr", 3.2], ["may", 3.2], ["jun", 3.2], ["jul", 3.6],
+      ["ago", 4.3], ["sep", 4.9], ["oct", 4.9], ["nov", 4.1],
+    ];
+    const MAX = 5.0, W = 230;
+
+    const rows = document.getElementById("s03-rows");
+    SERIE.forEach(([m, v], i) => {
+      const r = document.createElement("div");
+      r.className = "row" + (v >= 4.3 ? " hot" : "");
+      r.innerHTML =
+        `<span class="m">${m}</span>` +
+        `<span class="bar" style="width:${Math.round((v / MAX) * W)}px"></span>` +
+        `<span class="v">${v.toFixed(1).replace(".", ",")}</span>`;
+      rows.appendChild(r);
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+
+    // la tira se alarga a tirones: cada mes es un golpe de impresora
+    tl.to("#s03-rows .row", { opacity: 1, duration: 0.01, stagger: 0.42 }, 0.5);
+    tl.fromTo("#s03-rows .row", { x: -18 }, { x: 0, duration: 0.18, ease: "power2.out", stagger: 0.42 }, 0.5);
+    tl.fromTo(".row .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", stagger: 0.42 }, 0.52);
+
+    tl.fromTo("#s03-big", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.6);
+    tl.fromTo("#s03-cap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 3.2);
+
+    // se va deslizando a la izquierda mientras la tira sigue creciendo: el corte es de escala
+    tl.to("#s03-strip", { x: -60, duration: 0.8, ease: "power2.in" }, 5.55);
+    tl.to("#s03-strip", { opacity: 0, duration: 0.5 }, 5.75);
+    tl.to(".side > *", { opacity: 0, duration: 0.4 }, 5.6);
+
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

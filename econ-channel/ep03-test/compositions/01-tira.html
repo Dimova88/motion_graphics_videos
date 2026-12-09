@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(237, 230, 211, 0.045) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    /* ---------- LA TIRA: el objeto que atraviesa el episodio ---------- */
+    .slot {
+      position: absolute;
+      left: 50%;
+      top: 232px;
+      width: 760px;
+      height: 26px;
+      margin-left: -380px;
+      background: #0b241f;
+      border-radius: 13px;
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(237, 230, 211, 0.12);
+    }
+    .receipt {
+      position: absolute;
+      left: 50%;
+      top: 244px;
+      width: 620px;
+      margin-left: -310px;
+      height: 0;
+      overflow: hidden;
+      background: #ede6d3;
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.5);
+      filter: brightness(0.97);
+    }
+    /* borde dentado del papel térmico */
+    .receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 16px;
+      background: linear-gradient(-45deg, #0f2e29 9px, transparent 0) 0 0 / 18px 18px repeat-x;
+      transform: translateY(15px);
+    }
+    .inner {
+      padding: 34px 52px 30px;
+      font-family: "Archivo", sans-serif;
+      color: #1c3a34;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    .hr {
+      height: 2px;
+      background: #cfc6b1;
+      margin: 20px 0;
+    }
+    .lbl {
+      font-size: 27px;
+      line-height: 1.5;
+      color: #4d5647;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 14px;
+    }
+    .total .t {
+      font-size: 30px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1c3a34;
+      font-weight: 700;
+    }
+    .big_pct {
+      font-family: "Anton", sans-serif;
+      font-size: 168px;
+      line-height: 1;
+      color: #1c3a34;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+    .sub {
+      font-size: 26px;
+      color: #6b6455;
+      margin-top: 6px;
+    }
+    /* marca de agua del canal, al pie de la tira */
+    .foot {
+      margin-top: 18px;
+      font-size: 22px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9a927f;
+    }
+    .kicker {
+      position: absolute;
+      left: 132px;
+      top: 132px;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #ff6b57;
+    }
+    .tail {
+      position: absolute;
+      left: 50%;
+      width: 620px;
+      margin-left: -310px;
+      top: 905px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.4;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .tail b {
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+    <div class="kicker" id="s01-k">La pensión · 2027</div>
+
+    <div class="slot" id="s01-slot"></div>
+
+    <div class="receipt" id="s01-receipt">
+      <div class="inner">
+        <div class="head"><span>Revalorización</span><span>27 · 11 · 2026</span></div>
+        <div class="hr"></div>
+        <div class="lbl" id="s01-l1">Pensión contributiva</div>
+        <div class="lbl" id="s01-l2">subida anual aplicable en 2027</div>
+        <div class="hr" id="s01-hr2"></div>
+        <div class="total">
+          <div class="t" id="s01-t">TOTAL</div>
+          <div class="big_pct" id="s01-pct">3,5%</div>
+        </div>
+        <div class="sub" id="s01-sub">decidido · sin firma</div>
+        <div class="hr"></div>
+        <div class="foot">El precio de todo</div>
+      </div>
+    </div>
+
+    <div class="tail" id="s01-tail">Ya está decidida.<br /><b>Y no la ha decidido nadie.</b></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+
+    // el papel sale por la ranura: la escena es una impresora trabajando
+    tl.fromTo("#s01-receipt", { height: 0 }, { height: 470, duration: 1.5, ease: "power2.out" }, 0.35);
+
+    // el texto aparece a golpe, línea a línea, como imprime una térmica
+    tl.fromTo("#s01-k", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+    tl.fromTo("#s01-l1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 1.5);
+    tl.fromTo("#s01-l2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.05);
+    tl.fromTo("#s01-hr2", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "none" }, 2.5);
+    tl.fromTo("#s01-t", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.7);
+
+    // la cifra: el único dato de la escena, y el más grande de la pieza
+    tl.fromTo("#s01-pct", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.15);
+    tl.fromTo("#s01-pct", { scale: 1.14 }, { scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 3.15);
+    tl.fromTo("#s01-sub", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 4.1);
+
+    // la frase que abre la pregunta: entra al pie, fuera de la tira
+    tl.fromTo("#s01-tail", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.4);
+
+    // se queda quieta: el silencio también cuenta. Sale desenfocando, no moviendo
+    tl.to("#s01-receipt", { filter: "brightness(0.55) blur(6px)", duration: 0.7, ease: "power2.in" }, 7.6);
+    tl.to("#s01-tail", { opacity: 0, duration: 0.4 }, 7.6);
+    tl.to("#s01-slot", { opacity: 0, duration: 0.4 }, 7.6);
+
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

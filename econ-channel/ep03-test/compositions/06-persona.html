@@ -1,0 +1,196 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(237, 230, 211, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    /* la tira se ha enrollado hasta ser una sola persona */
+    .card {
+      position: absolute;
+      left: 150px;
+      top: 250px;
+      width: 520px;
+      background: #ede6d3;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      padding: 40px 44px 34px;
+      opacity: 0;
+    }
+    .card .h {
+      font-family: "Archivo", sans-serif;
+      font-size: 23px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    .card .hr {
+      height: 2px;
+      background: #cfc6b1;
+      margin: 20px 0;
+    }
+    .card .n {
+      font-family: "Anton", sans-serif;
+      font-size: 96px;
+      line-height: 1;
+      color: #1c3a34;
+    }
+    .card .n small {
+      font-size: 34px;
+      color: #6b6455;
+    }
+    .card .l {
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      line-height: 1.45;
+      color: #6b6455;
+      margin-top: 10px;
+    }
+    /* las catorce pagas del año, en fila */
+    .pagas {
+      position: absolute;
+      left: 150px;
+      top: 700px;
+      display: flex;
+      gap: 8px;
+      width: 520px;
+    }
+    .paga {
+      flex: 1;
+      height: 54px;
+      background: rgba(255, 216, 77, 0.22);
+      border: 2px solid rgba(255, 216, 77, 0.6);
+      border-radius: 3px;
+      transform-origin: bottom center;
+    }
+    .paga.extra {
+      background: rgba(255, 216, 77, 0.5);
+      border-color: #ffd84d;
+    }
+    .pagas-lab {
+      position: absolute;
+      left: 150px;
+      top: 776px;
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      color: #7e968f;
+      opacity: 0;
+    }
+    /* a la derecha, el salto de la pensión: una sola operación */
+    .jump {
+      position: absolute;
+      right: 150px;
+      top: 300px;
+      width: 900px;
+      opacity: 0;
+    }
+    .jump .row {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      margin-bottom: 8px;
+    }
+    .jump .from {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 86px;
+      color: rgba(237, 230, 211, 0.5);
+      text-decoration: line-through;
+      text-decoration-color: #ff6b57;
+      text-decoration-thickness: 5px;
+    }
+    .jump .to {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 118px;
+      color: #ffd84d;
+    }
+    .jump .lab {
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7e968f;
+    }
+    .jump .cap {
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.5;
+      color: #ede6d3;
+      margin-top: 34px;
+    }
+    .jump .cap b {
+      color: #ffd84d;
+    }
+    .title {
+      position: absolute;
+      right: 150px;
+      top: 150px;
+      width: 900px;
+      font-family: "Anton", sans-serif;
+      font-size: 62px;
+      line-height: 1.05;
+      color: #ede6d3;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="card" id="s06-card">
+      <div class="h">Una pensión</div>
+      <div class="hr"></div>
+      <div class="n">1.580,60 <small>€/mes</small></div>
+      <div class="l">La jubilación media<br />en noviembre de 2026</div>
+    </div>
+
+    <div class="pagas" id="s06-pagas"></div>
+    <div class="pagas-lab" id="s06-pl">14 pagas al año</div>
+
+    <div class="title" id="s06-t">Y en enero,<br />la misma tira</div>
+
+    <div class="jump" id="s06-jump">
+      <div class="row"><span class="from">1.580,60 €</span></div>
+      <div class="row"><span class="to">1.635,92 €</span></div>
+      <div class="lab">un 3,5 % más · +55,32 € al mes</div>
+      <div class="cap">Es la misma persona.<br /><b>La máquina solo ha repetido el cálculo.</b></div>
+    </div>
+  </div>
+
+  <script>
+    const pagas = document.getElementById("s06-pagas");
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement("div");
+      d.className = "paga" + (i >= 12 ? " extra" : "");
+      pagas.appendChild(d);
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+
+    // la tira se convierte en una sola persona: entra como ficha, no como dato
+    tl.fromTo("#s06-card", { opacity: 0, y: 40, rotate: -1.5 }, { opacity: 1, y: 0, rotate: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+
+    // las pagas se encienden una a una
+    tl.fromTo(".paga", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.18, stagger: 0.05 }, 1.5);
+    tl.fromTo("#s06-pl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.4);
+
+    tl.fromTo("#s06-t", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+
+    // el salto: primero tachado, luego la cifra nueva
+    tl.fromTo("#s06-jump", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.9);
+    tl.fromTo(".jump .from", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 2.9);
+    tl.fromTo(".jump .to", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.5);
+    tl.fromTo(".jump .lab", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.0);
+    tl.fromTo(".jump .cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
+
+    tl.to("#root > *:not(.grid)", { opacity: 0, duration: 0.5 }, 4.5);
+
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

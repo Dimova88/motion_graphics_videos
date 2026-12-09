@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to bottom, rgba(237, 230, 211, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    /* la pila, sola en el cuadro: el espectador ya la conoce */
+    .pile {
+      position: absolute;
+      left: 50%;
+      bottom: 150px;
+      width: 380px;
+      margin-left: -190px;
+      height: 560px;
+    }
+    .cut {
+      position: absolute;
+      left: 0;
+      width: 380px;
+      height: 40px;
+      background: #ede6d3;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-family: "Archivo", sans-serif;
+      font-size: 19px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    .cut .v {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 22px;
+      letter-spacing: 0;
+      color: #1c3a34;
+    }
+    /* la tapa que cierra la pila: la media */
+    .lid {
+      position: absolute;
+      left: -14px;
+      width: 408px;
+      height: 34px;
+      background: #ffd84d;
+      bottom: 528px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #0f2e29;
+      opacity: 0;
+      transform-origin: center;
+    }
+    /* el precio de hoy: una línea que llega más arriba que la pila */
+    .today {
+      position: absolute;
+      left: 50%;
+      width: 760px;
+      margin-left: -380px;
+      bottom: 592px;
+      height: 4px;
+      background: #ff6b57;
+      transform-origin: left center;
+      opacity: 0;
+    }
+    .today .lab {
+      position: absolute;
+      right: 0;
+      top: -58px;
+      text-align: right;
+      font-family: "Archivo", sans-serif;
+      font-size: 28px;
+      line-height: 1.25;
+      color: #ff6b57;
+      font-weight: 700;
+    }
+    .today .lab span {
+      display: block;
+      font-weight: 400;
+      color: #7e968f;
+      font-size: 23px;
+    }
+    /* el hueco entre las dos: la única pieza coral del acto */
+    .gap {
+      position: absolute;
+      left: 50%;
+      margin-left: 210px;
+      bottom: 500px;
+      height: 58px;
+      width: 150px;
+      opacity: 0;
+    }
+    .gap .v {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: #ff6b57;
+    }
+    .gap .h {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      height: 4px;
+      background: #ff6b57;
+    }
+    .gap .h2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 4px;
+      background: #ff6b57;
+    }
+    .gap .t {
+      position: absolute;
+      left: 26px;
+      top: 14px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      color: #ff6b57;
+      white-space: nowrap;
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 136px;
+      width: 900px;
+      font-family: "Anton", sans-serif;
+      font-size: 68px;
+      line-height: 1.05;
+      color: #ede6d3;
+      opacity: 0;
+    }
+    .title span {
+      color: #ff6b57;
+    }
+    .cap {
+      position: absolute;
+      left: 132px;
+      bottom: 132px;
+      width: 720px;
+      font-family: "Archivo", sans-serif;
+      font-size: 31px;
+      line-height: 1.5;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .cap b {
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+
+    <div class="pile" id="s05-pile"></div>
+    <div class="lid" id="s05-lid">media</div>
+    <div class="today" id="s05-today">
+      <div class="lab">4,1 %<span>precios de noviembre</span></div>
+    </div>
+    <div class="gap" id="s05-gap">
+      <div class="v"></div><div class="h"></div><div class="h2"></div>
+      <div class="t">0,6</div>
+    </div>
+
+    <div class="title" id="s05-t">La media <span>no llega</span></div>
+    <div class="cap" id="s05-cap">
+      La pila promedia doce meses.<br />
+      <b>El precio de hoy está más arriba.</b>
+    </div>
+  </div>
+
+  <script>
+    const SERIE = [
+      ["dic", 2.9], ["ene", 2.3], ["feb", 2.3], ["mar", 3.4],
+      ["abr", 3.2], ["may", 3.2], ["jun", 3.2], ["jul", 3.6],
+      ["ago", 4.3], ["sep", 4.9], ["oct", 4.9], ["nov", 4.1],
+    ];
+    const pile = document.getElementById("s05-pile");
+    SERIE.forEach(([m, v], i) => {
+      const c = document.createElement("div");
+      c.className = "cut";
+      c.innerHTML = `<span>${m}</span><span class="v">${v.toFixed(1).replace(".", ",")}</span>`;
+      c.style.bottom = i * 44 + "px";
+      pile.appendChild(c);
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+
+    // la pila ya está construida: la escena empieza con el objeto conocido
+    tl.fromTo("#s05-pile", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0);
+
+    // la tapa: la media que cierra el cálculo
+    tl.fromTo("#s05-lid", { opacity: 0, y: -22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+
+    // y por encima, el precio de hoy: la línea que no alcanza la pila
+    tl.fromTo("#s05-today", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.55, ease: "power3.inOut" }, 3.0);
+
+    // el hueco se mide entre las dos
+    tl.fromTo("#s05-gap", { opacity: 0, scaleY: 0.3 }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "power2.out" }, 3.9);
+
+    tl.fromTo("#s05-t", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.3);
+    tl.fromTo("#s05-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.0);
+
+    // se sostiene: esta es la imagen que el espectador tiene que recordar
+    tl.to("#root > *:not(.grid)", { opacity: 0, duration: 0.5 }, 5.5);
+
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

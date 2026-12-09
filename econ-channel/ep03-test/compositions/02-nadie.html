@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    /* la misma tira, ahora enorme: la cámara se ha acercado al 3,5 % */
+    .paper {
+      position: absolute;
+      left: -260px;
+      right: -260px;
+      top: 0;
+      bottom: 0;
+      background: #ede6d3;
+      transform-origin: 50% 40%;
+    }
+    .rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #cfc6b1;
+    }
+    .word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "Anton", sans-serif;
+      color: #1c3a34;
+      line-height: 1;
+    }
+    .w-nadie {
+      top: 300px;
+      font-size: 300px;
+      letter-spacing: -0.02em;
+    }
+    /* la firma que no existe: una línea vacía con su etiqueta */
+    .sig {
+      position: absolute;
+      left: 50%;
+      top: 700px;
+      width: 760px;
+      margin-left: -380px;
+      opacity: 0;
+    }
+    .sig .line {
+      height: 3px;
+      background: #1c3a34;
+      transform-origin: left center;
+    }
+    .sig .who {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Archivo", sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    /* un sello que se apoya en el hueco de la firma y dice vacío */
+    .empty {
+      position: absolute;
+      left: 50%;
+      top: 640px;
+      width: 300px;
+      margin-left: -150px;
+      padding: 22px 0;
+      border: 5px dashed #ff6b57;
+      border-radius: 8px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.3em;
+      color: #ff6b57;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: rotate(-6deg);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div class="paper" id="s02-paper">
+      <div class="rule" style="top: 210px"></div>
+      <div class="word w-nadie" id="s02-w">nadie</div>
+
+      <div class="sig" id="s02-sig">
+        <div class="line"></div>
+        <div class="who"><span>firma</span><span>cargo</span></div>
+      </div>
+    </div>
+    <div class="empty" id="s02-empty">vacío</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // continuación de la escena anterior: el mismo papel, más cerca
+    tl.fromTo("#s02-paper", { scale: 1.18, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power2.out" }, 0);
+
+    // la palabra entra desde el centro del cuadro y se queda quieta
+    tl.fromTo("#s02-w", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.5);
+
+    // el hueco de la firma se dibuja: no hay nadie que firme
+    tl.fromTo("#s02-sig", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.6);
+    tl.fromTo(".sig .line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 1.7);
+
+    // el sello cae sobre el hueco: el gesto que cierra la idea
+    tl.fromTo("#s02-empty", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.in" }, 3.0);
+    tl.fromTo("#s02-empty", { scale: 1.08 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, 3.4);
+
+    // sale hacia arriba: el papel se va y deja sitio a la máquina
+    tl.to("#s02-paper", { y: -140, duration: 0.6, ease: "power2.in" }, 3.8);
+    tl.to("#s02-empty", { y: -180, opacity: 0, duration: 0.55, ease: "power2.in" }, 3.85);
+
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

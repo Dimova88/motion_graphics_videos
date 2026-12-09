@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    /* la tira vuelve, ahora convertida en recibo: es el mismo papel */
+    .receipt {
+      position: absolute;
+      left: 50%;
+      top: 90px;
+      width: 800px;
+      margin-left: -400px;
+      background: #ede6d3;
+      padding: 48px 64px 40px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+      transform-origin: 50% 0%;
+    }
+    .receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 18px;
+      background: linear-gradient(-45deg, #0f2e29 10px, transparent 0) 0 0 / 20px 20px repeat-x;
+      transform: translateY(17px);
+    }
+    .r-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Archivo", sans-serif;
+      font-size: 25px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8a8271;
+    }
+    .r-hr {
+      height: 2px;
+      background: #cfc6b1;
+      margin: 22px 0;
+    }
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      color: #4d5647;
+      padding: 9px 0;
+    }
+    .r-line .money {
+      font-family: "Archivo Black", sans-serif;
+      color: #1c3a34;
+    }
+    .r-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 8px;
+    }
+    .r-total .k {
+      font-family: "Archivo", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1c3a34;
+    }
+    .r-total .v {
+      font-family: "Anton", sans-serif;
+      font-size: 150px;
+      line-height: 0.9;
+      color: #1c3a34;
+    }
+    .r-total .v small {
+      font-size: 54px;
+      color: #6b6455;
+    }
+    .r-foot {
+      margin-top: 12px;
+      font-family: "Archivo", sans-serif;
+      font-size: 24px;
+      color: #6b6455;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 96px;
+      text-align: center;
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.4;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .cap b {
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div class="receipt" id="s09-r">
+      <div class="r-head"><span>Nómina</span><span>noviembre 2026</span></div>
+      <div class="r-hr"></div>
+
+      <div class="r-line"><span>Jubilación</span><span class="money">10.728,1 M€</span></div>
+      <div class="r-line"><span>Viudedad</span><span class="money">2.289,0 M€</span></div>
+      <div class="r-line"><span>Incapacidad y otras</span><span class="money">1.556,8 M€</span></div>
+      <div class="r-hr"></div>
+
+      <div class="r-total">
+        <span class="k">total mes</span>
+        <span class="v" id="s09-v">14.573,9<small> M€</small></span>
+      </div>
+      <div class="r-foot">33.000 millones con la paga extra de noviembre (30.000.000 €)</div>
+    </div>
+
+    <div class="cap" id="s09-cap">
+      La factura llega todos los meses.<br /><b>La pagas tú, todos los meses.</b>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // la tira se despliega como un recibo largo
+    tl.fromTo("#s09-r", { opacity: 0, scaleY: 0.7 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+
+    // las líneas se imprimen una a una
+    tl.fromTo(".r-line", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.22, stagger: 0.4 }, 1.0);
+
+    // el total: una sola cifra, la más grande de la escena
+    tl.fromTo("#s09-v", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.0);
+
+    tl.fromTo("#s09-cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
+
+    tl.to("#s09-r, #s09-cap", { opacity: 0, duration: 0.4 }, 5.9);
+
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

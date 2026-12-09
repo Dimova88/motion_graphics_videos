@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0f2e29; overflow: hidden; }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(237,230,211,0.035) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    .title {
+      position: absolute; left: 132px; top: 116px; width: 1300px;
+      font-family: "Anton", sans-serif; font-size: 60px; line-height: 1.05;
+      color: #ede6d3;
+    }
+    .title span { color: #7e968f; }
+    /* dos bloques: la regla es 10 de cada 11 puntos tiene a alguien detrás */
+    .blocks {
+      position: absolute; left: 132px; top: 300px; width: 1650px;
+      display: flex; gap: 56px; align-items: flex-start;
+    }
+    .block { flex: 1; }
+    .block .top {
+      display: flex; align-items: baseline; gap: 18px; margin-bottom: 22px;
+    }
+    .block .n {
+      font-family: "Anton", sans-serif; font-size: 92px; line-height: 1;
+      color: #ede6d3;
+    }
+    .block.a .n { color: #ffd84d; }
+    .block .l {
+      font-family: "Archivo", sans-serif; font-size: 26px;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #7e968f;
+    }
+    .grid2 { display: grid; grid-template-columns: repeat(44, 1fr); gap: 5px; }
+    .cell { aspect-ratio: 1; border-radius: 2px; background: rgba(237,230,211,0.4); }
+    .block.a .cell { background: #ffd84d; }
+    .block.b .cell.off { background: rgba(237,230,211,0.12); }
+    .vs {
+      position: absolute; left: 50%; top: 640px; transform: translateX(-50%);
+      font-family: "Anton", sans-serif; font-size: 74px;
+      color: rgba(237,230,211,0.28);
+    }
+    .cap {
+      position: absolute; left: 132px; bottom: 104px; width: 1500px;
+      font-family: "Archivo", sans-serif; font-size: 30px; line-height: 1.45;
+      color: #ede6d3;
+    }
+    .cap b { color: #ff6b57; }
+  </style>
+
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+    <div class="title" id="s08-t">Y son <span>nueve millones seiscientas mil</span> personas</div>
+
+    <div class="blocks">
+      <div class="block a" id="s08-a">
+        <div class="top"><span class="n">10,57 M</span><span class="l">pensiones</span></div>
+        <div class="grid2" id="s08-ga"></div>
+      </div>
+      <div class="block b" id="s08-b">
+        <div class="top"><span class="n">9,6 M</span><span class="l">pensionistas</span></div>
+        <div class="grid2" id="s08-gb"></div>
+      </div>
+    </div>
+
+    <div class="vs" id="s08-vs">≠</div>
+
+    <div class="cap" id="s08-cap">
+      Diez de cada once puntos tienen a alguien detrás.
+      <b>El que sobra es una segunda pensión de la misma persona.</b>
+    </div>
+  </div>
+
+  <script>
+    // 11 x 44 = 484 puntos por bloque. Uno de cada once (44) queda sin dueño.
+    function fill(id, total, offEvery) {
+      const g = document.getElementById(id);
+      for (let i = 0; i < total; i++) {
+        const c = document.createElement("div");
+        c.className = "cell" + (offEvery && i % offEvery === 0 ? " off" : "");
+        c.setAttribute("data-layout-ignore", "");
+        g.appendChild(c);
+      }
+    }
+    fill("s08-ga", 484, 0);
+    fill("s08-gb", 440, 0);
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#s08-t", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s08-a .n, #s08-a .l", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.1 }, 0.3);
+    tl.fromTo("#s08-b .n, #s08-b .l", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.1 }, 0.45);
+
+    // los puntos suben de uno en uno: se ve la diferencia, no se dice
+    tl.fromTo(".block.a .cell", { scale: 0 }, { scale: 1, duration: 0.22, ease: "power2.out",
+      stagger: { each: 0.0022, from: "start" } }, 0.5);
+    tl.fromTo(".block.b .cell", { scale: 0 }, { scale: 1, duration: 0.22, ease: "power2.out",
+      stagger: { each: 0.0022, from: "start" } }, 0.62);
+
+    tl.fromTo("#s08-vs", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.7);
+    tl.fromTo("#s08-cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.9);
+
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

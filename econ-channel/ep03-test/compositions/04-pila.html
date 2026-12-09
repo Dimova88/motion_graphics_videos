@@ -1,0 +1,182 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f2e29;
+      overflow: hidden;
+    }
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(237, 230, 211, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(237, 230, 211, 0.04) 1px, transparent 1px);
+      background-size: 120px 120px;
+    }
+    /* doce trozos de la misma tira, apilados */
+    .pile {
+      position: absolute;
+      left: 50%;
+      bottom: 150px;
+      width: 420px;
+      margin-left: -210px;
+      height: 560px;
+    }
+    .cut {
+      position: absolute;
+      left: 0;
+      width: 420px;
+      height: 42px;
+      background: #ede6d3;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      font-family: "Archivo", sans-serif;
+      font-size: 21px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a8271;
+      transform-origin: center center;
+    }
+    .cut .v {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 24px;
+      letter-spacing: 0;
+      color: #1c3a34;
+    }
+    .cut.hot .v {
+      color: #c2402c;
+    }
+    /* el suelo donde se apoya la pila */
+    .floor {
+      position: absolute;
+      left: 50%;
+      bottom: 150px;
+      width: 640px;
+      margin-left: -320px;
+      height: 3px;
+      background: rgba(237, 230, 211, 0.35);
+    }
+    .title {
+      position: absolute;
+      left: 132px;
+      top: 140px;
+      font-family: "Anton", sans-serif;
+      font-size: 72px;
+      line-height: 1.02;
+      color: #ede6d3;
+      width: 700px;
+    }
+    .title span {
+      color: #ffd84d;
+    }
+    .cap {
+      position: absolute;
+      left: 132px;
+      top: 300px;
+      width: 620px;
+      font-family: "Archivo", sans-serif;
+      font-size: 32px;
+      line-height: 1.5;
+      color: #7e968f;
+      opacity: 0;
+    }
+    .cap b {
+      color: #ede6d3;
+    }
+    /* la media: el resultado de apilar */
+    .result {
+      position: absolute;
+      right: 150px;
+      top: 340px;
+      width: 640px;
+      text-align: right;
+      opacity: 0;
+    }
+    .result .n {
+      font-family: "Anton", sans-serif;
+      font-size: 210px;
+      line-height: 0.9;
+      color: #ffd84d;
+    }
+    .result .l {
+      font-family: "Archivo", sans-serif;
+      font-size: 30px;
+      line-height: 1.45;
+      color: #7e968f;
+      margin-top: 16px;
+    }
+    .result .l b {
+      color: #ede6d3;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div class="grid"></div>
+    <div class="title" id="s04-t">Corta la tira<br /><span>en doce</span></div>
+    <div class="cap" id="s04-cap">
+      Doce trozos iguales, doce meses.<br /><b>Los apila.</b>
+    </div>
+
+    <div class="floor"></div>
+    <div class="pile" id="s04-pile"></div>
+
+    <div class="result" id="s04-res">
+      <div class="n">3,5%</div>
+      <div class="l">La altura de la pila<br /><b>es la subida del año.</b></div>
+    </div>
+  </div>
+
+  <script>
+    const SERIE = [
+      ["dic", 2.9], ["ene", 2.3], ["feb", 2.3], ["mar", 3.4],
+      ["abr", 3.2], ["may", 3.2], ["jun", 3.2], ["jul", 3.6],
+      ["ago", 4.3], ["sep", 4.9], ["oct", 4.9], ["nov", 4.1],
+    ];
+    const pile = document.getElementById("s04-pile");
+    const CH = 44; // alto de cada trozo + aire
+
+    SERIE.forEach(([m, v], i) => {
+      const c = document.createElement("div");
+      c.className = "cut" + (v >= 4.3 ? " hot" : "");
+      c.innerHTML = `<span>${m}</span><span class="v">${v.toFixed(1).replace(".", ",")}</span>`;
+      c.style.bottom = i * CH + "px";
+      pile.appendChild(c);
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#s04-t", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+
+    // cada trozo cae desde arriba y se posa: la pila se construye sola
+    tl.fromTo(
+      ".cut",
+      { y: -300, opacity: 0, rotate: -3 },
+      {
+        y: 0,
+        opacity: 1,
+        rotate: 0,
+        duration: 0.38,
+        ease: "power2.in",
+        stagger: 0.48,
+      },
+      0.8,
+    );
+    // el golpe de cada trozo: un rebote mínimo, no un bote
+    tl.fromTo(".cut", { scaleY: 1 }, { scaleY: 0.96, duration: 0.08, ease: "power1.out", stagger: 0.5, yoyo: true, repeat: 1, immediateRender: false }, 1.2);
+
+    tl.fromTo("#s04-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.4);
+
+    // la media aparece cuando la pila está completa
+    tl.fromTo("#s04-res", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 6.0);
+
+    // sale: la pila se aleja y se va
+    tl.to("#s04-pile", { y: 60, opacity: 0, duration: 0.6, ease: "power2.in" }, 6.0);
+    tl.to("#root > *:not(.grid):not(.pile)", { opacity: 0, duration: 0.4 }, 6.15);
+
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

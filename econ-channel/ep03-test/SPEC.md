@@ -1,91 +1,97 @@
-# SPEC — «Tres coma cinco»
+# SPEC — «Tres coma cinco» (v2, historia)
 
-Pieza de prueba de 90 s para HyperFrames. Documental económico moderno, 1920×1080 a 30 fps.
+Pieza de 90,5 s para HyperFrames. 1920×1080 a 30 fps. Reescrita tras la
+devolución: la v1 era una lista de doce datos; esta es una historia con un
+objeto que la atraviesa.
 
 ## La idea
 
-**Lo que se entiende:** la subida de las pensiones de 2027 no la decide nadie: sale de
-una media aritmética de doce meses de IPC. Por eso la cifra ya se sabe (3,5 %) antes de
-que se publique el último dato (15 de diciembre), y por eso va un paso por detrás de la
-inflación que la gente ve en la tienda (4,1 %).
+La subida de las pensiones de 2027 no la decide nadie, y no por casualidad: la
+calcula una máquina que mira doce meses hacia atrás. El espectador lo entiende
+siguiendo **una sola cosa**: la tira de papel que la máquina imprime. Aparece en
+el minuto 1 y no se va hasta el último fotograma.
 
 **Lo que se recuerda:** «No es una promesa. Es una resta.»
 
-## Fecha de referencia
+## La regla que arregla la v1
 
-9 de diciembre de 2026. El dato de noviembre es el **adelantado** del INE (27-nov-2026).
-El definitivo sale el **15 de diciembre de 2026**. Nada de la pieza presenta el adelantado
-como definitivo.
+> Un dato por escena. Si una escena necesita dos cifras para funcionar, la
+> escena está mal contada.
 
-## Cifras (todas trazables)
+En la v1 había escenas con cuatro y cinco cifras. Aquí cada escena tiene **una**,
+y el resto se ve pero no se dice.
 
-| Dato | Valor | Fuente |
+## Los cinco actos
+
+| Acto | Escenas | Qué hace | Tensión |
+|---|---|---|---|
+| I. El objeto | 1–2 | La tira sale impresa con «3,5 %». Ya está decidido y no lo firmó nadie | ¿quién lo decidió? |
+| II. La máquina | 3–4 | Doce meses impresos, luego cortados en doce trozos y apilados | ¿cómo se calcula? |
+| III. El hueco | 5 | El último trozo no llega donde llegó el precio de hoy | la media miente |
+| IV. La escala | 6–8 | Una pensión que es 10,57 millones; una factura; y quién la paga | no es una persona, es un sistema |
+| V. El cierre | 9–10 | La máquina mira atrás. La tira vuelve al principio | la resta no acaba |
+
+## Cifras: una por escena
+
+| Escena | Dato único | Fuente |
 |---|---|---|
-| IPC noviembre 2026 (adelantado) | 4,1 % anual · −0,6 % mensual | INE, 27-11-2026 |
-| IPC octubre 2026 | 4,9 % | INE |
-| Subyacente noviembre | 2,6 % | INE |
-| Revalorización 2027 | 3,5 % (media 3,525 %) | MITES, 27-11-2026 |
-| Serie dic-25 → nov-26 | 2,9 · 2,3 · 2,3 · 3,4 · 3,2 · 3,2 · 3,2 · 3,6 · 4,3 · 4,9 · 4,9 · 4,1 | INE |
-| Suma de las doce tasas | 42,3 puntos ÷ 12 = 3,525 % | cálculo aritmético |
-| Pensiones contributivas | 10.568.107 a 9,6 M de personas | MITES, 27-11-2026 |
-| Nómina ordinaria noviembre | 14.573,9 M€ (+6,2 %) | MITES |
-| Paga extraordinaria noviembre | 14.241 M€ | MITES |
-| Pensión media del sistema | 1.379,1 €/mes (+4,7 %) | MITES |
-| Pensión media de jubilación | 1.580,6 €/mes (+4,6 %) | MITES |
-| Jubilación media en 2027 | 1.635,92 € → +55,32 €/mes, +774,5 €/año (14 pagas) | cálculo sobre la media |
-| Mínima 65 a. con cónyuge a cargo | 1.256,60 € → 1.435,04 € (+14,2 %) | MITES |
-| Mínima 65 a. sin cónyuge | 936,20 € → 1.018,59 € (+8,8 %) | MITES |
-| No contributiva | 628,80 € → 717,46 € (+14,1 %) | MITES |
+| 1 | **3,5 %** | MITES, 27-11-2026 |
+| 2 | **nadie** (no hay firma) | Ley 21/2021 |
+| 3 | **12 meses** de inflación | INE |
+| 4 | **3,525 → 3,5** (la media) | cálculo sobre la serie del INE |
+| 5 | **4,1 %** (precios de noviembre) | INE, adelantado 27-11-2026 |
+| 6 | **1.580,60 → 1.635,92 €** | Seguridad Social |
+| 7 | **10,57 millones** de pensiones | Seguridad Social |
+| 8 | **9,6 millones** de personas → **0,9** por persona | Seguridad Social |
+| 9 | **14.573,9 M€/mes** | Seguridad Social |
+| 10 | **15-dic** (lo que falta) | INE |
 
-**Derivadas, marcadas como cálculo en pantalla:** la media de 3,525 %, los importes de
-2027 y las diferencias mensuales. Todo lo demás es dato publicado.
+La serie de los doce meses **se ve** en la escena 3, pero solo se dice «doce
+meses». Es el único sitio donde entra el detalle, y entra como textura.
 
-**Lo que NO se afirma:** que la subida sea insuficiente (es una opinión); que el IPC
-definitivo vaya a coincidir con el adelantado; ninguna cifra de coste total del sistema
-en 2027, porque no está publicada.
+**Lo que NO se afirma:** que la subida sea justa o insuficiente; que el IPC
+definitivo coincida con el adelantado.
+**Cifra corregida respecto a la v1:** 10.568.107 pensiones a 9,6 M de personas
+son ~1,1 pensiones por persona y ~0,9 pensionistas por pensión; lo que se dice
+en voz se limita a 9,6 M.
 
 ## LOOK
 
-Papel de boletín oficial sobre pizarra. La marca del canal, sin inventar paleta nueva.
+Boletín oficial sobre pizarra. La paleta de la casa, sin inventar.
 
-- `ground` **#0F2E29** (pizarra) · `paper` **#EDE6D3** (crema) · `accent` **#FFD84D** (amarillo)
-- `alert` **#FF6B57** (coral) · `muted` **#7E968F**
-- Display **Anton** (400) · texto **Archivo** (400/700) · cifras **Archivo Black**
-- Material: **papel impreso** — rejilla de boletín, sello de tinta, filetes finos, grano.
-  Nada de degradados a pantalla completa (bandean en H.264): relleno sólido + un halo local.
-- El coral se raciona: solo el hueco entre 4,1 y 3,5, y el sello final.
+- `ground` **#0F2E29** · `paper` **#EDE6D3** · `accent` **#FFD84D** · `alert` **#FF6B57** · `muted` **#7E968F**
+- Display **Anton** · texto **Archivo** · cifras **Archivo Black**
+- Material: **papel de térmica**. La tira tiene bordes dentados, líneas de
+  filete y una tipografía monoespaciada en las cifras impresas.
+- El coral se raciona: el hueco de la escena 5 y nada más hasta el cierre.
 
-**BANNED:** fondo negro vacío; partículas y brillos; tarjetas flotantes en fila de tres;
-iconos en círculo; todo entrando con el mismo fade+slide; el logotipo anclado en la esquina.
+**BANNED:** lista de datos; tres tarjetas en fila al mismo tiempo; cada escena
+entrando igual; cifras viviendo en el mismo plano que el texto.
+
+## Motion graphics: todos ilustran
+
+Cada escena tiene un mecanismo propio, no un fade:
+
+1. **La tira se imprime** — el papel sale por la ranura y el texto aparece de golpe, línea a línea, como una térmica.
+2. **La lupa** — la tira se acerca y el 3,5 % ocupa todo el cuadro; detrás no hay nada.
+3. **Doce meses impresos** — la tira se alarga doce veces, con un tirón por mes.
+4. **Corte y apilado** — la tira se parte en doce trozos que se apilan con física; la pila crece sola.
+5. **El hueco** — un cursor sube por la pila y se detiene antes de llegar; el tramo que falta se pinta de coral.
+6. **La persona** — la tira se enrolla hasta ser una sola línea de pensión; a su lado se encienden cuarenta y dos marcas (14 pagas × 3 años).
+7. **La multiplicación** — de una persona salen rayos hacia 10,57 millones de puntos.
+8. **El reparto** — 9,6 millones de puntos se reorganizan en 10,57 millones de trazos.
+9. **La factura** — un contador sube hasta 14.573,9 y la tira se convierte en la línea de un recibo.
+10. **El bucle** — la cámara retrocede y la tira entera vuelve a verse como al principio, ahora con su final escrito.
 
 ## Sonido
 
-Cama: `leberch-documentary-calm` (Pixabay Content License), entrada en el compás fuerte a
-−22 dB, sube a −16 dB en el revelado (4,1 vs 3,5) y baja a −24 dB bajo la voz.
-Efectos, solo con causa en pantalla: `tick` en cada mes de la gráfica, `whoosh` en los dos
-cortes grandes, `riser`+`hit` una sola vez, en el aterrizaje del 3,5 %.
-Voz: la de la casa (es-ES), a −16 LUFS integrados; música a 0,14 de ganancia bajo la voz.
+Cama: `leberch-documentary-calm` (Pixabay), −22 dB bajo la voz, sube a −16 en la
+escena 5 y baja en el cierre. Efectos con causa en pantalla: un **tick de
+impresora** por cada línea que sale (escenas 1 y 3), un **corte de tijera** por
+cada trozo (escena 4), un **whoosh** en los dos cortes grandes, y **un solo
+golpe** al caer la pila en la escena 5.
 
 ## Forma
 
-12 escenas, viaje continuo de izquierda a derecha: cada escena empuja la anterior fuera de
-cuadro, nunca hay corte a negro. El mapa de España abre a pantalla completa en la escena 10
-y se acopla arriba a la derecha.
-
-| # | s | Qué se ve | Qué se oye |
-|---|---|---|---|
-| 1 | 0–7 | «18 DÍAS» gigante, calendario de diciembre | «Dieciocho días…» |
-| 2 | 7–15 | El 3,5 % se escribe solo sobre papel | «Ya sabemos la cifra» |
-| 3 | 15–22 | 15 de diciembre, sello del INE | «El último dato» |
-| 4 | 22–31 | Dos barras: 4,1 y 3,5. El hueco se ilumina en coral | «Hay algo raro» |
-| 5 | 31–41 | La fórmula se dibuja: doce meses, una media | «La ley es de 2021» |
-| 6 | 41–52 | Gráfica de los doce meses, mes a mes | «Doce números» |
-| 7 | 52–60 | La media aterriza en 3,5 % | «La media» |
-| 8 | 60–68 | 1.580,60 € → 1.635,92 € | «En la jubilación media» |
-| 9 | 68–76 | Mínimas: +14,2 % / +8,8 % / +14,1 % | «En las mínimas no es igual» |
-| 10 | 76–84 | España, la nómina de noviembre, 14.573,9 M€ | «La factura» |
-| 11 | 84–90 | El desfase: la subida llega un año tarde | «Llega un paso por detrás» |
-| 12 | 90–96 | Cierre: «No es una promesa. Es una resta.» | «Es una resta» |
-
-**Duración final: 96 s.** Pediste 90; la narración no cabía sin atropellarla. Si hay que
-clavarlos, se recorta la escena 6 a costa de dos meses de la gráfica.
+Diez escenas. Cámara continua: la tira es el mismo objeto en todas, así que el
+paso de una a otra es de escala, no de corte.
