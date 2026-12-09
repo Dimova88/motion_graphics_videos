@@ -21,7 +21,6 @@
       background: #ede6d3;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
       padding: 40px 44px 34px;
-      opacity: 0;
     }
     .card .h {
       font-family: "Archivo", sans-serif;
@@ -174,22 +173,22 @@
     tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
 
     // la tira se convierte en una sola persona: entra como ficha, no como dato
-    tl.fromTo("#s06-card", { opacity: 0, y: 40, rotate: -1.5 }, { opacity: 1, y: 0, rotate: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s06-card", { y: 26, rotate: -1.2 }, { y: 0, rotate: 0, duration: 1.5, ease: "power2.out" }, 0);
 
     // las pagas se encienden una a una
-    tl.fromTo(".paga", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.18, stagger: 0.05 }, 1.5);
-    tl.fromTo("#s06-pl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.4);
+    tl.fromTo(".paga", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.3, stagger: 0.085 }, 1.9);
+    tl.fromTo("#s06-pl", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 3.4);
 
-    tl.fromTo("#s06-t", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s06-t", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 1.0, ease: "power2.out" }, 0.5);
 
     // el salto: primero tachado, luego la cifra nueva
-    tl.fromTo("#s06-jump", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.9);
-    tl.fromTo(".jump .from", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 2.9);
-    tl.fromTo(".jump .to", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.5);
-    tl.fromTo(".jump .lab", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.0);
-    tl.fromTo(".jump .cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
+    tl.fromTo("#s06-jump", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 3.9);
+    tl.fromTo(".jump .from", { x: -20 }, { x: 0, duration: 0.8, ease: "power2.out" }, 3.9);
+    tl.fromTo(".jump .to", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 4.9);
+    tl.fromTo(".jump .lab", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 5.9);
+    tl.fromTo(".jump .cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 6.6);
 
-    tl.to("#root > *:not(.grid)", { opacity: 0, duration: 0.5 }, 4.5);
+    
 
     window.__timelines["s06"] = tl;
   </script>

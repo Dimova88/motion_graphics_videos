@@ -1,6 +1,10 @@
 # SPEC — «Tres coma cinco» (v2, historia)
 
-Pieza de 90,5 s para HyperFrames. 1920×1080 a 30 fps. Reescrita tras la
+> **v3 (9-dic):** duración 89,35 s; la voz va continua (0,25 s entre tomas,
+> cero pausas) y las timelines están alineadas a la duración real de cada toma.
+> Reemplaza los tiempos de la v2.
+
+Pieza de 89,35 s para HyperFrames. 1920×1080 a 30 fps. Reescrita tras la
 devolución: la v1 era una lista de doce datos; esta es una historia con un
 objeto que la atraviesa.
 

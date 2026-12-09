@@ -149,7 +149,7 @@
 
     const tl = gsap.timeline({ paused: true });
     tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
-    tl.fromTo("#s04-t", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s04-t", { y: -18 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0.05);
 
     // cada trozo cae desde arriba y se posa: la pila se construye sola
     tl.fromTo(
@@ -159,23 +159,23 @@
         y: 0,
         opacity: 1,
         rotate: 0,
-        duration: 0.38,
+        duration: 0.5,
         ease: "power2.in",
-        stagger: 0.48,
+        stagger: 0.56,
       },
-      0.8,
+      0.15,
     );
     // el golpe de cada trozo: un rebote mínimo, no un bote
     tl.fromTo(".cut", { scaleY: 1 }, { scaleY: 0.96, duration: 0.08, ease: "power1.out", stagger: 0.5, yoyo: true, repeat: 1, immediateRender: false }, 1.2);
 
-    tl.fromTo("#s04-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.4);
+    tl.fromTo("#s04-cap", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 3.6);
 
     // la media aparece cuando la pila está completa
-    tl.fromTo("#s04-res", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 6.0);
+    tl.fromTo("#s04-res", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 1.1, ease: "power2.out" }, 6.2);
 
     // sale: la pila se aleja y se va
-    tl.to("#s04-pile", { y: 60, opacity: 0, duration: 0.6, ease: "power2.in" }, 6.0);
-    tl.to("#root > *:not(.grid):not(.pile)", { opacity: 0, duration: 0.4 }, 6.15);
+    
+    
 
     window.__timelines["s04"] = tl;
   </script>

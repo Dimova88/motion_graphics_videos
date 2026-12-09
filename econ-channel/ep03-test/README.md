@@ -5,8 +5,9 @@ Documental de **90 s** sobre un tema económico español vivo a 9 de diciembre d
 comparar el motor de HyperFrames con el pipeline propio de EP01/EP02, con la
 forma y el ritmo que tendría un capítulo de 8 minutos.
 
-- **Vídeo:** [`renders/tres-coma-cinco.mp4`](renders/tres-coma-cinco.mp4) — 1:30,
-  1920×1080, 30 fps, −16,2 LUFS, 19 MB.
+- **Vídeo:** [`renders/tres-coma-cinco.mp4`](renders/tres-coma-cinco.mp4) — 1:29,4,
+  1920×1080, 30 fps, −16,3 LUFS, 18 MB, **sin un solo silencio** (salvo el
+  fundido final de 0,5 s).
 - **Tesis:** «No es una promesa. Es una resta.»
 
 ## La historia
@@ -66,8 +67,29 @@ Con el skill `/hyperframes` de HyperFrames v0.10.29: `SPEC.md` → `VO-SCRIPT.md
 → voz de la casa → diez escenas → `check` hasta 0 errores → `snapshot` para
 revisar fotogramas → `render`.
 
-**Render: 90,5 s en 3 min 47 s.** El pipeline anterior habría tardado unos 19
+**Render: 89,4 s en 4 min 27 s.** El pipeline anterior habría tardado unos 19
 minutos para la misma duración.
+
+### v3 — el ritmo lo marca la voz
+
+La v2 respiraba: dejaba 2,6–3,4 s entre tomas y las escenas corrían por su
+cuenta. Al verlo, el diagnóstico fue claro: **la animación iba por delante del
+narrador**. En la v3 se invirtió la dependencia.
+
+- La narración se grabó **de una sola vez** (diez tomas continuas) y se recortó
+  el silencio de cabeza y cola de cada una con `silenceremove`.
+- Los diez inicios de escena se calcularon **desde la duración real de la voz**,
+  con 0,25 s de respiración entre tomas y cero pausas: `0 · 8,35 · 17,55 ·
+  26,09 · 33,89 · 42,05 · 50,06 · 57,86 · 65,44 · 73,83`.
+- Cada timeline se reescribió más lenta (entradas de 1,0–1,6 s, la impresora
+  tarda 3,4 s en echar el papel) para que la ilustración termine **cuando la
+  frase termina**, no antes.
+- Verificado en el máster: **0 silencios > 0,8 s a −50 dB**; el único tramo
+  bajo −45 dB es el fundido final. En las nueve fronteras de escena hay voz
+  sonando (−15,6 a −19,7 dB).
+
+**Lección:** en un documental narrado, el audio manda. Si el vídeo y la voz se
+montan por separado, el espectador siempre nota el desfase.
 
 ## Material
 
@@ -75,5 +97,5 @@ minutos para la misma duración.
 |---|---|---|
 | Música | `assets/music/leberch-documentary-calm-603945.mp3` | Pixabay |
 | Efectos | `assets/sfx/*.wav`, `thud.wav` | Pixabay / generado |
-| Voz | `assets/voice/v2-*.mp3` | voz de la casa |
+| Voz | `assets/voice/v3-01…10.mp3` (recortadas en `voice/trim/`) | voz de la casa |
 | Mapa | `assets/maps/spain.json` | Natural Earth |

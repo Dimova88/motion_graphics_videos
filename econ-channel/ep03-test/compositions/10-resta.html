@@ -18,13 +18,12 @@
     /* la tira entera, por fin vista de un golpe: el viaje completo */
     .strip {
       position: absolute;
-      right: 210px;
-      top: 150px;
-      width: 330px;
-      height: 700px;
+      right: 170px;
+      top: 80px;
+      width: 430px;
+      height: 880px;
       background: #ede6d3;
       transform-origin: 50% 50%;
-      opacity: 0;
       overflow: hidden;
     }
     .strip .band {
@@ -144,17 +143,18 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(".halo", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+    tl.fromTo(".halo", { opacity: 0 }, { opacity: 1, duration: 2.0 }, 0);
 
-    // la tira vuelve, entera, y gira hasta ponerse de perfil: el objeto del principio
-    tl.fromTo("#s10-strip", { opacity: 0, rotate: -8, y: 40 }, { opacity: 1, rotate: 0, y: 0, duration: 0.9, ease: "power3.out" }, 0.15);
+    // la tira vuelve entera, despacio: es el objeto del principio
+    tl.fromTo("#s10-strip", { rotate: -4, y: 34 }, { rotate: 0, y: 0, duration: 2.4, ease: "power2.out" }, 0);
 
-    tl.fromTo("#s10-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 1.0);
-    tl.fromTo("#s10-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 2.1);
-    tl.to("#s10-rule", { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 3.0);
+    // el texto entra cuando la voz lo dice, y no se va hasta el final
+    tl.fromTo("#s10-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 1.4, ease: "power2.out" }, 2.0);
+    tl.fromTo("#s10-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 1.6, ease: "power2.out" }, 5.2);
+    tl.to("#s10-rule", { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 7.0);
 
-    tl.fromTo("#s10-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 4.4);
-    tl.fromTo("#s10-firm", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 5.0);
+    tl.fromTo("#s10-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.0 }, 9.4);
+    tl.fromTo("#s10-firm", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 10.4);
 
     window.__timelines["s10"] = tl;
   </script>

@@ -162,30 +162,25 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+    tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
 
-    // el papel sale por la ranura: la escena es una impresora trabajando
-    tl.fromTo("#s01-receipt", { height: 0 }, { height: 470, duration: 1.5, ease: "power2.out" }, 0.35);
+    // la impresora tarda: el papel sale durante tres segundos y medio
+    tl.fromTo("#s01-receipt", { height: 0 }, { height: 470, duration: 3.4, ease: "power1.inOut" }, 0);
 
-    // el texto aparece a golpe, línea a línea, como imprime una térmica
-    tl.fromTo("#s01-k", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
-    tl.fromTo("#s01-l1", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 1.5);
-    tl.fromTo("#s01-l2", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.05);
-    tl.fromTo("#s01-hr2", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "none" }, 2.5);
-    tl.fromTo("#s01-t", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 2.7);
+    // cada línea se imprime cuando la voz la nombra, no antes
+    tl.to("#s01-k", { opacity: 1, duration: 0.01 }, 0);
+    tl.fromTo("#s01-l1", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 3.3);
+    tl.fromTo("#s01-l2", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 4.2);
+    tl.fromTo("#s01-hr2", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "none" }, 4.9);
+    tl.fromTo("#s01-t", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 5.3);
 
-    // la cifra: el único dato de la escena, y el más grande de la pieza
-    tl.fromTo("#s01-pct", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.15);
-    tl.fromTo("#s01-pct", { scale: 1.14 }, { scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 3.15);
-    tl.fromTo("#s01-sub", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 4.1);
+    // la cifra llega con "tres coma cinco por ciento" y se sostiene
+    tl.fromTo("#s01-pct", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 5.75);
+    tl.fromTo("#s01-pct", { scale: 1.08 }, { scale: 1, duration: 1.1, ease: "power2.out" }, 5.75);
+    tl.fromTo("#s01-sub", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 6.5);
 
-    // la frase que abre la pregunta: entra al pie, fuera de la tira
-    tl.fromTo("#s01-tail", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.4);
-
-    // se queda quieta: el silencio también cuenta. Sale desenfocando, no moviendo
-    tl.to("#s01-receipt", { filter: "brightness(0.55) blur(6px)", duration: 0.7, ease: "power2.in" }, 7.6);
-    tl.to("#s01-tail", { opacity: 0, duration: 0.4 }, 7.6);
-    tl.to("#s01-slot", { opacity: 0, duration: 0.4 }, 7.6);
+    // "no la ha decidido nadie" llega al final, y se queda
+    tl.fromTo("#s01-tail", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 6.9);
 
     window.__timelines["s01"] = tl;
   </script>

@@ -144,19 +144,16 @@
 
     const tl = gsap.timeline({ paused: true });
     tl.fromTo(".grid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.to(".grid, #s03-strip", { opacity: 1, duration: 0.01 }, 0);
 
     // la tira se alarga a tirones: cada mes es un golpe de impresora
-    tl.to("#s03-rows .row", { opacity: 1, duration: 0.01, stagger: 0.42 }, 0.5);
-    tl.fromTo("#s03-rows .row", { x: -18 }, { x: 0, duration: 0.18, ease: "power2.out", stagger: 0.42 }, 0.5);
-    tl.fromTo(".row .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", stagger: 0.42 }, 0.52);
-
-    tl.fromTo("#s03-big", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.6);
-    tl.fromTo("#s03-cap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 3.2);
+    tl.to("#s03-rows .row", { opacity: 1, duration: 0.01, stagger: 0.62 }, 0.15);
+    tl.fromTo("#s03-rows .row", { x: -18 }, { x: 0, duration: 0.34, ease: "power2.out", stagger: 0.62 }, 0.15);
+    tl.fromTo(".row .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out", stagger: 0.62 }, 0.17);
+    tl.fromTo("#s03-big", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 1.2, ease: "power2.out" }, 0.5);
+    tl.fromTo("#s03-cap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 4.6);
 
     // se va deslizando a la izquierda mientras la tira sigue creciendo: el corte es de escala
-    tl.to("#s03-strip", { x: -60, duration: 0.8, ease: "power2.in" }, 5.55);
-    tl.to("#s03-strip", { opacity: 0, duration: 0.5 }, 5.75);
-    tl.to(".side > *", { opacity: 0, duration: 0.4 }, 5.6);
 
     window.__timelines["s03"] = tl;
   </script>

@@ -70,12 +70,13 @@
     }
     .r-total .v {
       font-family: "Anton", sans-serif;
-      font-size: 150px;
+      font-size: 118px;
       line-height: 0.9;
       color: #1c3a34;
+      white-space: nowrap;
     }
     .r-total .v small {
-      font-size: 54px;
+      font-size: 44px;
       color: #6b6455;
     }
     .r-foot {
@@ -115,7 +116,7 @@
         <span class="k">total mes</span>
         <span class="v" id="s09-v">14.573,9<small> M€</small></span>
       </div>
-      <div class="r-foot">33.000 millones con la paga extra de noviembre (30.000.000 €)</div>
+      <div class="r-foot">28.815 millones con la paga extra de noviembre</div>
     </div>
 
     <div class="cap" id="s09-cap">
@@ -127,17 +128,17 @@
     const tl = gsap.timeline({ paused: true });
 
     // la tira se despliega como un recibo largo
-    tl.fromTo("#s09-r", { opacity: 0, scaleY: 0.7 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#s09-r", { scaleY: 0.94 }, { scaleY: 1, duration: 1.6, ease: "power2.out" }, 0);
 
     // las líneas se imprimen una a una
-    tl.fromTo(".r-line", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.22, stagger: 0.4 }, 1.0);
+    tl.fromTo(".r-line", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.75 }, 1.6);
 
     // el total: una sola cifra, la más grande de la escena
-    tl.fromTo("#s09-v", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.0);
+    tl.fromTo("#s09-v", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 4.8);
 
-    tl.fromTo("#s09-cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 4.6);
+    tl.fromTo("#s09-cap", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9 }, 6.4);
 
-    tl.to("#s09-r, #s09-cap", { opacity: 0, duration: 0.4 }, 5.9);
+    
 
     window.__timelines["s09"] = tl;
   </script>
