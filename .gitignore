@@ -1,0 +1,13 @@
+node_modules/
+**/.hyperframes/
+
+# Renders de vídeo: pesan decenas de MB y no deben ir en el repo.
+# Se regeneran con build.py + render_episode.cjs (ver econ-channel/ep02/EP02-DESCRIPCION.md).
+econ-channel/*/renders/*.mp4
+econ-channel/*/renders/*.wav
+econ-channel/*/assets/voice-mix.wav
+
+# Basura de Python / sistema
+__pycache__/
+*.pyc
+.DS_Store

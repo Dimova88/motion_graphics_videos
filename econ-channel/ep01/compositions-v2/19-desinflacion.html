@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Anton"; src: url("./assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Archivo Black"; src: url("./assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Archivo"; src: url("./assets/fonts/archivo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Archivo"; src: url("./assets/fonts/archivo-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+    :root { --board:#10312B; --board2:#0B241F; --chalk:#EDE6D3; --yellow:#FFD84D; --coral:#FF6B57; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(ellipse 1300px 850px at 50% 45%, #1B453A 0%, var(--board) 55%, var(--board2) 100%);
+      font-family: "Archivo", "Liberation Sans", sans-serif; color: var(--chalk); }
+    .stack { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    .big { font-family: "Anton"; font-size: 96px; line-height: 1.02; text-transform: uppercase; color: var(--chalk); }
+    .big .y { color: var(--yellow); }
+    .cross { font-family: "Anton"; font-size: 58px; color: rgba(237,230,211,0.45); text-transform: uppercase; text-decoration: line-through; text-decoration-thickness: 10px; }
+  </style>
+  <!--ill-css--><style id="ill-css">
+    /* --- illustration layer (illustrations.py) --- */
+    .ill { pointer-events: none; flex: 0 0 auto; }
+    .ill svg { display: block; }
+    .ill-spot { width: 182px; height: 182px; }
+    .ill-hero { width: 208px; height: 208px; }
+    .ill-row { display: flex; gap: 44px; justify-content: center; }
+    .ill-row .ill { width: 156px; height: 156px; }
+    </style><!--/ill-css-->
+  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
+    <div class="stack">
+      <!--ill--><div class="ill ill-spot ill-tr" id="s19-ill"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="#EDE6D3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M34 148 h132 a20 20 0 0 0 0 -40"/></g><g stroke="#FFD84D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="82" cy="112" r="34"/><path d="M82 112 m-14 0 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0"/></g><g stroke="#EDE6D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M116 78 c 12 -8 26 -4 30 6"/><path d="M142 84 l6 -8"/><path d="M142 84 l-2 10"/></g></svg></div><!--/ill-->
+      <div class="cross" id="s19-cross">Los precios bajan</div>
+      <div class="big" id="s19-big">Desinflación =<br /><span class="y">suben más despacio</span></div>
+    </div>
+    <audio id="s19-vo" data-start="0.15" data-duration="6.000" data-track-index="9" src="./assets/voice-v2/19.mp3"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s19-cross", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s19-big", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 1.5);
+    <!--ill-gsap-->
+    tl.fromTo("#s19-ill", { opacity: 0, scale: 0.82, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.5);
+    <!--/ill-gsap-->
+    window.__timelines["s19"] = tl;
+  </script>
+</template>

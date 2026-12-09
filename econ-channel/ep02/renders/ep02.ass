@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Casa,Archivo,46,&H00D3E6ED,&H00D3E6ED,&H002F3816,&H002F3816,-1,0,0,0,100,100,0.5,0,1,26,0,2,60,60,52,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:07.75,Casa,,0,0,0,,Veinte de febrero de dos mil veintiséis. El Tribunal\NSupremo de Estados Unidos tumba los aranceles. Seis\Nvotos contra tres.
+Dialogue: 0,0:00:07.79,0:00:11.99,Casa,,0,0,0,,Los importadores celebran. Y tu aceite de oliva\Nsigue igual de caro.
+Dialogue: 0,0:00:12.82,0:00:16.37,Casa,,0,0,0,,Si los aranceles eran ilegales, ¿por qué sigues\Npagándolos?
+Dialogue: 0,0:00:17.20,0:00:25.23,Casa,,0,0,0,,Hoy no te voy a contar una teoría. Voy a seguir el\Nrastro de tu dinero. Paso a paso. Y al final vas a\Nsaber exactamente quién se lo quedó.
+Dialogue: 0,0:00:26.06,0:00:34.41,Casa,,0,0,0,,Primero, una trampa de vocabulario. Cuando oyes\Narancel, piensas en un impuesto al producto\Nextranjero. Como si lo pagara el otro.
+Dialogue: 0,0:00:35.24,0:00:39.99,Casa,,0,0,0,,No funciona así. El arancel lo paga quien lo mete en\Nel país. En Estados Unidos,
+Dialogue: 0,0:00:40.03,0:00:44.55,Casa,,0,0,0,,el importador. La aduana no llama a China. Llama a\Nla empresa que está aquí.
+Dialogue: 0,0:00:45.38,0:00:53.73,Casa,,0,0,0,,Y esa empresa tiene tres salidas. Baja su margen. Se\Nlo pide al proveedor. O te lo pone en la etiqueta.\NAdivina cuál es la más fácil.
+Dialogue: 0,0:00:54.56,0:01:00.22,Casa,,0,0,0,,Instituto Kiel. Veinticinco millones de envíos. Casi\Ncuatro billones en importaciones.
+Dialogue: 0,0:01:00.26,0:01:09.63,Casa,,0,0,0,,Noventa y seis {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&} de la carga la pagaron\Nimportadores y consumidores estadounidenses. Los\Nexportadores extranjeros, cuatro {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}.
+Dialogue: 0,0:01:10.46,0:01:19.16,Casa,,0,0,0,,La Reserva Federal de Nueva York lo mide distinto y\Nllega al mismo sitio. Los precios de importación se\Nmueven casi uno a uno con el arancel.
+Dialogue: 0,0:01:19.20,0:01:24.25,Casa,,0,0,0,,Los extranjeros absorbieron en torno al diez por\Nciento. El resto lo pagó América.
+Dialogue: 0,0:01:25.08,0:01:30.83,Casa,,0,0,0,,Harvard. Trescientos cincuenta y nueve mil\Nproductos, precio a precio, cinco grandes cadenas.
+Dialogue: 0,0:01:30.87,0:01:36.62,Casa,,0,0,0,,Los bienes importados subieron un seis {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}\Nmás de lo que habrían subido sin aranceles.
+Dialogue: 0,0:01:36.66,0:01:40.79,Casa,,0,0,0,,Los nacionales, un tres con seis. El arancel\Ncontagia a lo de aquí.
+Dialogue: 0,0:01:41.62,0:01:46.28,Casa,,0,0,0,,Y aquí está la parte que casi nadie cuenta. El\Narancel no sube el precio.
+Dialogue: 0,0:01:46.32,0:01:52.21,Casa,,0,0,0,,Sube el coste. Y el precio lo pone después un señor\Ncon un bolígrafo y una hoja de márgenes.
+Dialogue: 0,0:01:53.04,0:02:00.52,Casa,,0,0,0,,Una botella que entra a cuatro dólares con setenta y\Nseis. Arancel del veinticinco {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}: un dólar\Ncon diecinueve para el Estado.
+Dialogue: 0,0:02:00.56,0:02:07.94,Casa,,0,0,0,,Pero el precio en tienda subió un dólar con\Ncincuenta y nueve. El consumidor pagó el ciento\Ntreinta y cuatro {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&} del arancel.
+Dialogue: 0,0:02:07.98,0:02:10.35,Casa,,0,0,0,,El resto se lo quedaron los intermediarios.
+Dialogue: 0,0:02:11.18,0:02:18.84,Casa,,0,0,0,,Un pistón de motor puede cruzar la frontera entre\NEstados Unidos, Canadá y México hasta ocho veces.\NOcho aranceles.
+Dialogue: 0,0:02:18.88,0:02:22.73,Casa,,0,0,0,,Un solo pistón. Al final lo pagas tú, en el\Nconcesionario.
+Dialogue: 0,0:02:23.56,0:02:29.65,Casa,,0,0,0,,Ocho de cada diez aguacates que se comen en Estados\NUnidos vienen de México. No hay sustituto rápido.
+Dialogue: 0,0:02:29.69,0:02:35.11,Casa,,0,0,0,,No hay fábrica de aguacates en Ohio. Cuando no hay\Nalternativa, el arancel se paga entero.
+Dialogue: 0,0:02:35.94,0:02:39.85,Casa,,0,0,0,,Doscientos mil millones de dólares en ingresos\Naduaneros en un año.
+Dialogue: 0,0:02:39.89,0:02:48.34,Casa,,0,0,0,,Los mismos que Kiel describe como extraídos de\Nempresas y hogares estadounidenses. Y entre mil\Nseiscientos y dos mil dólares al año por familia.
+Dialogue: 0,0:02:48.38,0:02:50.05,Casa,,0,0,0,,Un impuesto. Con otro nombre.
+Dialogue: 0,0:02:50.88,0:03:00.51,Casa,,0,0,0,,Y entonces llegó febrero. El Tribunal Supremo dijo:\Nesto no se puede hacer así. La aduana dejó de\Ncobrar. Y todos esperaban la bajada de precios.
+Dialogue: 0,0:03:01.34,0:03:09.69,Casa,,0,0,0,,La bajada no llegó. Los precios no bajan cuando cae\Nun impuesto. Se quedan donde estaban. Baja la\Nvelocidad a la que suben. Eso es todo.
+Dialogue: 0,0:03:10.52,0:03:15.51,Casa,,0,0,0,,Piensa como la empresa. Subí el precio hace un año.\NNadie se quejó. Vendí igual.
+Dialogue: 0,0:03:15.55,0:03:20.79,Casa,,0,0,0,,¿Por qué lo bajaría ahora? La competencia no me\Nobliga. Así que no lo bajo. Y punto.
+Dialogue: 0,0:03:21.62,0:03:30.29,Casa,,0,0,0,,¿Y el dinero de los aranceles ilegales? Se devuelve.\NPero a quien lo pagó en aduana. Al importador. Tú no\Ntienes número de aduana. Tú no cobras.
+Dialogue: 0,0:03:31.12,0:03:37.33,Casa,,0,0,0,,Y sin aranceles no se quedó el mundo. En julio de\Ndos mil veintiséis entraron otros, con otra ley.
+Dialogue: 0,0:03:37.37,0:03:45.42,Casa,,0,0,0,,Sección trescientos uno, sesenta economías, diez o\Ndoce con cinco {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}. Y siguen los del acero,\Nel aluminio y los coches.
+Dialogue: 0,0:03:46.25,0:03:54.47,Casa,,0,0,0,,España vendió a Estados Unidos un ocho {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}\Nmenos en dos mil veinticinco. Mil ochocientos\Nmillones de euros que no entraron.
+Dialogue: 0,0:03:54.51,0:03:57.58,Casa,,0,0,0,,Y el aceite de oliva: veintidós {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&} menos.
+Dialogue: 0,0:03:58.41,0:04:03.11,Casa,,0,0,0,,Estados Unidos es el segundo comprador mundial de\Naceite de oliva español.
+Dialogue: 0,0:04:03.15,0:04:08.36,Casa,,0,0,0,,Y le puso un quince {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&}. La Comisión Europea\Npidió en julio que lo quitara.
+Dialogue: 0,0:04:08.40,0:04:13.23,Casa,,0,0,0,,Sin respuesta. Mientras, el precio en tu\Nsupermercado no bajó ni un céntimo.
+Dialogue: 0,0:04:14.06,0:04:19.70,Casa,,0,0,0,,Aquí está la trampa final. El arancel es plano:\Nquince {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&} para todos. El daño no.
+Dialogue: 0,0:04:19.74,0:04:29.14,Casa,,0,0,0,,La familia que gasta el cuarenta {\c&H4DD8FF&}por ciento{\c&H00D3E6ED&} de su\Nsueldo en comida y gasolina paga el mismo arancel\Nque un millonario. Pero le duele ocho veces más.
+Dialogue: 0,0:04:29.97,0:04:38.39,Casa,,0,0,0,,Así que la próxima vez que oigas que un país paga\Nlos aranceles, mira la etiqueta de precio. Ahí está\Nla respuesta. Siempre estuvo ahí.
+Dialogue: 0,0:04:39.22,0:04:46.00,Casa,,0,0,0,,Tres cosas para llevarte. Uno: el arancel lo cobra\Nla aduana, lo paga el importador y lo acabas pagando\Ntú.
+Dialogue: 0,0:04:46.04,0:04:52.56,Casa,,0,0,0,,Dos: cuando un impuesto desaparece, el precio no\Nvuelve. Tres: si no hay sustituto, no hay\Nnegociación.
+Dialogue: 0,0:04:53.39,0:05:01.95,Casa,,0,0,0,,Esto era El Precio de Todo. Si te ha servido,\Nsuscríbete. El próximo episodio: por qué tu banco\Ngana más cuando los tipos suben, y tú no.
