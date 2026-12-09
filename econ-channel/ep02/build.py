@@ -237,13 +237,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f.append(f"[{k}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay={d}|{d}[a{k}]")
             m += f"[a{k}]"
         out = tmp / f"part{b//CH}.wav"
-        a += ["-filter_complex", ";".join(f) + f";{m}amix=inputs={len(chunk)}:normalize=0:dropout_transition=0[o]",
+        a += ["-filter_complex",
+              ";".join(f) + f";{m}amix=inputs={len(chunk)}:normalize=0:dropout_transition=0,"
+              f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[o]",
               "-map", "[o]", "-ar", "48000", "-ac", "2", str(out)]
         subprocess.run(a, check=True)
         partials.append(out)
 
     if len(partials) == 1:
         subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y", "-i", str(partials[0]),
+                        "-af", f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}",
                         "-ar", "48000", "-ac", "2", str(ROOT / "assets/voice-mix.wav")], check=True)
     else:
         a = [FF, "-hide_banner", "-loglevel", "error", "-y"]
@@ -251,7 +254,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             a += ["-i", str(pth)]
         f = "".join(f"[{k}:a]aformat=sample_fmts=fltp:channel_layouts=stereo[p{k}];" for k in range(len(partials)))
         m = "".join(f"[p{k}]" for k in range(len(partials)))
-        f += f"{m}amix=inputs={len(partials)}:normalize=0:dropout_transition=0[o]"
+        f += (f"{m}amix=inputs={len(partials)}:normalize=0:dropout_transition=0,"
+              f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[o]")
         a += ["-filter_complex", f, "-map", "[o]", "-ar", "48000", "-ac", "2",
               str(ROOT / "assets/voice-mix.wav")]
         subprocess.run(a, check=True)

@@ -8,7 +8,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FF="${FF:-/home/user/.local/bin/ffmpeg}"
-MASTER="${1:?uso: deliver.sh <master.mp4>}"
+MASTER_IN="${1:?uso: deliver.sh <master.mp4>}"
+MASTER="$(cd "$(dirname "$MASTER_IN")" && pwd)/$(basename "$MASTER_IN")"
 ASS="$ROOT/renders/ep02.ass"
 OUTDIR="$ROOT/renders"
 

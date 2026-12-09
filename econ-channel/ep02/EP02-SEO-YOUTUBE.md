@@ -42,11 +42,8 @@ No es una opinión. Son cuatro estudios y dos sentencias:
 
 Capítulos:
 0:00 La sentencia que no sirvió de nada
-0:12 La pregunta
-0:17 El aviso
-0:25 La trampa del nombre
-0:35 Quién firma el cheque
-0:45 La cadena
+0:17 Hoy no hay teoría: el rastro del dinero
+0:35 Quién firma el cheque (y la cadena)
 0:54 Dato uno: el 96% de Kiel
 1:10 Dato dos: la Fed de Nueva York
 1:24 Dato tres: Harvard
@@ -56,16 +53,12 @@ Capítulos:
 2:23 Los aguacates mexicanos
 2:35 La cuenta: 200.000 millones
 2:50 Febrero de 2026
-3:01 La bajada que no llegó
 3:10 Nadie devuelve un margen
-3:21 El reembolso va al importador
 3:31 Lo que vino después
 3:46 España: −8%
 3:58 El caso del aceite
-4:14 La trampa final: el arancel es plano
-4:29 Mira la etiqueta
-4:41 Tres cosas para llevarte
-4:55 Outro
+4:13 La trampa final: el arancel es plano
+4:39 Tres cosas para llevarte
 
 Fuentes:
 Instituto Kiel para la Economía Mundial (ene-2026) · Reserva Federal de Nueva York, «Who Is Paying for the 2025 U.S. Tariffs?» (12-feb-2026) · Harvard Business School Pricing Lab / NBER WP 34496 (Cavallo, Llamas, Vazquez) · Fedea, Boletín nº 28 · Ministerio de Agricultura, Pesca y Alimentación de España · US Supreme Court, Learning Resources, Inc. v. Trump (20-feb-2026) · CBP CSMS #67834313 · USTR (Sección 301, 24-jul-2026) · Comisión Europea
@@ -77,16 +70,26 @@ Contenido educativo. No es consejo financiero.
 
 ---
 
-## 3. Capítulos: cómo quedan
+## 3. Capítulos: validación
 
-Los tiempos de arriba son los del montaje con la voz definitiva. **Todos superan
-los 10 segundos** porque cada escena dura lo que dura su toma más 0,55 s de respiro.
-Comprobación automatizada en `build.py` (25 escenas, 25–30 capítulos válidos).
+Los 18 capítulos de arriba salen de `durations.json` y están **todos
+por encima de los 10 segundos** que exige YouTube para mostrarlos, son
+ascendentes y el primero cae en 0:00.
 
-> ⚠️ Si el render final cambia algún tiempo, hay que regenerar esta lista desde
-> `durations.json`. No editar a mano.
+Cuando haya que regenerarlos (porque cambie un tiempo), no se editan a mano:
 
----
+```bash
+python3 - <<'EOF'
+import json
+d = json.load(open("durations.json"))
+# las escenas que abren capítulo están en la lista CAP de
+# econ-channel/ep02/EP02-SEO-YOUTUBE.md
+EOF
+```
+
+> Youtube **no** muestra un capítulo de menos de 10 s: se salta y encadena
+> con el siguiente. Con 25 escenas hubo que fusionar 7 (las de 8–9,5 s) para
+> que la lista fuera válida.
 
 ## 4. Miniatura
 
