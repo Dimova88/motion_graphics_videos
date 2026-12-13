@@ -51,10 +51,13 @@ echo
 echo "Navegador para HyperFrames"
 if [ -n "${HYPERFRAMES_BROWSER_PATH:-}" ] && [ -x "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
   ok "HYPERFRAMES_BROWSER_PATH=$HYPERFRAMES_BROWSER_PATH"
+elif [ -x /tmp/chromium/chromium ]; then
+  ok "/tmp/chromium/chromium ($(LD_LIBRARY_PATH=/tmp/al2023/lib /tmp/chromium/chromium --version 2>&1 | head -1))"
+  warn "export HYPERFRAMES_BROWSER_PATH=/tmp/chromium/chromium y LD_LIBRARY_PATH=/tmp/al2023/lib"
 elif command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1; then
   ok "Chrome/Chromium en PATH"
 else
-  warn "sin Chrome/Chromium detectado: define HYPERFRAMES_BROWSER_PATH"
+  warn "sin Chrome/Chromium: bash scripts/install-chromium.sh"
 fi
 
 echo

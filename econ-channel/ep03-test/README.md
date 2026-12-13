@@ -10,6 +10,45 @@ forma y el ritmo que tendría un capítulo de 8 minutos.
   fundido final de 0,5 s).
 - **Tesis:** «No es una promesa. Es una resta.»
 
+## v4 — la misma pieza, con dirección de fotografía
+
+La v4 no cambia el guion, ni la voz, ni el branding. Cambia **la luz**. Y está hecha
+con las skills obligatorias del repositorio (ver [`../../AGENTS.md`](../../AGENTS.md)).
+
+| | v3 | v4 |
+|---|---|---|
+| Vídeo | `renders/tres-coma-cinco.mp4` | [`renders/tres-coma-cinco-v4.mp4`](renders/tres-coma-cinco-v4.mp4) |
+| Peso · bitrate | 18,2 MB · 1,63 Mb/s | 25,3 MB · 2,26 Mb/s |
+| Croma | 4:2:0 | **4:4:4** (yuv444p) |
+| Silencios | 0 | 0 |
+| Loudness | −16,3 LUFS | −16,3 LUFS |
+| Render | 4m26s | **21m32s** |
+
+**Las skills, aplicadas de verdad:**
+
+- **`shot-director`** → [`SHOT-LIST-v4.md`](SHOT-LIST-v4.md), escrito *antes* de
+  tocar el código: diez planos con las seis capas, un movimiento principal cada uno,
+  y la revisión contra `references/review.md`. De ahí salen los cuatro planos
+  estáticos (2, 5, 8, 10) y la pausa de 5,2 s antes del giro.
+- **`threejs-performance`** → medir antes de optimizar. El benchmark completo está en
+  [`RENDER-BENCHMARK.md`](RENDER-BENCHMARK.md), con lo que funcionó y **lo que no**.
+- **`webapp-testing`** → no se pudo usar: Playwright no descarga navegador en esta
+  red. Se sustituyó por `npx hyperframes snapshot`, que mira los mismos fotogramas.
+
+**Lo que se ve distinto:** una sola fuente de luz en las diez escenas (arriba a la
+izquierda, sombra abajo-derecha); el papel con sombra en tres capas y borde de luz,
+así que es una hoja y no un rectángulo; y el 4:4:4, que en una pieza con texto fino
+amarillo sobre verde se nota en los bordes de las letras.
+
+**Lo que se probó y se descartó:** el grano (`feTurbulence` + `mix-blend-mode:
+overlay`) degradaba el texto pequeño; los degradados de texto (`background-clip:
+text`) se rompen con los tweens de opacidad de GSAP.
+
+**El coste:** la viñeta es un `radial-gradient` a pantalla completa que se repinta en
+cada fotograma, y con GL por software eso se paga entero: 18m28s de captura frente a
+4m19s. Está todo medido en [`RENDER-BENCHMARK.md`](RENDER-BENCHMARK.md), incluida la
+recomendación de cómo recuperar el tiempo sin perder el look.
+
 ## La historia
 
 La primera versión contaba **doce datos en doce escenas**. Se perdía el hilo.

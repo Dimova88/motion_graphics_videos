@@ -1,5 +1,6 @@
 <template>
   <style>
+    @import url("_look-v4.css");
     #root {
       position: absolute;
       inset: 0;
@@ -137,6 +138,7 @@
       opacity: 0;
     }
   </style>
+  
 
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
     <div class="grid"></div>
@@ -183,6 +185,7 @@
 
     // el salto: primero tachado, luego la cifra nueva
     tl.fromTo("#s06-jump", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 3.9);
+    tl.set(".jump .from, .jump .to", { opacity: 1 }, 4.6);
     tl.fromTo(".jump .from", { x: -20 }, { x: 0, duration: 0.8, ease: "power2.out" }, 3.9);
     tl.fromTo(".jump .to", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 4.9);
     tl.fromTo(".jump .lab", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 5.9);

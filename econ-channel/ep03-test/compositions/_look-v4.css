@@ -1,0 +1,62 @@
+/* ============================================================
+   LOOK v4 — dirección de fotografía para «Tres coma cinco»
+   ------------------------------------------------------------
+   El branding no cambia: mismo ground #0F2E29, mismo papel #EDE6D3,
+   mismo accent #FFD84D, misma alerta #FF6B57, misma tipografía.
+   Lo que cambia es la LUZ: antes todo era plano (un color de fondo y
+   figuras encima). Ahora hay una fuente direccional coherente en todas
+   las escenas, para que los planos pertenezcan a la misma habitación.
+
+   Reglas (de shot-director + review.md):
+   - Una sola fuente de luz, arriba a la izquierda, en todas las escenas.
+   - La sombra cae siempre hacia abajo-derecha. Nunca dos direcciones.
+   - El papel es el único objeto claro: recibe luz, no la emite.
+   - Nada de destellos ni cambios de exposición entre planos.
+   ============================================================ */
+
+/* --- el suelo: viñeta direccional, más oscura por la derecha --- */
+#root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 18% 6%, rgba(237, 230, 211, 0.055) 0%, rgba(237, 230, 211, 0) 55%),
+    radial-gradient(150% 120% at 88% 100%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 62%);
+  z-index: 900;
+}
+
+
+/* --- el papel: una hoja, no un rectángulo de color --- */
+/* Se aplica solo a los contenedores de papel que ya existen. */
+.receipt,
+.strip,
+.paper,
+.card {
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.10),
+    0 6px 14px rgba(0, 0, 0, 0.20),
+    0 22px 48px rgba(0, 0, 0, 0.28);
+}
+
+/* El borde de la hoja: 1 px de luz en el lado que da a la fuente. */
+.receipt::before,
+.strip::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  border-top: 1px solid rgba(255, 255, 255, 0.30);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+  z-index: 5;
+}
+
+
+/* --- la luz no debe capturarse como capa animada --- */
+#root::before {
+  transform: translateZ(0);
+}
