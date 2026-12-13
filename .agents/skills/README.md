@@ -90,14 +90,47 @@ Ejecuta `bash scripts/check-env.sh` para verlo en un segundo.
 |---|---|---|
 | **Node.js 22+** | ✅ **v22.22.3** (npm 10.9.8) | Ya instalado. Cumple el requisito del repo (22+). |
 | Python 3.10+ | ✅ 3.11 | — |
-| **FFmpeg / ffprobe** | ❌ no están en `PATH` | **Bloquea cualquier render.** Hay que instalarlo (`apt install ffmpeg` o un binario estático) y volver a comprobar. |
-| Chrome/Chromium | ❌ no detectado | HyperFrames lo necesita: define `HYPERFRAMES_BROWSER_PATH`. |
+| **FFmpeg / ffprobe** | ✅ **instalados** (ffmpeg n9.0.2, ffprobe N-66595) en `~/.local/bin` | Si el sandbox se reinicia, se recuperan con `bash scripts/install-ffmpeg.sh`. |
+| Chrome/Chromium | ❌ no detectado | HyperFrames lo necesita: define `HYPERFRAMES_BROWSER_PATH`. Es lo único que sigue faltando para renderizar. |
 | `numpy scipy pillow opencv-python` | ❌ no instalados | Solo para `still-to-film`. |
 | `playwright` (Python) | ⚠️ instalable, navegador **no** | El paquete instala bien (probado: 1.66.0) pero `playwright install chromium` falla: la red de este entorno bloquea el CDN. Con el navegador que ya use HyperFrames se puede apuntar Playwright a él con `channel`/`executable_path`. |
 
 `nodejs.org` no hace falta visitarlo: Node **no se instala desde la web** en este entorno, ya
 venía en la imagen. Y **`node_modules` no se versiona** (está en `.gitignore`): se reinstala con
 `npm install` en cada episodio.
+
+
+### Cómo se instaló FFmpeg (sin root)
+
+`apt` **no sirve** aquí: el paquete `ffmpeg` no tiene candidato en este contenedor y no hay
+`sudo`. Se resolvió por las dos vías que sí funcionan en esta red:
+
+1. **ffmpeg** — PyPI entrega el build estático completo en el wheel `imageio-ffmpeg`
+   (nada que ver con el uso de la librería; solo se usa como transportista del binario).
+   `pip install imageio-ffmpeg` → `imageio_ffmpeg.get_ffmpeg_exe()` → copiado a `~/.local/bin/ffmpeg`.
+2. **ffprobe** — no viaja en ese wheel. Se tomó del paquete npm
+   `@ffprobe-installer/linux-x64` (build estático de johnvansickle.com) y se copió a
+   `~/.local/bin/ffprobe`.
+
+Todo automatizado en **`scripts/install-ffmpeg.sh`**, porque `~/.local` no sobrevive a un
+reinicio del sandbox.
+
+```bash
+bash scripts/install-ffmpeg.sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+**Verificado el 2026-11-09** con el máster de EP03: `ffprobe` lee las 10 tomas de voz y el
+MP4 de 89,37 s; `silencedetect` a −50 dB/0,8 s da **0 silencios**; `ebur128` da
+**−16,3 LUFS**, igual que la medición del render. **Códecs y filtros comprobados:**
+libx264, aac, libmp3lame, pcm_s16le, libvpx-vp9, silencedetect, ebur128, xstack, scale,
+subtitles. `hyperframes check` pasa la sección **Audio con 0 errores y 0 avisos** (antes,
+sin ffprobe, todos los clips salían como `audio_source_unreadable`).
+
+> Nota sobre la versión: ffmpeg trae **9.0.2** y ffprobe un build de 2023. No es un problema
+> (son herramientas independientes y el muxing/demuxing es compatible — se comprobó
+> escribiendo un MP3 con uno y leyéndolo con el otro), pero si se busca paridad exacta hay
+> que compilar `ffprobe` de la misma rama.
 
 ## Reglas
 

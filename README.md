@@ -18,8 +18,10 @@ producción viaje con el código y el resultado sea reproducible.
 improvisa sin `threejs-fundamentals`; y nada se renderiza sin haberlo mirado antes en el
 navegador. Detalle, commits y licencias en [`_meta/manifest.json`](.agents/skills/_meta/manifest.json).
 
-Requisitos: **Node.js 22+** (comprobado: v22.22.3) y FFmpeg en `PATH`. Python 3.10+ solo para
-`still-to-film` y `webapp-testing`.
+Requisitos: **Node.js 22+** (comprobado: v22.22.3) y **FFmpeg + ffprobe** en `PATH`
+(instalados en `~/.local/bin`; se recuperan con `bash scripts/install-ffmpeg.sh`). Python 3.10+
+solo para `still-to-film` y `webapp-testing`. Comprueba el entorno con
+`bash scripts/check-env.sh`.
 
 ## Vídeos
 

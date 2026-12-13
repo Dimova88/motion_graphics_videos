@@ -21,7 +21,15 @@ if command -v npm >/dev/null 2>&1; then ok "npm $(npm -v)"; else bad "npm no est
 echo
 echo "FFmpeg (render, audio y QA)"
 for c in ffmpeg ffprobe; do
-  if command -v "$c" >/dev/null 2>&1; then ok "$c"; else bad "$c no está en PATH"; fallos=$((fallos+1)); fi
+  if command -v "$c" >/dev/null 2>&1; then
+    ok "$c ($("$c" -version 2>&1 | head -1 | cut -c1-40))"
+  elif [ -x "$HOME/.local/bin/$c" ]; then
+    bad "$c está en ~/.local/bin pero no en PATH → export PATH=\"\$HOME/.local/bin:\$PATH\""
+    fallos=$((fallos+1))
+  else
+    bad "$c no está en PATH (instala con: bash scripts/install-ffmpeg.sh)"
+    fallos=$((fallos+1))
+  fi
 done
 
 echo

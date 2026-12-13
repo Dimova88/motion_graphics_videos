@@ -29,7 +29,9 @@ Reglas:
 
 ## Entorno
 
-- **Node.js 22+** (comprobado: v22.22.3, npm 10.9.8) y **FFmpeg/ffprobe** en `PATH`.
+- **Node.js 22+** (comprobado: v22.22.3, npm 10.9.8) y **FFmpeg/ffprobe** en `PATH`
+  (instalados en `~/.local/bin`; si desaparecen, `bash scripts/install-ffmpeg.sh`).
+- Verificación rápida de todo: `bash scripts/check-env.sh`.
 - Chrome/Chromium para HyperFrames (`HYPERFRAMES_BROWSER_PATH` si no se detecta solo).
 - Python 3.10+ solo para `still-to-film` y `webapp-testing`.
 
