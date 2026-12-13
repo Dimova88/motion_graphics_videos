@@ -2,6 +2,25 @@
 
 Motion-graphics videos for an **economics-education YouTube channel**, built with [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML + CSS + GSAP compositions rendered headlessly to MP4). Every video pairs verified real-world data with the strict dead-centre layout and sub-composition architecture in [PIPELINE.md](PIPELINE.md).
 
+## Skills obligatorias
+
+Toda pieza de este repositorio se produce con las skills de [`.agents/skills/`](.agents/skills/README.md).
+Están **vendorizadas en el repo** (no instaladas globalmente) para que el contrato de
+producción viaje con el código y el resultado sea reproducible.
+
+| Paquete | Origen | Skills |
+|---|---|---|
+| Escena 3D | [`cloudai-x/threejs-skills`](https://github.com/cloudai-x/threejs-skills) (MIT) | fundamentos, geometría, materiales, texturas, luces, loaders, animación, interacción, postproceso, shaders, rendimiento, R3F |
+| Cámara y planos | [`AustinZ21/cinematic-skills`](https://github.com/AustinZ21/cinematic-skills) (MIT) | `shot-director`, `still-to-film` |
+| Pruebas en navegador | [`anthropics/skills`](https://github.com/anthropics/skills) → `webapp-testing` | `webapp-testing` |
+
+**Regla de trabajo:** `shot-director` se lee *antes* de escribir el storyboard; el 3D no se
+improvisa sin `threejs-fundamentals`; y nada se renderiza sin haberlo mirado antes en el
+navegador. Detalle, commits y licencias en [`_meta/manifest.json`](.agents/skills/_meta/manifest.json).
+
+Requisitos: **Node.js 22+** (comprobado: v22.22.3) y FFmpeg en `PATH`. Python 3.10+ solo para
+`still-to-film` y `webapp-testing`.
+
 ## Vídeos
 
 Cada episodio se entrega en dos versiones: con subtítulos quemados (la que se

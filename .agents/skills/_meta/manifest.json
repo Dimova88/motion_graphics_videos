@@ -1,0 +1,66 @@
+{
+  "installed_for": "Todos los vídeos del repositorio motion_graphics_videos (obligatorias).",
+  "installed_at": "2026-11-09",
+  "policy": "Leer la skill correspondiente ANTES de escribir o modificar cualquier composición o pieza de vídeo.",
+  "location": ".agents/skills/",
+  "sources": [
+    {
+      "repo": "https://github.com/cloudai-x/threejs-skills",
+      "commit": "0e181866f095",
+      "commit_date": "2026-10-19T05:17:17Z",
+      "license": "MIT",
+      "license_file": "_meta/licenses/threejs-skills-LICENSE",
+      "skills": [
+        "threejs-animation",
+        "threejs-asset-pipeline",
+        "threejs-fundamentals",
+        "threejs-geometry",
+        "threejs-interaction",
+        "threejs-lighting",
+        "threejs-loaders",
+        "threejs-materials",
+        "threejs-performance",
+        "threejs-postprocessing",
+        "threejs-react-three-fiber",
+        "threejs-shaders",
+        "threejs-textures"
+      ]
+    },
+    {
+      "repo": "https://github.com/AustinZ21/cinematic-skills",
+      "commit": "0e5b3fe57574",
+      "commit_date": "2026-11-13T18:17:06Z",
+      "license": "MIT",
+      "license_file": "_meta/licenses/cinematic-skills-LICENSE",
+      "notice_file": "_meta/licenses/cinematic-skills-NOTICE.md",
+      "skills": ["shot-director", "still-to-film"]
+    },
+    {
+      "repo": "https://github.com/anthropics/skills",
+      "path": "skills/webapp-testing",
+      "commit": "c82f95bc9d46",
+      "commit_date": "2026-12-04T17:28:56Z",
+      "license": "Ver _meta/licenses/webapp-testing-LICENSE.txt",
+      "license_file": "_meta/licenses/webapp-testing-LICENSE.txt",
+      "skills": ["webapp-testing"]
+    }
+  ],
+  "not_vendored": [
+    {
+      "repo": "https://github.com/anthropics/skills",
+      "path": "assets/",
+      "why": "Las figuras del README (2,8 MB) no son necesarias para ejecutar las skills; se omiten para no engordar el repo."
+    }
+  ],
+  "runtime": {
+    "node": "v22.22.3 (npm 10.9.8) — ya instalado, comprobado 2026-11-09",
+    "node_requirement": "El README del repo pide Node 22+ y FFmpeg en PATH.",
+    "python": "3.10+ para still-to-film y webapp-testing",
+    "python_packages": {
+      "still-to-film": ["numpy", "scipy", "pillow", "opencv-python"],
+      "still-to-film_opcional": ["torch", "transformers (Swin2SR, Depth Anything V2; GPU NVIDIA recomendada)"],
+      "webapp-testing": ["playwright"]
+    },
+    "ffmpeg": "ffmpeg/ffprobe en PATH (necesario para hyperframes, still-to-film y QA de audio)"
+  }
+}

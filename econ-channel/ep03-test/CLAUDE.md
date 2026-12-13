@@ -4,6 +4,20 @@ This folder is a [HyperFrames](https://hyperframes.heygen.com) video: HTML, CSS 
 animations (GSAP by default) that the `hyperframes` CLI previews in the browser and renders to
 MP4.
 
+## Skills obligatorias (raíz del repo)
+
+Además de las skills de HyperFrames, este proyecto **exige** las de
+[`.agents/skills/`](../../.agents/skills/README.md) (ver [`../../AGENTS.md`](../../AGENTS.md)):
+
+- **[`shot-director`](../../.agents/skills/shot-director/SKILL.md)** — antes de escribir el
+  storyboard: encuadre, movimiento de cámara y ritmo de planos.
+- **[`still-to-film`](../../.agents/skills/still-to-film/SKILL.md)** — cuando un plano sale de
+  una imagen fija (parallax, profundidad).
+- **[`threejs-fundamentals`](../../.agents/skills/threejs-fundamentals/SKILL.md)** y la skill
+  del tema — cuando la escena lleva 3D real.
+- **[`webapp-testing`](../../.agents/skills/webapp-testing/SKILL.md)** — para inspeccionar la
+  composición en un navegador antes de gastar un render.
+
 ## Skills — read these first
 
 **Invoke the relevant skill before writing or modifying compositions.** Skills encode framework-specific patterns (e.g., `window.__timelines` registration, `data-*` attribute semantics, shader-compatible CSS rules) that generic web docs don't cover, so compositions written without them break.

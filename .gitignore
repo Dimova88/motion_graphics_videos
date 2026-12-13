@@ -11,3 +11,7 @@ econ-channel/*/assets/voice-mix.wav
 __pycache__/
 *.pyc
 .DS_Store
+
+# Las skills obligatorias y los scripts de entorno SÍ se versionan (ver AGENTS.md).
+!.agents/skills/**
+!scripts/**
