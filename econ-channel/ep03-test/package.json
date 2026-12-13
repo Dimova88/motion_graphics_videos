@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "npx --yes hyperframes@0.10.29 preview",
     "check": "npx --yes hyperframes@0.10.29 check",
-    "render": "npx --yes hyperframes@0.10.29 render",
+    "render": "npx --yes hyperframes@0.10.29 render --chroma-subsampling=420 --output renders/tres-coma-cinco-v4.mp4",
+    "render:master": "npx --yes hyperframes@0.10.29 render --chroma-subsampling=444 --output renders/tres-coma-cinco-v4-444.mp4",
+    "entrega": "bash ../../../scripts/make-delivery.sh renders/tres-coma-cinco-v4.mp4 renders/tres-coma-cinco-v4-entrega.mp4",
     "share": "npx --yes hyperframes@0.10.29 share"
   }
 }

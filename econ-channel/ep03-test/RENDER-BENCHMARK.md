@@ -10,8 +10,8 @@ headless, ffmpeg 9.0.2 y HyperFrames 0.10.29.
 | Duración | 89,37 s | 89,37 s |
 | Peso | 18,2 MB | **25,3 MB** |
 | Bitrate | 1,63 Mb/s | **2,26 Mb/s** |
-| Croma | yuv420p (4:2:0) | **yuv444p (4:4:4)** |
-| Perfil H.264 | High | High 4:4:4 Predictive |
+| Croma | yuv420p (4:2:0) | yuv444p (4:4:4) en el máster |
+| Perfil H.264 | High | High 4:4:4 Predictive → **High en la entrega** |
 | Silencios >0,8 s a −50 dB | 0 | **0** |
 | Silencios >0,35 s | 1 (fundido final) | **0** |
 | Loudness | −16,3 LUFS | −16,3 LUFS |
@@ -78,6 +78,25 @@ Medido con `hyperframes render --start X --end Y` sobre el mismo tramo:
 **El suelo teórico:** una captura de 1920×1080 en blanco con este Chrome cuesta
 **50 ms**. La composición real costaba ~107 ms. Los ~57 ms de diferencia son el
 contenido, y ahí estaba la viñeta.
+
+## 4:4:4: la decisión que hubo que revertir
+
+Se renderizó en 4:4:4 porque el texto fino amarillo sobre verde es justo el caso
+que sufre con 4:2:0. Y es cierto: el PSNR contra un 4:2:0 del mismo contenido lo
+confirma. **Pero el fichero no abría en Windows Media Player** (`0x8004005`).
+
+El 4:4:4 no es «mejor calidad» en abstracto: es un perfil que muchos
+decodificadores de hardware y software simplemente no implementan. Para una
+pieza que se entrega a un cliente o se sube a YouTube, es un fallo, no una
+mejora.
+
+La solución no es renunciar a él, es **separar los dos ficheros**:
+
+- **Máster** en 4:4:4, para archivo y regradado.
+- **Entrega** convertida a High/yuv420p en 74 s, con PSNR 50,2 dB (invisible).
+
+Y para los renders futuros: `--chroma-subsampling=420` ya da High/yuv420p de
+origen, así que el comando por defecto del proyecto es ese.
 
 ## Recomendación
 

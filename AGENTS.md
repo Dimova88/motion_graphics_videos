@@ -27,6 +27,29 @@ Reglas:
 5. Al actualizar una skill, anota el commit nuevo en
    [`.agents/skills/_meta/manifest.json`](.agents/skills/_meta/manifest.json).
 
+
+## Regla de entrega (obligatoria)
+
+**Un vídeo no está terminado hasta que es reproducible en cualquier reproductor.**
+Comprobado a base de golpes: un máster en `H.264 High 4:4:4 Predictive` se ve
+perfecto en VLC y **no abre en Windows Media Player** (`0x8004005`).
+
+Antes de entregar, `ffprobe` tiene que decir exactamente:
+
+| Campo | Valor obligatorio |
+|---|---|
+| perfil de vídeo | `High` |
+| `pix_fmt` | `yuv420p` |
+| `level` | `40` |
+| audio | `aac`, 48 kHz |
+
+```bash
+bash scripts/make-delivery.sh entrada.mp4 salida.mp4   # convierte y valida
+```
+
+Se puede renderizar en 4:4:4 como **máster de archivo**, pero entonces hay que
+generar además la copia de entrega. Nunca se entrega el 4:4:4.
+
 ## Entorno
 
 - **Node.js 22+** (comprobado: v22.22.3, npm 10.9.8) y **FFmpeg/ffprobe** en `PATH`

@@ -17,12 +17,39 @@ con las skills obligatorias del repositorio (ver [`../../AGENTS.md`](../../AGENT
 
 | | v3 | v4 |
 |---|---|---|
-| Vídeo | `renders/tres-coma-cinco.mp4` | [`renders/tres-coma-cinco-v4.mp4`](renders/tres-coma-cinco-v4.mp4) |
-| Peso · bitrate | 18,2 MB · 1,63 Mb/s | 25,3 MB · 2,26 Mb/s |
-| Croma | 4:2:0 | **4:4:4** (yuv444p) |
+| Vídeo | `renders/tres-coma-cinco.mp4` | [`renders/tres-coma-cinco-v4-entrega.mp4`](renders/tres-coma-cinco-v4-entrega.mp4) |
+| Peso · bitrate | 18,2 MB · 1,63 Mb/s | 14,3 MB · 1,28 Mb/s |
+| Croma | 4:2:0 | 4:2:0 (entrega) · 4:4:4 (máster) |
 | Silencios | 0 | 0 |
 | Loudness | −16,3 LUFS | −16,3 LUFS |
 | Render | 4m26s | **21m32s** |
+
+
+### Compatibilidad: el fallo que sí importa
+
+El primer render de la v4 salió en **H.264 High 4:4:4 Predictive**. Se ve
+perfecto en VLC y **no abre en Windows Media Player**: error `0x8004005,
+unsupported encoding settings`. El perfil 4:4:4 no está en el decodificador de
+Windows, y eso mata la pieza para cualquiera que la abra con doble clic.
+
+**Regla, desde ahora:** un vídeo no está entregado hasta que `ffprobe` diga
+`profile=High`, `pix_fmt=yuv420p`, `level=40` y audio AAC.
+
+| Fichero | Perfil | Para qué |
+|---|---|---|
+| `tres-coma-cinco-v4-entrega.mp4` | High · yuv420p · L4.0 · AAC 48 kHz | **La que se entrega.** Abre en todo. |
+| `tres-coma-cinco-v4.mp4` | High 4:4:4 Predictive | Máster de archivo. Solo para reeditar/regradar. |
+
+La conversión cuesta **74 s** (no hay que re-renderizar los 21 min) y no pierde
+calidad medible: **PSNR 50,2 dB** frente al máster, cuando por encima de 40 dB
+la diferencia es invisible. El 4:4:4 solo guarda más resolución de color que un
+reproductor normal ni siquiera usa.
+
+```bash
+npm run entrega          # convierte y VALIDA el perfil antes de dar el OK
+npm run render           # renderiza ya en 420 (compatible de origen)
+npm run render:master    # solo si hace falta el máster 4:4:4
+```
 
 **Las skills, aplicadas de verdad:**
 
